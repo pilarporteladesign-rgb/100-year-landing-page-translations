@@ -5,15 +5,40 @@
     "hero-heading-2": "ans de",
     "hero-heading-3": "Gallagher",
     "intro-heading": "Depuis 1927",
-    "intro-body-1": "Il y a un siècle, Arthur J. Gallagher a apposé son nom sur la porte d’une petite société de courtage en assurance. Ce nom impliquait une responsabilité : être présent, faire le travail et en assumer la responsabilité.",
+    "intro-body-1": {
+      "text": "Il y a un siècle, Arthur J. Gallagher a apposé son nom sur la porte d’une petite société de courtage en assurance. Ce nom impliquait une responsabilité : être présent, faire le travail et en assumer la responsabilité.",
+      "bold": [
+        "être présent, faire le travail et en assumer la responsabilité."
+      ]
+    },
     "intro-body-2": "Cent ans plus tard, Gallagher s’est considérablement développée, bien au-delà de ce que notre fondateur aurait pu imaginer. Mais les principes derrière ce nom n’ont pas changé.",
-    "intro-body-3": "Notre 100e anniversaire est l’occasion de rendre hommage à toutes les personnes qui ont rendu ces progrès possibles : nos collègues, nos clients, nos assureurs, nos partenaires et nos communautés. C’est également l’occasion de se tourner vers l’avenir, car les valeurs qui nous ont permis d’en arriver là sont les mêmes qui nous permettront d’aller de l’avant.",
-    "timeline-heading": "Un siècle de relations nouées une à une.",
+    "intro-body-3": {
+      "text": "Notre 100e anniversaire est l’occasion de rendre hommage à toutes les personnes qui ont rendu ces progrès possibles : nos collègues, nos clients, nos assureurs, nos partenaires et nos communautés. C’est également l’occasion de se tourner vers l’avenir, car les valeurs qui nous ont permis d’en arriver là sont les mêmes qui nous permettront d’aller de l’avant.",
+      "bold": [
+        "Notre 100e anniversaire est l’occasion de rendre hommage à toutes les personnes qui ont rendu ces progrès possibles : nos collègues, nos clients, nos assureurs, nos partenaires et nos communautés."
+      ]
+    },
+    "timeline-heading": {
+      "text": "Un siècle de relations nouées une à une.",
+      "bold": [
+        "Un siècle"
+      ]
+    },
     "timeline-body": "Gallagher s’est forgée au fil de milliers de conversations, de décisions et d’engagements transmis de génération en génération. Ensemble, ces moments racontent l’histoire d’une culture qui s’est développée sans jamais perdre ses fondements et d’une entreprise qui continue de gagner la confiance de ses clients, relation après relation.",
     "timeline-1927": "",
     "timeline-1928": "",
-    "storybook-heading": "Une histoire qui continue de s’écrire.",
-    "storybook-body-1": "Les personnes, les relations et les valeurs qui ont conduit Gallagher jusqu’à ce moment-là ne font pas simplement partie de notre histoire. Elles constituent le fondement de ce qui va suivre.",
+    "storybook-heading": {
+      "text": "Une histoire qui continue de s’écrire.",
+      "bold": [
+        "qui continue de s’écrire."
+      ]
+    },
+    "storybook-body-1": {
+      "text": "Les personnes, les relations et les valeurs qui ont conduit Gallagher jusqu’à ce moment-là ne font pas simplement partie de notre histoire. Elles constituent le fondement de ce qui va suivre.",
+      "bold": [
+        "Elles constituent le fondement de ce qui va suivre."
+      ]
+    },
     "storybook-body-2": "Notre ouvrage commémoratif va au-delà des étapes marquantes pour se concentrer sur les idées et les valeurs que nous conservons afin de saisir les nouvelles occasions, de relever les nouveaux défis et d’écrire les nouveaux chapitres à venir.",
     "storybook-button": "Lisez notre histoire",
     "pillars-title-1": "Conçu pour vous.",
@@ -25,9 +50,19 @@
     "pillars-title-3": "Nous avançons avec vous.",
     "pillars-body-3-1": "Gallagher continue d’investir dans l’expertise, la technologie, les talents et les partenariats qui aident ses clients à s’adapter au changement et à aller de l’avant en toute confiance. Nous allions nos compétences mondiales à nos connaissances locales, en nous inscrivant dans une perspective à long terme tout en assumant la responsabilité de nos actions d’aujourd’hui.",
     "pillars-body-3-2": "Notre histoire en est la preuve. Et l’avenir est notre priorité.",
-    "closing-heading": "Ce qui a vu le jour en 1927 n’a jamais été une simple entreprise. C’était une façon de travailler, fondée sur des valeurs et portée par des millions de personnes qui y croyaient.",
+    "closing-heading": {
+      "text": "Ce qui a vu le jour en 1927 n’a jamais été une simple entreprise. C’était une façon de travailler, fondée sur des valeurs et portée par des millions de personnes qui y croyaient.",
+      "bold": [
+        "Ce qui a vu le jour en 1927 n’a jamais été une simple entreprise."
+      ]
+    },
     "closing-body": "À toutes les personnes qui nous ont aidés à en arriver là, merci. La meilleure façon que nous connaissons de vous rendre hommage, c’est de continuer à bâtir.",
-    "closing-body-2": "Et ce n’est que le début.",
+    "closing-body-2": {
+      "text": "Et ce n’est que le début.",
+      "bold": [
+        "Et ce n’est que le début."
+      ]
+    },
     "closing-button": "Pour commencer avec Gallagher"
   },
   "fr-be": {
@@ -36,15 +71,40 @@
     "hero-heading-2": "ans de",
     "hero-heading-3": "Gallagher",
     "intro-heading": "Depuis 1927",
-    "intro-body-1": "Il y a un siècle, Arthur J. Gallagher a apposé son nom sur la porte d’une petite société de courtage en assurance. Ce nom impliquait une responsabilité : être présent, faire le travail et en assumer la responsabilité.",
+    "intro-body-1": {
+      "text": "Il y a un siècle, Arthur J. Gallagher a apposé son nom sur la porte d’une petite société de courtage en assurance. Ce nom impliquait une responsabilité : être présent, faire le travail et en assumer la responsabilité.",
+      "bold": [
+        "être présent, faire le travail et en assumer la responsabilité."
+      ]
+    },
     "intro-body-2": "Cent ans plus tard, Gallagher s’est considérablement développée, bien au-delà de ce que notre fondateur aurait pu imaginer. Mais les principes sur lesquels repose ce nom n’ont pas changé.",
-    "intro-body-3": "Notre centenaire est l’occasion de rendre hommage à toutes les personnes qui ont rendu ces progrès possibles : nos collègues, nos clients, nos transporteurs, nos partenaires et nos communautés. C’est également l’occasion de se tourner vers l’avenir, car les valeurs qui nous ont menés jusqu’ici sont les mêmes qui nous permettront d’aller de l’avant.",
-    "timeline-heading": "Un siècle de relations tissées une à une.",
+    "intro-body-3": {
+      "text": "Notre centenaire est l’occasion de rendre hommage à toutes les personnes qui ont rendu ces progrès possibles : nos collègues, nos clients, nos transporteurs, nos partenaires et nos communautés. C’est également l’occasion de se tourner vers l’avenir, car les valeurs qui nous ont menés jusqu’ici sont les mêmes qui nous permettront d’aller de l’avant.",
+      "bold": [
+        "Notre centenaire est l’occasion de rendre hommage à toutes les personnes qui ont rendu ces progrès possibles : nos collègues, nos clients, nos transporteurs, nos partenaires et nos communautés."
+      ]
+    },
+    "timeline-heading": {
+      "text": "Un siècle de relations tissées une à une.",
+      "bold": [
+        "Un siècle"
+      ]
+    },
     "timeline-body": "La société Gallagher s’est construite au fil de milliers de conversations, de décisions et d’engagements transmis de génération en génération. Ensemble, ces moments racontent l’histoire d’une culture qui s’est développée sans perdre ses racines et d’une entreprise qui continue de gagner la confiance de ses clients, une relation à la fois.",
     "timeline-1927": "",
     "timeline-1928": "",
-    "storybook-heading": "L’histoire continue.",
-    "storybook-body-1": "Les personnes, les relations et les valeurs qui ont permis à Gallagher d’en arriver là ne sont pas seulement une partie de notre histoire. Elles constituent la base de ce qui va suivre.",
+    "storybook-heading": {
+      "text": "L’histoire continue.",
+      "bold": [
+        "continue."
+      ]
+    },
+    "storybook-body-1": {
+      "text": "Les personnes, les relations et les valeurs qui ont permis à Gallagher d’en arriver là ne sont pas seulement une partie de notre histoire. Elles constituent la base de ce qui va suivre.",
+      "bold": [
+        "Elles constituent la base de ce qui va suivre."
+      ]
+    },
     "storybook-body-2": "Notre ouvrage commémoratif va au-delà des étapes marquantes pour se concentrer sur les idées et les valeurs que nous transmettons afin de saisir de nouvelles opportunités, de relever de nouveaux défis et d’écrire de nouveaux chapitres.",
     "storybook-button": "Lire notre histoire",
     "pillars-title-1": "À votre image.",
@@ -56,9 +116,19 @@
     "pillars-title-3": "Avancer à vos côtés.",
     "pillars-body-3-1": "Gallagher continue d’investir dans l’expertise, la technologie, les talents et les partenariats qui aident ses clients à s’adapter au changement et à aller de l’avant en toute confiance. Nous allions nos compétences internationales à notre connaissance du terrain, en nous engageant sur le long terme tout en assumant la responsabilité de nos actions d’aujourd’hui.",
     "pillars-body-3-2": "L’histoire est notre preuve. L’avenir est notre priorité.",
-    "closing-heading": "Ce qui a commencé en 1927 était bien plus qu’une simple entreprise. C’était une manière de travailler, fondée sur des valeurs et portée par des millions de personnes qui y croyaient.",
+    "closing-heading": {
+      "text": "Ce qui a commencé en 1927 était bien plus qu’une simple entreprise. C’était une manière de travailler, fondée sur des valeurs et portée par des millions de personnes qui y croyaient.",
+      "bold": [
+        "Ce qui a commencé en 1927 était bien plus qu’une simple entreprise."
+      ]
+    },
     "closing-body": "À toutes les personnes qui nous ont aidés à en arriver là, merci. Pour nous, la meilleure façon de vous rendre hommage est de continuer à construire.",
-    "closing-body-2": "Et ce n’est qu’un début.",
+    "closing-body-2": {
+      "text": "Et ce n’est qu’un début.",
+      "bold": [
+        "Et ce n’est qu’un début."
+      ]
+    },
     "closing-button": "Get started with Gallagher"
   },
   "nl": {
@@ -67,15 +137,40 @@
     "hero-heading-2": "jaar",
     "hero-heading-3": "Gallagher",
     "intro-heading": "Sinds 1927",
-    "intro-body-1": "Een eeuw geleden zette Arthur J. Gallagher zijn naam op de deur van een klein verzekeringskantoor. De naam bracht verantwoordelijkheid met zich mee: er zijn voor de klanten, doen wat gedaan moest worden en achter dat werk staan.",
+    "intro-body-1": {
+      "text": "Een eeuw geleden zette Arthur J. Gallagher zijn naam op de deur van een klein verzekeringskantoor. De naam bracht verantwoordelijkheid met zich mee: er zijn voor de klanten, doen wat gedaan moest worden en achter dat werk staan.",
+      "bold": [
+        "er zijn voor de klanten, doen wat gedaan moest worden en achter dat werk staan."
+      ]
+    },
     "intro-body-2": "Honderd jaar later is de naam Gallagher uitgegroeid tot een begrip waarvan onze oprichter nooit had kunnen dromen. Maar de principes erachter zijn niet veranderd.",
-    "intro-body-3": "Ons eeuwfeest is een moment om de mensen te eren dankzij wie die vooruitgang mogelijk werd: onze collega’s, klanten, verzekeraars, partners en gemeenschappen. Het is ook een moment om de blik op de toekomst te richten, want de waarden die ons tot hier gebracht hebben, zijn dezelfde die ons ook verder zullen blijven leiden.",
-    "timeline-heading": "Een eeuw lang bouwden we relatie na relatie.",
+    "intro-body-3": {
+      "text": "Ons eeuwfeest is een moment om de mensen te eren dankzij wie die vooruitgang mogelijk werd: onze collega’s, klanten, verzekeraars, partners en gemeenschappen. Het is ook een moment om de blik op de toekomst te richten, want de waarden die ons tot hier gebracht hebben, zijn dezelfde die ons ook verder zullen blijven leiden.",
+      "bold": [
+        "Ons eeuwfeest is een moment om de mensen te eren dankzij wie die vooruitgang mogelijk werd: onze collega’s, klanten, verzekeraars, partners en gemeenschappen."
+      ]
+    },
+    "timeline-heading": {
+      "text": "Een eeuw lang bouwden we relatie na relatie.",
+      "bold": [
+        "Een eeuw lang"
+      ]
+    },
     "timeline-body": "Gallagher kreeg vorm door duizenden gesprekken, beslissingen en beloften die over de generaties heen werden verdergezet. Al deze momenten samen vertellen het verhaal van een cultuur die groeide zonder voeling met haar fundering te verliezen en een bedrijf dat vertrouwen bleef verdienen, relatie per relatie.",
     "timeline-1927": "",
     "timeline-1928": "",
-    "storybook-heading": "Een verhaal dat nog steeds geschreven wordt.",
-    "storybook-body-1": "De mensen, relaties en waarden die Gallagher tot dit moment brachten maken niet gewoon deel uit van onze geschiedenis. Ze zijn de basis van wat nog komen gaat.",
+    "storybook-heading": {
+      "text": "Een verhaal dat nog steeds geschreven wordt.",
+      "bold": [
+        "nog steeds geschreven"
+      ]
+    },
+    "storybook-body-1": {
+      "text": "De mensen, relaties en waarden die Gallagher tot dit moment brachten maken niet gewoon deel uit van onze geschiedenis. Ze zijn de basis van wat nog komen gaat.",
+      "bold": [
+        "Ze zijn de basis van wat nog komen gaat."
+      ]
+    },
     "storybook-body-2": "Ons herdenkingsboek kijkt verder dan de mijlpalen: het gaat over de ideeën en waarden die we uitdragen en waaruit nieuwe kansen ontstaan, nieuwe uitdagingen en nieuwe hoofdstukken die nog geschreven moeten worden.",
     "storybook-button": "Lees ons verhaal",
     "pillars-title-1": "Het gaat over u.",
@@ -87,9 +182,19 @@
     "pillars-title-3": "Vooruit met u.",
     "pillars-body-3-1": "Gallagher blijft investeren in expertise, technologie, talent en partnerschappen die onze klanten helpen veranderingen te doorgronden en de toekomst vol vertrouwen tegemoet te gaan. We brengen wereldwijde capaciteiten en lokaal begrip samen, we werken voor de lange termijn maar met verantwoordelijkheid voor wat we vandaag doen.",
     "pillars-body-3-2": "De geschiedenis staaft ons. De toekomst is ons brandpunt.",
-    "closing-heading": "Wat begon in 1927 was nooit gewoon een bedrijf. Het was een manier van werken, gebouwd op waarden en gedragen door miljoenen mensen die erin geloofden.",
+    "closing-heading": {
+      "text": "Wat begon in 1927 was nooit gewoon een bedrijf. Het was een manier van werken, gebouwd op waarden en gedragen door miljoenen mensen die erin geloofden.",
+      "bold": [
+        "Wat begon in 1927 was nooit gewoon een bedrijf."
+      ]
+    },
     "closing-body": "Aan iedereen die ons hielp om hier te komen: bedankt. De beste manier om jullie te eren is door te blijven bouwen.",
-    "closing-body-2": "En dit is nog maar het begin.",
+    "closing-body-2": {
+      "text": "En dit is nog maar het begin.",
+      "bold": [
+        "En dit is nog maar het begin."
+      ]
+    },
     "closing-button": "Aan de slag met Gallagher"
   },
   "es": {
@@ -98,15 +203,40 @@
     "hero-heading-2": "años de",
     "hero-heading-3": "Gallagher",
     "intro-heading": "Desde 1927",
-    "intro-body-1": "Hace un siglo, Arthur J. Gallagher colocó su nombre en la puerta de una pequeña firma de corretaje de seguros. Ese nombre implicaba responsabilidades: hacerse presente cada día, hacer el trabajo y hacerse cargo de los resultados.",
+    "intro-body-1": {
+      "text": "Hace un siglo, Arthur J. Gallagher colocó su nombre en la puerta de una pequeña firma de corretaje de seguros. Ese nombre implicaba responsabilidades: hacerse presente cada día, hacer el trabajo y hacerse cargo de los resultados.",
+      "bold": [
+        "hacerse presente cada día, hacer el trabajo y hacerse cargo de los resultados."
+      ]
+    },
     "intro-body-2": "Cien años después, Gallagher creció mucho más de lo que su fundador pudiera haber imaginado. Pero los principios detrás del nombre no cambiaron.",
-    "intro-body-3": "Nuestro centenario es un momento para honrar a las personas que hicieron posible ese progreso: nuestros colegas, clientes, aseguradoras, socios y comunidades. También es un momento para mirar al futuro, porque los valores que nos permitieron llegar aquí son los mismos que nos acompañarán mañana.",
-    "timeline-heading": "Un siglo creando confianza en cada relación.",
+    "intro-body-3": {
+      "text": "Nuestro centenario es un momento para honrar a las personas que hicieron posible ese progreso: nuestros colegas, clientes, aseguradoras, socios y comunidades. También es un momento para mirar al futuro, porque los valores que nos permitieron llegar aquí son los mismos que nos acompañarán mañana.",
+      "bold": [
+        "Nuestro centenario es un momento para honrar a las personas que hicieron posible ese progreso: nuestros colegas, clientes, aseguradoras, socios y comunidades."
+      ]
+    },
+    "timeline-heading": {
+      "text": "Un siglo creando confianza en cada relación.",
+      "bold": [
+        "Un siglo"
+      ]
+    },
     "timeline-body": "Gallagher se forjó a partir de miles de conversaciones, decisiones y compromisos sostenidos durante generaciones. En conjunto, estos momentos cuentan la historia de una cultura que creció sin perder su esencia y de un negocio que continúa generando confianza, una relación a la vez.",
     "timeline-1927": "",
     "timeline-1928": "",
-    "storybook-heading": "Una historia que sigue escribiéndose.",
-    "storybook-body-1": "Las personas, las relaciones y los valores que moldearon lo que Gallagher representa hoy no son simples aspectos de nuestra historia. Son los cimientos de lo que vendrá.",
+    "storybook-heading": {
+      "text": "Una historia que sigue escribiéndose.",
+      "bold": [
+        "que sigue escribiéndose."
+      ]
+    },
+    "storybook-body-1": {
+      "text": "Las personas, las relaciones y los valores que moldearon lo que Gallagher representa hoy no son simples aspectos de nuestra historia. Son los cimientos de lo que vendrá.",
+      "bold": [
+        "Son los cimientos de lo que vendrá."
+      ]
+    },
     "storybook-body-2": "Nuestro libro conmemorativo va más allá de los grandes hitos y destaca las ideas y los valores que proyectamos hacia nuevas oportunidades, nuevos desafíos y nuevos capítulos que aún quedan por escribir.",
     "storybook-button": "Lea nuestra historia",
     "pillars-title-1": "Siempre pensando en usted.",
@@ -118,9 +248,19 @@
     "pillars-title-3": "Siempre acompañándole.",
     "pillars-body-3-1": "Gallagher sigue invirtiendo en especialización, tecnología, talento y asociaciones que ayudan a los clientes a transitar los cambios y avanzar hacia el futuro con confianza. Combinamos capacidades globales con conocimiento local para construir con visión de futuro con plena responsabilidad sobre el presente.",
     "pillars-body-3-2": "Nuestra historia lo demuestra. Nuestro enfoque es el futuro.",
-    "closing-heading": "Lo que comenzó en 1927 nunca fue un negocio. Fue una forma de trabajar fundada en valores e impulsada por millones de personas que creían en ella.",
+    "closing-heading": {
+      "text": "Lo que comenzó en 1927 nunca fue un negocio. Fue una forma de trabajar fundada en valores e impulsada por millones de personas que creían en ella.",
+      "bold": [
+        "Lo que comenzó en 1927 nunca fue un negocio."
+      ]
+    },
     "closing-body": "Gracias a todas las personas que nos ayudaron a llegar aquí. La mejor forma que conocemos de honrarles es seguir construyendo.",
-    "closing-body-2": "Y esto es solo el comienzo.",
+    "closing-body-2": {
+      "text": "Y esto es solo el comienzo.",
+      "bold": [
+        "Y esto es solo el comienzo."
+      ]
+    },
     "closing-button": "Comience hoy con Gallagher"
   },
   "tr": {
@@ -129,15 +269,40 @@
     "hero-heading-2": "Yılını Kutluyoruz",
     "hero-heading-3": "",
     "intro-heading": "1927’den beri",
-    "intro-body-1": "Bir asır önce Arthur J. Gallagher küçük bir sigorta acentesinin kapısına kendi adını yazdırdı. Bu isim beraberinde sorumluluk taşıyordu: orada olmak, işini hakkıyla yapmak ve yaptığı işin arkasında durmak.",
+    "intro-body-1": {
+      "text": "Bir asır önce Arthur J. Gallagher küçük bir sigorta acentesinin kapısına kendi adını yazdırdı. Bu isim beraberinde sorumluluk taşıyordu: orada olmak, işini hakkıyla yapmak ve yaptığı işin arkasında durmak.",
+      "bold": [
+        "orada olmak, işini hakkıyla yapmak ve yaptığı işin arkasında durmak."
+      ]
+    },
     "intro-body-2": "Yüz yıl sonra Gallagher, kurucumuzun hayal edebileceğinin çok ötesine büyüdü. Ancak bu ismin ardındaki ilkeler değişmedi.",
-    "intro-body-3": "100. yıl dönümümüz, bu ilerlemeyi mümkün kılan insanları onurlandırmak için bir fırsat: çalışma arkadaşlarımız, müşterilerimiz, sigorta şirketleri, iş ortaklarımız ve içinde bulunduğumuz topluluklar. Aynı zamanda geleceğe bakmak için de bir fırsat; çünkü bizi bugünlere taşıyan değerler geleceğe de taşıyacak.",
-    "timeline-heading": "Adım adım ilişki kurarak inşa edilmiş bir asır.",
+    "intro-body-3": {
+      "text": "100. yıl dönümümüz, bu ilerlemeyi mümkün kılan insanları onurlandırmak için bir fırsat: çalışma arkadaşlarımız, müşterilerimiz, sigorta şirketleri, iş ortaklarımız ve içinde bulunduğumuz topluluklar. Aynı zamanda geleceğe bakmak için de bir fırsat; çünkü bizi bugünlere taşıyan değerler geleceğe de taşıyacak.",
+      "bold": [
+        "100. yıl dönümümüz, bu ilerlemeyi mümkün kılan insanları onurlandırmak için bir fırsat: çalışma arkadaşlarımız, müşterilerimiz, sigorta şirketleri, iş ortaklarımız ve içinde bulunduğumuz topluluklar."
+      ]
+    },
+    "timeline-heading": {
+      "text": "Adım adım ilişki kurarak inşa edilmiş bir asır.",
+      "bold": [
+        "Adım adım ilişki kurarak inşa edilmiş"
+      ]
+    },
     "timeline-body": "Gallagher, nesiller boyunca sürdürülen binlerce görüşme, karar ve taahhütle şekillendirildi. Bu anlar bir araya gelerek, temelinden ödün vermeden büyüyen bir kültürün ve her ilişkiyle güven kazanmaya devam eden bir şirketin hikâyesini anlatıyor.",
     "timeline-1927": "",
     "timeline-1928": "",
-    "storybook-heading": "Yazılmaya devam eden bir hikâye.",
-    "storybook-body-1": "Gallagher’ı bu noktaya taşıyan insanlar, ilişkiler ve değerler yalnızca geçmişimizin bir parçası değil. Geleceği şekillendirecek olan temeli oluşturuyorlar.",
+    "storybook-heading": {
+      "text": "Yazılmaya devam eden bir hikâye.",
+      "bold": [
+        "Yazılmaya devam eden"
+      ]
+    },
+    "storybook-body-1": {
+      "text": "Gallagher’ı bu noktaya taşıyan insanlar, ilişkiler ve değerler yalnızca geçmişimizin bir parçası değil. Geleceği şekillendirecek olan temeli oluşturuyorlar.",
+      "bold": [
+        "Geleceği şekillendirecek olan temeli oluşturuyorlar."
+      ]
+    },
     "storybook-body-2": "Anı kitabımız; dönüm noktalarının ötesine geçerek yeni fırsatlara, yeni zorluklara ve henüz yazılmamış yeni sayfalara taşıdığımız fikir ve değerlere ışık tutuyor.",
     "storybook-button": "Hikâyemizi okuyun",
     "pillars-title-1": "Odağında siz varsınız.",
@@ -149,9 +314,19 @@
     "pillars-title-3": "Sizinle birlikte ilerliyoruz.",
     "pillars-body-3-1": "Gallagher, müşterilerinin değişime uyum sağlamasına ve geleceğe güvenle ilerlemesine yardımcı olan uzmanlığa, teknolojiye, yeteneklere ve iş ortaklıklarına yatırım yapmayı sürdürüyor. Küresel yetkinliklerimizi yerel bilgi birikimiyle bir araya getiriyor; bugünkü çalışmalarımızın sorumluluğunu üstlenirken uzun vadeli çözümler geliştiriyoruz.",
     "pillars-body-3-2": "Kanıtımız geçmişimiz. Odağımız gelecektir.",
-    "closing-heading": "1927’de başlayan şey, hiçbir zaman yalnızca bir işten ibaret olmadı. Değerlere dayanan ve bu değerlere inanan milyonlarca insanın ileriye taşıdığı bir çalışma biçimiydi.",
+    "closing-heading": {
+      "text": "1927’de başlayan şey, hiçbir zaman yalnızca bir işten ibaret olmadı. Değerlere dayanan ve bu değerlere inanan milyonlarca insanın ileriye taşıdığı bir çalışma biçimiydi.",
+      "bold": [
+        "1927’de başlayan şey, hiçbir zaman yalnızca bir işten ibaret olmadı."
+      ]
+    },
     "closing-body": "Bizi bugünlere taşıyan herkese teşekkür ederiz. Sizi onurlandırmanın en iyi yolu, inşa etmeye devam etmektir.",
-    "closing-body-2": "Ve bu sadece başlangıç.",
+    "closing-body-2": {
+      "text": "Ve bu sadece başlangıç.",
+      "bold": [
+        "Ve bu sadece başlangıç."
+      ]
+    },
     "closing-button": "Gallagher’la yola çıkın"
   },
   "de": {
@@ -160,15 +335,40 @@
     "hero-heading-2": "Jahren",
     "hero-heading-3": "Gallagher",
     "intro-heading": "Seit 1927",
-    "intro-body-1": "Vor einem Jahrhundert gründete Arthur J. Gallagher ein kleines Versicherungsmaklerbüro. Dies war mit Verantwortung verbunden: sich zu zeigen, die Arbeit zu erledigen und dafür einzustehen.",
+    "intro-body-1": {
+      "text": "Vor einem Jahrhundert gründete Arthur J. Gallagher ein kleines Versicherungsmaklerbüro. Dies war mit Verantwortung verbunden: sich zu zeigen, die Arbeit zu erledigen und dafür einzustehen.",
+      "bold": [
+        "sich zu zeigen, die Arbeit zu erledigen und dafür einzustehen."
+      ]
+    },
     "intro-body-2": "Hundert Jahre später ist Gallagher weit mehr als das, was sich unser Gründer hätte vorstellen können. Aber die Grundsätze, für die der Name steht, haben sich nicht geändert.",
-    "intro-body-3": "Unser hundertjähriges Jubiläum ist der richtige Anlass, um die Menschen zu würdigen, die diesen Erfolg ermöglicht haben: unsere Mitarbeiter, Kunden, Versicherungsgesellschaften, Partner und Gemeinschaften. Dies ist ebenfalls ein guter Zeitpunkt, um in die Zukunft zu schauen, denn die Werte, die uns bis hierhin gebracht haben, sind die gleichen, die uns auch zukünftig voranbringen werden.",
-    "timeline-heading": "Ein Jahrhundert, das einzigartige Beziehungen prägte.",
+    "intro-body-3": {
+      "text": "Unser hundertjähriges Jubiläum ist der richtige Anlass, um die Menschen zu würdigen, die diesen Erfolg ermöglicht haben: unsere Mitarbeiter, Kunden, Versicherungsgesellschaften, Partner und Gemeinschaften. Dies ist ebenfalls ein guter Zeitpunkt, um in die Zukunft zu schauen, denn die Werte, die uns bis hierhin gebracht haben, sind die gleichen, die uns auch zukünftig voranbringen werden.",
+      "bold": [
+        "Unser hundertjähriges Jubiläum ist der richtige Anlass, um die Menschen zu würdigen, die diesen Erfolg ermöglicht haben: unsere Mitarbeiter, Kunden, Versicherungsgesellschaften, Partner und Gemeinschaften."
+      ]
+    },
+    "timeline-heading": {
+      "text": "Ein Jahrhundert, das einzigartige Beziehungen prägte.",
+      "bold": [
+        "Ein Jahrhundert,"
+      ]
+    },
     "timeline-body": "Gallagher wurde geprägt durch Tausende von Gesprächen, Entscheidungen und Verpflichtungen, die über Generationen hinweg weitergetragen wurden. Diese Momente sind Ausdruck einer Kultur, die gewachsen ist, ohne ihr Fundament zu verlieren – und eines Unternehmens, das sich kontinuierlich Vertrauen erarbeitet, in allen seiner Beziehungen.",
     "timeline-1927": "",
     "timeline-1928": "",
-    "storybook-heading": "Unsere Geschichte setzt sich fort.",
-    "storybook-body-1": "Die Menschen, Beziehungen und Werte, die Gallagher zu dem gemacht haben, was es heute ist, sind nicht nur einfach Teil unserer Geschichte. Sie sind das Fundament dessen, was folgen wird.",
+    "storybook-heading": {
+      "text": "Unsere Geschichte setzt sich fort.",
+      "bold": [
+        "setzt sich fort."
+      ]
+    },
+    "storybook-body-1": {
+      "text": "Die Menschen, Beziehungen und Werte, die Gallagher zu dem gemacht haben, was es heute ist, sind nicht nur einfach Teil unserer Geschichte. Sie sind das Fundament dessen, was folgen wird.",
+      "bold": [
+        "Sie sind das Fundament dessen, was folgen wird."
+      ]
+    },
     "storybook-body-2": "Unser Jubiläumsbuch blickt über die erreichten Meilensteine ​hinaus – auf die Ideen und Werte, die wir mitnehmen in neue Chancen, neue Herausforderungen und neue Kapitel, die noch zu schreiben sind.",
     "storybook-button": "Unsere Geschichte lesen",
     "pillars-title-1": "Sie stehen im Mittelpunkt.",
@@ -180,9 +380,19 @@
     "pillars-title-3": "Die Zukunft – mit Ihnen.",
     "pillars-body-3-1": "Gallagher investiert weiterhin in Fachwissen, Technologie, Talente und Partnerschaften, die Kunden dabei unterstützen, Veränderungen zu bewältigen und mit Zuversicht neue Aufgaben zu bewältigen. Wir bringen globale Kompetenzen und lokales Verständnis zusammen und planen langfristig, ohne hierbei die Verantwortung für die gegenwärtigen Handlungen aus dem Auge zu verlieren.",
     "pillars-body-3-2": "Die Vergangenheit bestätigt uns. Die Zukunft ist unser Fokus.",
-    "closing-heading": "Was 1927 begann war immer mehr als nur ein Geschäft. Es war eine auf Werten beruhende Arbeitsweise, die von Millionen von Menschen, die von dieser Arbeitseise überzeugt waren, vorangebracht wurde.",
+    "closing-heading": {
+      "text": "Was 1927 begann war immer mehr als nur ein Geschäft. Es war eine auf Werten beruhende Arbeitsweise, die von Millionen von Menschen, die von dieser Arbeitseise überzeugt waren, vorangebracht wurde.",
+      "bold": [
+        "Was 1927 begann war immer mehr als nur ein Geschäft."
+      ]
+    },
     "closing-body": "An alle, die uns dahin gebracht haben, wo wir heute sind: ein herzliches Dankeschön! Die beste Weise, Sie zu würdigen, ist, unsere Geschichte gemeinsam fortzusetzen.",
-    "closing-body-2": "Und das ist erst der Anfang.",
+    "closing-body-2": {
+      "text": "Und das ist erst der Anfang.",
+      "bold": [
+        "Und das ist erst der Anfang."
+      ]
+    },
     "closing-button": "Gallagher kennenlernen"
   },
   "sv": {
@@ -191,15 +401,40 @@
     "hero-heading-2": "år med",
     "hero-heading-3": "Gallagher",
     "intro-heading": "Sedan 1927",
-    "intro-body-1": "För ett sekel sedan satte Arthur J. Gallagher upp sin namnskylt på dörren till en liten försäkringsförmedlare. Bakom det namnet fanns ett ansvar: att dyka upp, utföra arbetet och stå för det.",
+    "intro-body-1": {
+      "text": "För ett sekel sedan satte Arthur J. Gallagher upp sin namnskylt på dörren till en liten försäkringsförmedlare. Bakom det namnet fanns ett ansvar: att dyka upp, utföra arbetet och stå för det.",
+      "bold": [
+        "att dyka upp, utföra arbetet och stå för det."
+      ]
+    },
     "intro-body-2": "Hundra år senare har Gallagher vuxit sig långt större än i grundarens vildaste fantasier. Men principerna bakom namnet har inte förändrats.",
-    "intro-body-3": "Vårt 100-årsjubileum är ett tillfälle att hedra människorna som har möjliggjort den här utvecklingen: våra medarbetare, kunder, försäkringsbolag, partner och lokalsamhällen. Det är också ett tillfälle för att blicka framåt – det är ju precis samma värden som har tagit oss hit som kommer att ta oss framåt.",
-    "timeline-heading": "Ett århundrade har byggts upp, en relation i taget.",
+    "intro-body-3": {
+      "text": "Vårt 100-årsjubileum är ett tillfälle att hedra människorna som har möjliggjort den här utvecklingen: våra medarbetare, kunder, försäkringsbolag, partner och lokalsamhällen. Det är också ett tillfälle för att blicka framåt – det är ju precis samma värden som har tagit oss hit som kommer att ta oss framåt.",
+      "bold": [
+        "Vårt 100-årsjubileum är ett tillfälle att hedra människorna som har möjliggjort den här utvecklingen: våra medarbetare, kunder, försäkringsbolag, partner och lokalsamhällen."
+      ]
+    },
+    "timeline-heading": {
+      "text": "Ett århundrade har byggts upp, en relation i taget.",
+      "bold": [
+        "Ett århundrade"
+      ]
+    },
     "timeline-body": "Gallagher har formats av tusentals samtal, beslut och åtaganden som har förts vidare mellan generationer. Tillsammans berättar dessa ögonblick om en kultur som har vuxit utan att tappa fotfästet och ett företag som fortsätter att bygga upp tilliten – en relation i taget.",
     "timeline-1927": "",
     "timeline-1928": "",
-    "storybook-heading": "En berättelse som fortfarande skrivs.",
-    "storybook-body-1": "Människorna, relationerna och värderingarna som har lett Gallagher till det här ögonblicket är inte bara en del av vår historia. De är grunden till det som ska komma härnäst.",
+    "storybook-heading": {
+      "text": "En berättelse som fortfarande skrivs.",
+      "bold": [
+        "som fortfarande skrivs."
+      ]
+    },
+    "storybook-body-1": {
+      "text": "Människorna, relationerna och värderingarna som har lett Gallagher till det här ögonblicket är inte bara en del av vår historia. De är grunden till det som ska komma härnäst.",
+      "bold": [
+        "De är grunden till det som ska komma härnäst."
+      ]
+    },
     "storybook-body-2": "Vår minnesbok ser bortom milstolparna och tittar på idéerna och värderingarna som vi för vidare för att skapa nya möjligheter, utmaningar och kapitel som ännu inte har skrivits.",
     "storybook-button": "Läs vår berättelse",
     "pillars-title-1": "Byggt runt dig.",
@@ -211,9 +446,19 @@
     "pillars-title-3": "Vi går framåt med dig.",
     "pillars-body-3-1": "Gallagher fortsätter att investera i expertis, teknik, kompetens och partnerskap som hjälper kunderna att självsäkert ta sig fram på en förändrad spelplan. Vi för samman globala kunskaper med lokal förståelse för att bygga långsiktigt samtidigt som vi fortsätter att ta ansvar för det vi gör i dag.",
     "pillars-body-3-2": "Vår historia är vårt bevis. Framtiden är vårt fokus.",
-    "closing-heading": "Det som tog sin början 1927 var aldrig bara en affärsverksamhet. Det var ett arbetssätt som grundades på värderingar som har förts vidare av miljoner av människor som tror på dem.",
+    "closing-heading": {
+      "text": "Det som tog sin början 1927 var aldrig bara en affärsverksamhet. Det var ett arbetssätt som grundades på värderingar som har förts vidare av miljoner av människor som tror på dem.",
+      "bold": [
+        "Det som tog sin början 1927 var aldrig bara en affärsverksamhet."
+      ]
+    },
     "closing-body": "Vi vill tacka alla er som har hjälpt oss att nå ända hit. Det bästa sättet vi kan hedra er på är att fortsätta bygga vidare.",
-    "closing-body-2": "Det här är bara början.",
+    "closing-body-2": {
+      "text": "Det här är bara början.",
+      "bold": [
+        "Det här är bara början."
+      ]
+    },
     "closing-button": "Kom igång med Gallagher"
   },
   "pt": {
@@ -222,15 +467,40 @@
     "hero-heading-2": "anos da",
     "hero-heading-3": "Gallagher",
     "intro-heading": "Desde 1927",
-    "intro-body-1": "Há um século, Arthur J. Gallagher colocou seu nome na porta de uma pequena corretora de seguros. Esse nome trazia consigo uma responsabilidade: estar presente, fazer o trabalho e assumir a responsabilidade por ele.",
+    "intro-body-1": {
+      "text": "Há um século, Arthur J. Gallagher colocou seu nome na porta de uma pequena corretora de seguros. Esse nome trazia consigo uma responsabilidade: estar presente, fazer o trabalho e assumir a responsabilidade por ele.",
+      "bold": [
+        "estar presente, fazer o trabalho e assumir a responsabilidade por ele"
+      ]
+    },
     "intro-body-2": "Cem anos depois, a Gallagher cresceu muito além do que nosso fundador poderia ter imaginado. Mas os princípios por trás desse nome continuam os mesmos.",
-    "intro-body-3": "Nosso centenário é um momento para homenagear as pessoas que tornaram esse progresso possível: nossos colegas, clientes, seguradoras, parceiros e comunidades. Também é um momento para olhar para o futuro, pois os valores que nos trouxeram até aqui são os mesmos que nos levarão adiante.",
-    "timeline-heading": "Um século construído relacionamento por relacionamento.",
+    "intro-body-3": {
+      "text": "Nosso centenário é um momento para homenagear as pessoas que tornaram esse progresso possível: nossos colegas, clientes, seguradoras, parceiros e comunidades. Também é um momento para olhar para o futuro, pois os valores que nos trouxeram até aqui são os mesmos que nos levarão adiante.",
+      "bold": [
+        "Nosso centenário é um momento para homenagear as pessoas que tornaram esse progresso possível: nossos colegas, clientes, seguradoras, parceiros e comunidades."
+      ]
+    },
+    "timeline-heading": {
+      "text": "Um século construído relacionamento por relacionamento.",
+      "bold": [
+        "Um século"
+      ]
+    },
     "timeline-body": "A Gallagher foi moldada por milhares de conversas, decisões e compromissos que atravessaram gerações. Juntos, esses momentos contam a história de uma cultura que cresceu sem perder suas raízes e de uma empresa que continua conquistando a confiança das pessoas, um relacionamento de cada vez.",
     "timeline-1927": "",
     "timeline-1928": "",
-    "storybook-heading": "Uma história que continua sendo escrita.",
-    "storybook-body-1": "As pessoas, os relacionamentos e os valores que trouxeram a Gallagher até este momento não fazem simplesmente parte da nossa história. Eles são a base do que vem pela frente.",
+    "storybook-heading": {
+      "text": "Uma história que continua sendo escrita.",
+      "bold": [
+        "continua sendo escrita"
+      ]
+    },
+    "storybook-body-1": {
+      "text": "As pessoas, os relacionamentos e os valores que trouxeram a Gallagher até este momento não fazem simplesmente parte da nossa história. Eles são a base do que vem pela frente.",
+      "bold": [
+        "Eles são a base do que vem pela frente."
+      ]
+    },
     "storybook-body-2": "Nosso livro comemorativo vai além dos marcos históricos e apresenta as ideias e os valores que levamos adiante rumo a novas oportunidades, novos desafios e novos capítulos ainda por escrever.",
     "storybook-button": "Leia nossa história",
     "pillars-title-1": "Construída em torno de você.",
@@ -244,7 +514,12 @@
     "pillars-body-3-2": "Nossa história é a prova do que somos. O futuro é o nosso foco.",
     "closing-heading": "O que começou em 1927 nunca foi apenas um negócio. Era uma maneira de trabalhar, fundamentada em valores e levada adiante por milhões de pessoas que acreditaram nela.",
     "closing-body": "A todos que nos ajudaram a chegar até aqui, nosso muito obrigado. A melhor maneira que conhecemos de honrá-los é continuar construindo.",
-    "closing-body-2": "E isso é apenas o começo.",
+    "closing-body-2": {
+      "text": "E isso é apenas o começo.",
+      "bold": [
+        "E isso é apenas o começo."
+      ]
+    },
     "closing-button": "Comece com a Gallagher"
   },
   "zh": {
@@ -253,15 +528,40 @@
     "hero-heading-2": "週年",
     "hero-heading-3": "",
     "intro-heading": "始於 1927 年",
-    "intro-body-1": "一世紀前，Arthur J. Gallagher 在一家小型保險經紀公司的門上掛起了自己的名字。這個名字肩負著一份責任：親力親為、踏實耕耘，並負責到底。",
+    "intro-body-1": {
+      "text": "一世紀前，Arthur J. Gallagher 在一家小型保險經紀公司的門上掛起了自己的名字。這個名字肩負著一份責任：親力親為、踏實耕耘，並負責到底。",
+      "bold": [
+        "親力親為、踏實耕耘，並負責到底。"
+      ]
+    },
     "intro-body-2": "百年後的今天，Gallagher 的成長規模已遠超創辦人當初的想像。然而，這個名字背後所秉持的原則始終未變。",
-    "intro-body-3": "一百週年是一個向所有促成這份成就的人致敬的時刻：包括我們的同仁、客戶、保險公司、合作夥伴、及所在社區。這同時也是展望未來的時刻，因為帶領我們走到今天的價值觀，也正是引領我們繼續前行的力量。",
-    "timeline-heading": "點滴累積的每一段關係，構築出百年基業。",
+    "intro-body-3": {
+      "text": "一百週年是一個向所有促成這份成就的人致敬的時刻：包括我們的同仁、客戶、保險公司、合作夥伴、及所在社區。這同時也是展望未來的時刻，因為帶領我們走到今天的價值觀，也正是引領我們繼續前行的力量。",
+      "bold": [
+        "一百週年是一個向所有促成這份成就的人致敬的時刻：包括我們的同仁、客戶、保險公司、合作夥伴、及所在社區。"
+      ]
+    },
+    "timeline-heading": {
+      "text": "點滴累積的每一段關係，構築出百年基業。",
+      "bold": [
+        "百年基業"
+      ]
+    },
     "timeline-body": "無數次的對話、決策與世代傳承的承諾，共同塑造了今日的 Gallagher。這些時刻交織成動人的故事：展現出一種在成長茁壯中始終不忘初心的企業文化，以及一家透過建立每一段關係而持續贏得信賴的企業。",
     "timeline-1927": "",
     "timeline-1928": "",
-    "storybook-heading": "未完待續的精彩篇章。",
-    "storybook-body-1": "帶領 Gallagher 走到今日的每一位夥伴、每一段關係與核心價值觀，不僅僅是我們歷史的一部分。這些更是我們開創未來的基石。",
+    "storybook-heading": {
+      "text": "未完待續的精彩篇章。",
+      "bold": [
+        "未完待續的精彩篇章。"
+      ]
+    },
+    "storybook-body-1": {
+      "text": "帶領 Gallagher 走到今日的每一位夥伴、每一段關係與核心價值觀，不僅僅是我們歷史的一部分。這些更是我們開創未來的基石。",
+      "bold": [
+        "這些更是我們開創未來的基石。"
+      ]
+    },
     "storybook-body-2": "我們的百年紀念專書不僅回顧重要里程碑，更著眼於我們所傳承的理念與價值觀，引領我們迎向新契機、新挑戰，並書寫尚未展開的全新篇章。",
     "storybook-button": "閱讀我們的故事",
     "pillars-title-1": "一切以您為本。",
@@ -275,7 +575,12 @@
     "pillars-body-3-2": "歷史是最好的證明。未來是我們專注的方向。",
     "closing-heading": "始於 1927 年的這一切，從來就不只是一門生意。這更是一種深植於核心價值的工作態度，並由數百萬名深信這份理念的人們代代傳承下去。",
     "closing-body": "謹向所有協助我們走到今天的每一位夥伴，致上最誠摯的感謝。我們心中致敬大家最好的方式， 就是繼續向前建設。",
-    "closing-body-2": "而這僅僅只是個開始。",
+    "closing-body-2": {
+      "text": "而這僅僅只是個開始。",
+      "bold": [
+        "而這僅僅只是個開始。"
+      ]
+    },
     "closing-button": "與 Gallagher 攜手啟程"
   },
   "fi": {
@@ -284,15 +589,40 @@
     "hero-heading-2": "vuotista taivalta",
     "hero-heading-3": "",
     "intro-heading": "Jo vuodesta 1927",
-    "intro-body-1": "Sata vuotta sitten Arthur J. Gallagher laittoi nimensä pienen vakuutustoimiston oveen. Tuo nimi merkitsi vastuuta: läsnäoloa, työn tekemistä ja lupausten pitämistä.",
+    "intro-body-1": {
+      "text": "Sata vuotta sitten Arthur J. Gallagher laittoi nimensä pienen vakuutustoimiston oveen. Tuo nimi merkitsi vastuuta: läsnäoloa, työn tekemistä ja lupausten pitämistä.",
+      "bold": [
+        "läsnäoloa, työn tekemistä ja lupausten pitämistä."
+      ]
+    },
     "intro-body-2": "Sata vuotta myöhemmin Gallagher on kasvanut paljon suuremmaksi kuin perustajamme olisi koskaan osannut kuvitella. Nimeen liittyvät periaatteet ovat kuitenkin pysyneet samoina.",
-    "intro-body-3": "100-vuotisjuhlamme on tilaisuus osoittaa kunnioitusta kaikille, jotka ovat mahdollistaneet tämän kehityksen: työntekijöillemme, asiakkaillemme, vakuutuskumppaneillemme, yhteistyökumppaneillemme ja yhteisöille, joissa toimimme. Samalla katsomme tulevaisuuteen, sillä arvot, jotka ovat johdattaneet meidät tänne saakka, vievät meitä eteenpäin myös tulevaisuudessa.",
-    "timeline-heading": "Vuosisata, joka on rakennettu yksi asiakassuhde kerrallaan.",
+    "intro-body-3": {
+      "text": "100-vuotisjuhlamme on tilaisuus osoittaa kunnioitusta kaikille, jotka ovat mahdollistaneet tämän kehityksen: työntekijöillemme, asiakkaillemme, vakuutuskumppaneillemme, yhteistyökumppaneillemme ja yhteisöille, joissa toimimme. Samalla katsomme tulevaisuuteen, sillä arvot, jotka ovat johdattaneet meidät tänne saakka, vievät meitä eteenpäin myös tulevaisuudessa.",
+      "bold": [
+        "100-vuotisjuhlamme on tilaisuus osoittaa kunnioitusta kaikille, jotka ovat mahdollistaneet tämän kehityksen: työntekijöillemme, asiakkaillemme, vakuutuskumppaneillemme, yhteistyökumppaneillemme ja yhteisöille, joissa toimimme."
+      ]
+    },
+    "timeline-heading": {
+      "text": "Vuosisata, joka on rakennettu yksi asiakassuhde kerrallaan.",
+      "bold": [
+        "Vuosisata"
+      ]
+    },
     "timeline-body": "Gallagherin kehitystä ovat muovanneet tuhannet keskustelut, päätökset ja sitoumukset, joita on vaalittu sukupolvesta toiseen. Yhdessä nämä hetket kertovat tarinaa yrityskulttuurista, joka on kasvanut menettämättä perustastaan kumpuavia arvojaan, sekä liiketoiminnasta, jossa luottamus ansaitaan yhä uudelleen, yksi asiakassuhde kerrallaan.",
     "timeline-1927": "",
     "timeline-1928": "",
-    "storybook-heading": "Tarina, jonka kirjoittaminen jatkuu yhä.",
-    "storybook-body-1": "Gallagherin tähänastisen matkan mahdollistaneet ihmiset, ihmissuhteet ja arvot eivät ole vain osa historiaamme. Ne luovat perustan tulevalle.",
+    "storybook-heading": {
+      "text": "Tarina, jonka kirjoittaminen jatkuu yhä.",
+      "bold": [
+        "jonka kirjoittaminen jatkuu yhä."
+      ]
+    },
+    "storybook-body-1": {
+      "text": "Gallagherin tähänastisen matkan mahdollistaneet ihmiset, ihmissuhteet ja arvot eivät ole vain osa historiaamme. Ne luovat perustan tulevalle.",
+      "bold": [
+        "Ne luovat perustan tulevalle."
+      ]
+    },
     "storybook-body-2": "Juhlakirjamme tarkastelee merkkipaalujen lisäksi myös niitä ajatuksia ja arvoja, jotka kulkevat mukanamme kohti uusia mahdollisuuksia, uusia haasteita ja vielä kirjoittamattomia lukuja.",
     "storybook-button": "Lue tarinamme",
     "pillars-title-1": "Sinua varten rakennettu.",
@@ -304,9 +634,19 @@
     "pillars-title-3": "Yhdessä eteenpäin.",
     "pillars-body-3-1": "Gallagher panostaa jatkossakin asiantuntemukseen, teknologiaan, työntekijöihin ja kumppanuuksiin, joiden avulla asiakkaamme voivat navigoida muutoksissa ja edetä luottavaisin mielin. Yhdistämme maailmanlaajuisen osaamisen paikalliseen tuntemukseen, rakennamme pitkäjänteisesti ja kannamme samalla vastuun tämän päivän toiminnastamme.",
     "pillars-body-3-2": "Historia on näyttömme. Tulevaisuus on tavoitteemme.",
-    "closing-heading": "Vuonna 1927 alkanut toiminta ei ole koskaan ollut pelkkää liiketoimintaa. Kyse on toimintatavasta, joka perustuu vahvoihin arvoihin ja jota vievät eteenpäin miljoonat ihmiset, jotka uskovat siihen.",
+    "closing-heading": {
+      "text": "Vuonna 1927 alkanut toiminta ei ole koskaan ollut pelkkää liiketoimintaa. Kyse on toimintatavasta, joka perustuu vahvoihin arvoihin ja jota vievät eteenpäin miljoonat ihmiset, jotka uskovat siihen.",
+      "bold": [
+        "Vuonna 1927 alkanut toiminta ei ole koskaan ollut pelkkää liiketoimintaa."
+      ]
+    },
     "closing-body": "Kiitos kaikille, jotka ovat olleet mukana matkallamme tähän saakka. Paras tapa osoittaa arvostustamme teitä kohtaan on jatkaa rakentamista ja kehittymistä.",
-    "closing-body-2": "Tämä on vasta alkua.",
+    "closing-body-2": {
+      "text": "Tämä on vasta alkua.",
+      "bold": [
+        "Tämä on vasta alkua."
+      ]
+    },
     "closing-button": "Aloita yhteistyö Gallagherin kanssa"
   }
 }
