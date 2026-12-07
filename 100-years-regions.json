@@ -1,0 +1,29 @@
+{
+  "defaultRegion": "default",
+  "regions": {
+    "default": {
+      "path": "/100/",
+      "defaultLanguage": "en",
+      "closingUrl": "https://www.ajg.com/",
+      "footer": [
+        {"id": "contact", "url": "https://www.ajg.com/contact-us/", "labels": {"en": "Contact Us"}},
+        {"id": "terms", "url": "https://www.ajg.com/terms-of-use/", "labels": {"en": "Terms of Use"}},
+        {"id": "privacy", "url": "https://www.ajg.com/global-privacy-notice/", "labels": {"en": "Global Privacy Notice"}},
+        {"id": "cookies", "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html", "labels": {"en": "Cookie Policy"}},
+        {"id": "do-not-sell", "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html", "labels": {"en": "Do Not Sell or Share My Personal Information - US Residents"}}
+      ]
+    },
+    "co": {
+      "path": "/co/100/",
+      "defaultLanguage": "es",
+      "closingUrl": "https://www.ajg.com/co/",
+      "footer": [
+        {"id": "cookies", "url": "", "labels": {"es": "Politica de Cookies", "en": "Cookie Policy"}},
+        {"id": "terms", "url": "https://www.ajg.com/terms-of-use/", "labels": {"es": "Terminos de uso (en ingles)", "en": "Terms of Use (in English)"}},
+        {"id": "privacy", "url": "https://www.ajg.com/co/politica-privacidad-global/", "labels": {"es": "Aviso de Privacidad", "en": "Privacy Notice"}},
+        {"id": "regulatory", "url": "https://www.ajg.com/co/informacion-regulatoria/", "labels": {"es": "Información reglamentaria", "en": "Regulatory Information"}},
+        {"id": "consumer-advocate", "url": "https://www.ajg.com/co/-/media/files/gallagher/co/defensor-del-consumidor-financiero.pdf", "labels": {"es": "Defensor del Consumidor Financiero", "en": "Financial Consumer Advocate"}}
+      ]
+    }
+  }
+}
