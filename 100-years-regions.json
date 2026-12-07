@@ -6,11 +6,91 @@
       "defaultLanguage": "en",
       "closingUrl": "https://www.ajg.com/",
       "footer": [
-        {"id": "contact", "url": "https://www.ajg.com/contact-us/", "labels": {"en": "Contact Us"}},
-        {"id": "terms", "url": "https://www.ajg.com/terms-of-use/", "labels": {"en": "Terms of Use"}},
-        {"id": "privacy", "url": "https://www.ajg.com/global-privacy-notice/", "labels": {"en": "Global Privacy Notice"}},
-        {"id": "cookies", "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html", "labels": {"en": "Cookie Policy"}},
-        {"id": "do-not-sell", "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html", "labels": {"en": "Do Not Sell or Share My Personal Information - US Residents"}}
+        {
+          "id": "contact",
+          "url": "https://www.ajg.com/contact-us/",
+          "labels": {
+            "en": "Contact Us",
+            "es": "Contáctenos",
+            "fr-be": "Contactez-nous",
+            "fr-ca": "Nous joindre",
+            "nl": "Contact opnemen",
+            "fi": "Ota yhteyttä",
+            "de": "Kontakt",
+            "pt": "Entre em contacto",
+            "sv": "Kontakta oss",
+            "zh": "聯絡我們",
+            "tr": "Bize Ulaşın"
+          }
+        },
+        {
+          "id": "terms",
+          "url": "https://www.ajg.com/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use",
+            "es": "Términos de uso",
+            "fr-be": "Conditions d’utilisation",
+            "fr-ca": "Conditions d’utilisation",
+            "nl": "Gebruiksvoorwaarden",
+            "fi": "Käyttöehdot",
+            "de": "Nutzungsbedingungen",
+            "pt": "Termos de utilização",
+            "sv": "Användarvillkor",
+            "zh": "使用條款",
+            "tr": "Kullanım Koşulları"
+          }
+        },
+        {
+          "id": "privacy",
+          "url": "https://www.ajg.com/global-privacy-notice/",
+          "labels": {
+            "en": "Global Privacy Notice",
+            "es": "Aviso global de privacidad",
+            "fr-be": "Avis de confidentialité mondial",
+            "fr-ca": "Avis mondial de confidentialité",
+            "nl": "Wereldwijde privacyverklaring",
+            "fi": "Maailmanlaajuinen tietosuojailmoitus",
+            "de": "Globale Datenschutzerklärung",
+            "pt": "Aviso global de privacidade",
+            "sv": "Globalt integritetsmeddelande",
+            "zh": "全球私隱聲明",
+            "tr": "Küresel Gizlilik Bildirimi"
+          }
+        },
+        {
+          "id": "cookies",
+          "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
+          "labels": {
+            "en": "Cookie Policy",
+            "es": "Política de cookies",
+            "fr-be": "Politique relative aux cookies",
+            "fr-ca": "Politique relative aux témoins",
+            "nl": "Cookiebeleid",
+            "fi": "Evästekäytäntö",
+            "de": "Cookie-Richtlinie",
+            "pt": "Política de cookies",
+            "sv": "Cookiepolicy",
+            "zh": "Cookie 政策",
+            "tr": "Çerez Politikası"
+          }
+        },
+        {
+          "id": "do-not-sell",
+          "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
+          "labels": {
+            "en": "Do Not Sell or Share My Personal Information - US Residents",
+            "es": "No vender ni compartir mi información personal - Residentes de EE. UU.",
+            "fr-be": "Ne pas vendre ni partager mes informations personnelles - Résidents des États-Unis",
+            "fr-ca": "Ne pas vendre ni partager mes renseignements personnels - Résidents des États-Unis",
+            "nl": "Mijn persoonsgegevens niet verkopen of delen - Inwoners van de VS",
+            "fi": "Älä myy tai jaa henkilötietojani - Yhdysvaltain asukkaat",
+            "de": "Meine personenbezogenen Daten nicht verkaufen oder weitergeben - Einwohner der USA",
+            "pt": "Não vender nem partilhar as minhas informações pessoais - Residentes nos EUA",
+            "sv": "Sälj eller dela inte mina personuppgifter - Invånare i USA",
+            "zh": "請勿出售或分享我的個人資料 - 美國居民",
+            "tr": "Kişisel Bilgilerimi Satmayın veya Paylaşmayın - ABD Sakinleri"
+          }
+        }
       ]
     },
     "co": {
@@ -18,11 +98,91 @@
       "defaultLanguage": "es",
       "closingUrl": "https://www.ajg.com/co/",
       "footer": [
-        {"id": "cookies", "url": "", "labels": {"es": "Politica de Cookies", "en": "Cookie Policy"}},
-        {"id": "terms", "url": "https://www.ajg.com/terms-of-use/", "labels": {"es": "Terminos de uso (en ingles)", "en": "Terms of Use (in English)"}},
-        {"id": "privacy", "url": "https://www.ajg.com/co/politica-privacidad-global/", "labels": {"es": "Aviso de Privacidad", "en": "Privacy Notice"}},
-        {"id": "regulatory", "url": "https://www.ajg.com/co/informacion-regulatoria/", "labels": {"es": "Información reglamentaria", "en": "Regulatory Information"}},
-        {"id": "consumer-advocate", "url": "https://www.ajg.com/co/-/media/files/gallagher/co/defensor-del-consumidor-financiero.pdf", "labels": {"es": "Defensor del Consumidor Financiero", "en": "Financial Consumer Advocate"}}
+        {
+          "id": "cookies",
+          "url": "",
+          "labels": {
+            "en": "Cookie Policy",
+            "es": "Política de Cookies",
+            "fr-be": "Politique relative aux cookies",
+            "fr-ca": "Politique relative aux témoins",
+            "nl": "Cookiebeleid",
+            "fi": "Evästekäytäntö",
+            "de": "Cookie-Richtlinie",
+            "pt": "Política de cookies",
+            "sv": "Cookiepolicy",
+            "zh": "Cookie 政策",
+            "tr": "Çerez Politikası"
+          }
+        },
+        {
+          "id": "terms",
+          "url": "https://www.ajg.com/terms-of-use/",
+          "labels": {
+            "en": "Terms of Use (in English)",
+            "es": "Términos de uso (en inglés)",
+            "fr-be": "Conditions d’utilisation (en anglais)",
+            "fr-ca": "Conditions d’utilisation (en anglais)",
+            "nl": "Gebruiksvoorwaarden (in het Engels)",
+            "fi": "Käyttöehdot (englanniksi)",
+            "de": "Nutzungsbedingungen (auf Englisch)",
+            "pt": "Termos de utilização (em inglês)",
+            "sv": "Användarvillkor (på engelska)",
+            "zh": "使用條款（英文）",
+            "tr": "Kullanım Koşulları (İngilizce)"
+          }
+        },
+        {
+          "id": "privacy",
+          "url": "https://www.ajg.com/co/politica-privacidad-global/",
+          "labels": {
+            "en": "Privacy Notice",
+            "es": "Aviso de Privacidad",
+            "fr-be": "Avis de confidentialité",
+            "fr-ca": "Avis de confidentialité",
+            "nl": "Privacyverklaring",
+            "fi": "Tietosuojailmoitus",
+            "de": "Datenschutzhinweis",
+            "pt": "Aviso de privacidade",
+            "sv": "Integritetsmeddelande",
+            "zh": "私隱聲明",
+            "tr": "Gizlilik Bildirimi"
+          }
+        },
+        {
+          "id": "regulatory",
+          "url": "https://www.ajg.com/co/informacion-regulatoria/",
+          "labels": {
+            "en": "Regulatory Information",
+            "es": "Información reglamentaria",
+            "fr-be": "Informations réglementaires",
+            "fr-ca": "Renseignements réglementaires",
+            "nl": "Regelgevende informatie",
+            "fi": "Sääntelytiedot",
+            "de": "Regulatorische Informationen",
+            "pt": "Informações regulamentares",
+            "sv": "Regulatorisk information",
+            "zh": "監管資訊",
+            "tr": "Düzenleyici Bilgiler"
+          }
+        },
+        {
+          "id": "consumer-advocate",
+          "url": "https://www.ajg.com/co/-/media/files/gallagher/co/defensor-del-consumidor-financiero.pdf",
+          "labels": {
+            "en": "Financial Consumer Advocate",
+            "es": "Defensor del Consumidor Financiero",
+            "fr-be": "Défenseur des consommateurs financiers",
+            "fr-ca": "Défenseur des consommateurs de services financiers",
+            "nl": "Belangenbehartiger voor financiële consumenten",
+            "fi": "Finanssipalvelujen kuluttaja-asiamies",
+            "de": "Ombudsstelle für Finanzdienstleistungskunden",
+            "pt": "Provedor do consumidor financeiro",
+            "sv": "Ombud för finansiella konsumenter",
+            "zh": "金融消費者權益代表",
+            "tr": "Finansal Tüketici Temsilcisi"
+          }
+        }
       ]
     }
   }
