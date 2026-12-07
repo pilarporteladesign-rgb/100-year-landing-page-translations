@@ -3,11 +3,9 @@
 
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
-
-  <title>Gallagher 100 Years - Default Test</title>
+  <title>Gallagher 100 Years | Default Test</title>
 
   <style>
     html, body {
@@ -20,7 +18,9 @@
 
 <body>
 
-  <!-- CEROS FLEX INLINE -->
+  <!-- ================================================== -->
+  <!-- CEROS FLEX INLINE EXPERIENCE -->
+  <!-- ================================================== -->
 
   <div
     data-flex-inline
@@ -31,2524 +31,592 @@
 
   <script src="https://assets.ceros.site/js/flex-client.js"></script>
 
-<div data-flex-inline style="height: 100vh" data-flex-manifest-url="https://arthur-j-gallagher.ceros.site/100-years/manifest.v1.json" data-ceros-analytics="enabled"></div>
-<script src="https://assets.ceros.site/js/flex-client.js"></script>
 
-<script type="module">
-
-/*
-============================================================
-SCRIPT 1: FULL VIEWPORT HEIGHT SECTIONS
-============================================================
-
-PROJECT:
-Gallagher 100-Year Anniversary
-
-PLATFORM:
-Sitecore + Ceros Flex Inline
-
-PURPOSE:
-Automatically resize selected Ceros Flex sections to
-match the browser viewport height while respecting
-their configured minimum heights.
-
-SECTIONS:
-1. Hero
-   SDK Locator: hero-section
-   Minimum Height: 400px
-
-2. Timeline
-   SDK Locator: timeline-section
-   Minimum Height: 824px
-   Preserves original authored height if larger.
-
-BEHAVIOR:
-- Updates section heights on initial load.
-- Updates heights when the browser resizes.
-- Supports mobile viewport changes.
-- Reconnects after Ceros page navigation.
-- Preserves normal page scrolling.
-
-INSTALLATION:
-Add to Sitecore after the Ceros Flex Inline embed,
-preferably before the closing body tag.
-
-IMPORTANT:
-This script must run on the Sitecore host page.
-Ceros Flex Inline does not execute Custom HTML
-saved inside the Ceros experience.
-
-============================================================
-END SCRIPT INFORMATION
-============================================================
-*/
-
-import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
-
-// ==========================================
-// CONFIGURATION
-// ==========================================
-
-const FULL_HEIGHT_SECTIONS = [
-  {
-    locator: 'hero-section',
-    minHeight: 400,
-    preserveContentHeight: false
-  },
-  {
-    locator: 'timeline-section',
-    minHeight: 824,
-    preserveContentHeight: true
-  }
-];
-
-const MIN_VALID_VIEWPORT_HEIGHT = 200;
-
-// ==========================================
-// FIND CEROS INLINE CONTAINER
-// ==========================================
-
-const container = document.querySelector(
-  '[data-flex-inline][data-flex-manifest-url]'
-);
-
-if (!container) {
-
-  console.warn(
-    '[SCRIPT 1] Ceros Inline container not found.'
-  );
-
-} else {
-
-  let sections = [];
-  let resizeFrame = null;
-
-  // ==========================================
-  // CONNECT AND BIND SECTIONS
-  // ==========================================
-
-  async function bindSections() {
-
-    try {
-
-      const experience = await connect(container);
-
-      sections = FULL_HEIGHT_SECTIONS.map(config => {
-
-        const component = experience
-          .findByLocator(config.locator)
-          .only();
-
-        const element = component.getElement();
-
-        if (!element) {
-
-          console.warn(
-            '[SCRIPT 1] Section not found:',
-            config.locator
-          );
-
-          return null;
-        }
-
-        const originalHeight =
-          Number(element.getAttribute('height')) || 0;
-
-        console.log(
-          '[SCRIPT 1] Connected:',
-          config.locator
-        );
-
-        return {
-          ...config,
-          element,
-          originalHeight,
-          lastHeight: null
-        };
-
-      }).filter(Boolean);
-
-      scheduleUpdate();
-
-    } catch (error) {
-
-      console.error(
-        '[SCRIPT 1] Connection failed:',
-        error
-      );
-
-    }
-
-  }
-
-  // ==========================================
-  // UPDATE SECTION HEIGHTS
-  // ==========================================
-
-  function updateSectionHeights() {
-
-    const viewportHeight = Math.round(
-      window.innerHeight
-    );
-
-    if (viewportHeight < MIN_VALID_VIEWPORT_HEIGHT) {
-      return;
-    }
-
-    sections.forEach(section => {
-
-      const minimumHeight = section.preserveContentHeight
-        ? Math.max(
-            section.minHeight,
-            section.originalHeight
-          )
-        : section.minHeight;
-
-      const targetHeight = Math.max(
-        viewportHeight,
-        minimumHeight
-      );
-
-      if (targetHeight === section.lastHeight) {
-        return;
-      }
-
-      section.element.setAttribute(
-        'height',
-        String(targetHeight)
-      );
-
-      section.lastHeight = targetHeight;
-
-      console.log(
-        '[SCRIPT 1]',
-        section.locator,
-        'Viewport:',
-        viewportHeight,
-        'Applied:',
-        targetHeight
-      );
-
-    });
-
-  }
-
-  // ==========================================
-  // RESIZE HANDLING
-  // ==========================================
-
-  function scheduleUpdate() {
-
-    if (resizeFrame !== null) {
-      cancelAnimationFrame(resizeFrame);
-    }
-
-    resizeFrame = requestAnimationFrame(() => {
-
-      resizeFrame = null;
-
-      updateSectionHeights();
-
-    });
-
-  }
-
-  // ==========================================
-  // INITIALIZE
-  // ==========================================
-
-  bindSections();
-
-  // Browser resizing
-  window.addEventListener(
-    'resize',
-    scheduleUpdate
-  );
-
-  // Mobile viewport changes
-  if (window.visualViewport) {
-
-    window.visualViewport.addEventListener(
-      'resize',
-      scheduleUpdate
-    );
-
-  }
-
-  // Reconnect after Ceros page navigation
-  window.addEventListener(
-    'flex.page.change',
-    bindSections
-  );
-
-}
-
-</script>
-
-<!-- ============================================================ -->
-<!-- SCRIPT 2: TIMELINE + DECADE NAVIGATION -->
-<!-- ============================================================ -->
-
-<script type="module">
-
-import { connect } from "https://assets.ceros.site/js/flex-experience-sdk.js";
-
-(async function () {
-
-  // ==========================================================
-  // CONFIGURATION
-  // ==========================================================
-
-  const CONFIG = {
-
-    // Timeline
-    viewportLocator: 'swipe-area',
-    stripLocator: 'slides-strip',
-
-    // Decade navigation
-    decadesScrollLocator: 'decades-scroll',
-    decadesLabelsLocator: 'decades-labels',
-    decadesDotLocator: 'decades-dot',
-    decadeLabelLocator: 'decade-label',
-
-    // Timeline
-    totalSlides: 50,
-    cardWidth: 280,
-    cardGap: 48,
-
-    // Preserve existing snapping
-    snapDelay: 60,
-    snapLockDuration: 250,
-
-    // Decade navigation
-    navigationDuration: 700,
-    dotAnimationDuration: 250,
-
-    // Ignore clicks after horizontal dragging
-    tapMovementThreshold: 10,
-
-    debug: true
-  };
-
-  const SLIDE_STEP =
-    CONFIG.cardWidth + CONFIG.cardGap;
-
-
-  // ==========================================================
-  // DECADE MAPPING
-  // Zero-based card positions
-  // ==========================================================
-
-  const DECADES = [
-    { decade: '1920s', firstCard: 0 },
-    { decade: '1930s', firstCard: 2 },
-    { decade: '1940s', firstCard: 4 },
-    { decade: '1950s', firstCard: 6 },
-    { decade: '1960s', firstCard: 8 },
-    { decade: '1970s', firstCard: 12 },
-    { decade: '1980s', firstCard: 17 },
-    { decade: '1990s', firstCard: 22 },
-    { decade: '2000s', firstCard: 27 },
-    { decade: '2010s', firstCard: 32 },
-    { decade: '2020s', firstCard: 41 }
-  ];
-
-  const DECADE_NAMES =
-    DECADES.map(item => item.decade);
-
-
-  // ==========================================================
-  // HELPERS
-  // ==========================================================
-
-  function log(...args) {
-    if (CONFIG.debug) {
-      console.log('[SCRIPT 2]', ...args);
-    }
-  }
-
-  function clamp(value, min, max) {
-    return Math.max(min, Math.min(value, max));
-  }
-
-  function getVisual(component) {
-
-    const root = component.getElement();
-
-    if (!root) return null;
-
-    return (
-      root.querySelector(':scope > .cml-visual') ||
-      root.querySelector('.cml-visual') ||
-      root
-    );
-  }
-
-  function getMaxScroll(element) {
-    return Math.max(
-      0,
-      element.scrollWidth - element.clientWidth
-    );
-  }
-
-  function getAvailableStates(component) {
-
-    try {
-      return component.states?.list() || [];
-    } catch (error) {
-      return [];
-    }
-  }
-
-
-  // ==========================================================
-  // SITECORE FLEX INLINE CONNECTION
-  // ==========================================================
-
-  try {
-
-    // Find the existing Ceros Flex Inline container.
-    // Do not create another embed.
-
-    const container = document.querySelector(
-      '[data-flex-inline][data-flex-manifest-url]'
-    );
-
-    if (!container) {
-      throw new Error(
-        'Ceros Flex Inline container not found in Sitecore.'
-      );
-    }
-
-    log('Sitecore Inline container found');
-
-    // Connect specifically to the embedded experience.
-
-    const experience = await connect(
-      container,
-      { timeout: 15000 }
-    );
-
-    log('Flex Inline SDK connected');
-
-
-    // ========================================================
-    // FIND MAIN COMPONENTS
-    // ========================================================
-
-    const timelineComponent = experience
-      .findByLocator(CONFIG.viewportLocator)
-      .first();
-
-    const stripComponent = experience
-      .findByLocator(CONFIG.stripLocator)
-      .first();
-
-    const decadesComponent = experience
-      .findByLocator(CONFIG.decadesScrollLocator)
-      .first();
-
-    const labelsComponent = experience
-      .findByLocator(CONFIG.decadesLabelsLocator)
-      .first();
-
-    const dotComponent = experience
-      .findByLocator(CONFIG.decadesDotLocator)
-      .first();
-
-    if (
-      !timelineComponent ||
-      !stripComponent ||
-      !decadesComponent ||
-      !labelsComponent ||
-      !dotComponent
-    ) {
-      throw new Error(
-        'One or more required SDK locators are missing.'
-      );
-    }
-
-    const timeline = getVisual(timelineComponent);
-    const strip = getVisual(stripComponent);
-    const decadesScroll = getVisual(decadesComponent);
-    const labelsRoot = labelsComponent.getElement();
-    const dotVisual = getVisual(dotComponent);
-
-    if (
-      !timeline ||
-      !strip ||
-      !decadesScroll ||
-      !labelsRoot ||
-      !dotVisual
-    ) {
-      throw new Error(
-        'Could not retrieve required Ceros elements.'
-      );
-    }
-
-    log('Timeline and decade components found');
-
-
-    // ========================================================
-    // PRESERVE TIMELINE SCROLLING
-    // ========================================================
-
-    timeline.style.overflowX = 'auto';
-    timeline.style.overflowY = 'hidden';
-
-    timeline.style.scrollSnapType = 'none';
-    timeline.style.scrollBehavior = 'auto';
-
-    timeline.style.webkitOverflowScrolling = 'touch';
-    timeline.style.overscrollBehaviorX = 'contain';
-
-    timeline.style.touchAction = 'auto';
-    timeline.style.scrollbarWidth = 'none';
-
-    strip.style.transition = 'none';
-
-
-    // ========================================================
-    // DECADE NAVIGATION SCROLLING
-    // ========================================================
-
-    decadesScroll.style.overflowX = 'auto';
-    decadesScroll.style.overflowY = 'hidden';
-
-    decadesScroll.style.scrollSnapType = 'none';
-    decadesScroll.style.scrollBehavior = 'auto';
-
-    decadesScroll.style.webkitOverflowScrolling = 'touch';
-    decadesScroll.style.overscrollBehaviorX = 'contain';
-
-    decadesScroll.style.touchAction = 'auto';
-    decadesScroll.style.scrollbarWidth = 'none';
-
-
-    // ========================================================
-    // REDUCED MOTION
-    // ========================================================
-
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    );
-
-    function scrollBehavior() {
-      return reducedMotion.matches ? 'instant' : 'smooth';
-    }
-
-
-    // ========================================================
-    // DOT ANIMATION
-    // ========================================================
-
-    dotVisual.style.transition =
-      reducedMotion.matches
-        ? 'none'
-        : 'translate ' +
-          CONFIG.dotAnimationDuration +
-          'ms ease-out';
-
-
-    // ========================================================
-    // REGISTER CORRECT DECADE LABEL COMPONENTS
-    // ========================================================
-
-    const decadeLabels = new Map();
-
-    const labelSet = experience.findByLocator(
-      CONFIG.decadeLabelLocator
-    );
-
-    log(
-      'Total SDK label matches:',
-      labelSet.count
-    );
-
-    for (const component of labelSet) {
-
-      const decade = String(
-        component.getData('decade') || ''
-      ).trim();
-
-      if (!DECADE_NAMES.includes(decade)) {
-        continue;
-      }
-
-      const states = getAvailableStates(component);
-      const element = component.getElement();
-
-      if (!element) {
-        continue;
-      }
-
-      // Only accept components with the Active state.
-      if (!states.includes('Active')) {
-
-        log(
-          'Skipping component without Active state:',
-          decade,
-          component.componentType
-        );
-
-        continue;
-      }
-
-      // Prefer the component inside our labels group.
-      if (!labelsRoot.contains(element)) {
-        continue;
-      }
-
-      // Prefer a visible, state-owning group.
-      const existing = decadeLabels.get(decade);
-
-      const rect = element.getBoundingClientRect();
-
-      const isVisible =
-        rect.width > 0 &&
-        rect.height > 0;
-
-      if (existing && !isVisible) {
-        continue;
-      }
-
-      if (existing) {
-
-        const existingRect =
-          existing.element.getBoundingClientRect();
-
-        if (
-          existingRect.width > 0 &&
-          existingRect.height > 0
-        ) {
-          continue;
-        }
-      }
-
-      decadeLabels.set(decade, {
-        component,
-        element,
-        visual: getVisual(component)
-      });
-
-      log(
-        'Registered state-owning label:',
-        decade,
-        component.componentType,
-        states
-      );
-    }
-
-    log(
-      'Final registered labels:',
-      Array.from(decadeLabels.keys())
-    );
-
-    if (decadeLabels.size !== 11) {
-
-      console.warn(
-        '[SCRIPT 2] Expected 11 active-state labels. Found:',
-        decadeLabels.size
-      );
-    }
-
-
-    // ========================================================
-    // STATE VARIABLES
-    // ========================================================
-
-    let activeDecade = null;
-
-    let snapTimer = null;
-    let snapLockTimer = null;
-    let navigationTimer = null;
-
-    let isTouching = false;
-    let isSnapping = false;
-    let isNavigating = false;
-
-
-    // ========================================================
-    // CURRENT CARD
-    // ========================================================
-
-    function getCurrentCard() {
-
-      return clamp(
-        Math.round(timeline.scrollLeft / SLIDE_STEP),
-        0,
-        CONFIG.totalSlides - 1
-      );
-    }
-
-
-    // ========================================================
-    // DECADE FROM CARD
-    // ========================================================
-
-    function getDecadeFromCard(cardIndex) {
-
-      let decade = DECADES[0].decade;
-
-      for (const item of DECADES) {
-
-        if (cardIndex >= item.firstCard) {
-          decade = item.decade;
-        } else {
-          break;
-        }
-      }
-
-      return decade;
-    }
-
-
-    // ========================================================
-    // CENTER DECADE LABEL
-    // ========================================================
-
-    function centerDecade(decade) {
-
-      const label = decadeLabels.get(decade);
-
-      if (!label) {
-        return;
-      }
-
-      const labelElement =
-        label.visual || label.element;
-
-      const labelRect =
-        labelElement.getBoundingClientRect();
-
-      const viewportRect =
-        decadesScroll.getBoundingClientRect();
-
-      const maxScroll =
-        getMaxScroll(decadesScroll);
-
-      const labelCenter =
-        labelRect.left +
-        labelRect.width / 2;
-
-      const viewportCenter =
-        viewportRect.left +
-        viewportRect.width / 2;
-
-      let target =
-        decadesScroll.scrollLeft +
-        labelCenter -
-        viewportCenter;
-
-      if (decade === '1920s') {
-        target = 0;
-      }
-
-      if (decade === '2020s') {
-        target = maxScroll;
-      }
-
-      target = clamp(
-        target,
-        0,
-        maxScroll
-      );
-
-      log(
-        'Centering:',
-        decade,
-        'Current scroll:',
-        decadesScroll.scrollLeft,
-        'Target:',
-        target,
-        'Max:',
-        maxScroll
-      );
-
-      decadesScroll.scrollTo({
-        left: target,
-        behavior: scrollBehavior()
-      });
-    }
-
-
-    // ========================================================
-    // UPDATE ACTIVE LABELS
-    // ========================================================
-
-    function updateLabelStates(decade) {
-
-      decadeLabels.forEach(function(label, name) {
-
-        try {
-
-          if (name === decade) {
-
-            label.component.states.activate('Active');
-
-            label.element.setAttribute(
-              'aria-current',
-              'true'
-            );
-
-            log('Activated label:', name);
-
-          } else {
-
-            label.component.states.deactivate('Active');
-
-            label.element.removeAttribute(
-              'aria-current'
-            );
-          }
-
-        } catch (error) {
-
-          console.error(
-            '[SCRIPT 2] Label state error:',
-            name,
-            error
-          );
-        }
-      });
-    }
-
-
-    // ========================================================
-    // UPDATE DOT
-    // ========================================================
-
-    function updateDot(decade) {
-
-      try {
-
-        dotComponent.states.activate(decade);
-
-        log('Dot activated:', decade);
-
-      } catch (error) {
-
-        console.error(
-          '[SCRIPT 2] Dot state error:',
-          error
-        );
-      }
-    }
-
-
-    // ========================================================
-    // SET ACTIVE DECADE
-    // ========================================================
-
-    function setActiveDecade(decade, force = false) {
-
-      if (
-        !force &&
-        activeDecade === decade
-      ) {
-        return;
-      }
-
-      log(
-        'Active decade:',
-        activeDecade,
-        'to',
-        decade
-      );
-
-      updateLabelStates(decade);
-      updateDot(decade);
-
-      activeDecade = decade;
-
-      requestAnimationFrame(function() {
-        centerDecade(decade);
-      });
-    }
-
-
-    // ========================================================
-    // SYNC DECADE WITH TIMELINE
-    // ========================================================
-
-    function syncDecade() {
-
-      const cardIndex = getCurrentCard();
-
-      const decade =
-        getDecadeFromCard(cardIndex);
-
-      log(
-        'Card:',
-        cardIndex + 1,
-        'Decade:',
-        decade
-      );
-
-      setActiveDecade(decade);
-    }
-
-
-    // ========================================================
-    // TIMER HELPERS
-    // ========================================================
-
-    function clearSnapTimer() {
-
-      if (snapTimer) {
-        clearTimeout(snapTimer);
-        snapTimer = null;
-      }
-    }
-
-    function clearSnapLock() {
-
-      if (snapLockTimer) {
-        clearTimeout(snapLockTimer);
-        snapLockTimer = null;
-      }
-
-      isSnapping = false;
-    }
-
-
-    // ========================================================
-    // SNAP TIMELINE
-    // ========================================================
-
-    function snapToNearestCard() {
-
-      if (
-        isTouching ||
-        isSnapping ||
-        isNavigating
-      ) {
-        return;
-      }
-
-      const cardIndex = getCurrentCard();
-
-      const target = clamp(
-        cardIndex * SLIDE_STEP,
-        0,
-        getMaxScroll(timeline)
-      );
-
-      if (
-        Math.abs(timeline.scrollLeft - target) < 2
-      ) {
-
-        syncDecade();
-        return;
-      }
-
-      isSnapping = true;
-
-      timeline.scrollTo({
-        left: target,
-        behavior: scrollBehavior()
-      });
-
-      if (snapLockTimer) {
-        clearTimeout(snapLockTimer);
-      }
-
-      snapLockTimer = window.setTimeout(function() {
-
-        isSnapping = false;
-        syncDecade();
-
-      }, CONFIG.snapLockDuration);
-    }
-
-    function scheduleSnap() {
-
-      if (
-        isTouching ||
-        isSnapping ||
-        isNavigating
-      ) {
-        return;
-      }
-
-      clearSnapTimer();
-
-      snapTimer = window.setTimeout(function() {
-
-        snapTimer = null;
-        snapToNearestCard();
-
-      }, CONFIG.snapDelay);
-    }
-
-
-    // ========================================================
-    // NAVIGATE TO DECADE
-    // ========================================================
-
-    function navigateToDecade(decade) {
-
-      const entry = DECADES.find(function(item) {
-        return item.decade === decade;
-      });
-
-      if (!entry) {
-        return;
-      }
-
-      clearSnapTimer();
-      clearSnapLock();
-
-      if (navigationTimer) {
-        clearTimeout(navigationTimer);
-      }
-
-      isNavigating = true;
-
-      const target = clamp(
-        entry.firstCard * SLIDE_STEP,
-        0,
-        getMaxScroll(timeline)
-      );
-
-      log(
-        'Navigate:',
-        decade,
-        'Card:',
-        entry.firstCard + 1,
-        'Target:',
-        target
-      );
-
-      setActiveDecade(decade, true);
-
-      timeline.scrollTo({
-        left: target,
-        behavior: scrollBehavior()
-      });
-
-      navigationTimer = window.setTimeout(function() {
-
-        isNavigating = false;
-        syncDecade();
-
-      }, CONFIG.navigationDuration);
-    }
-
-
-    // ========================================================
-    // DECADE LABEL CLICK HANDLERS
-    // ========================================================
-
-    decadeLabels.forEach(function(label, decade) {
-
-      const element = label.element;
-
-      element.style.cursor = 'pointer';
-
-      element.setAttribute(
-        'role',
-        'button'
-      );
-
-      element.setAttribute(
-        'tabindex',
-        '0'
-      );
-
-      element.setAttribute(
-        'aria-label',
-        'Show ' + decade + ' events'
-      );
-
-      element.addEventListener(
-        'click',
-        function() {
-
-          log('Decade clicked:', decade);
-          navigateToDecade(decade);
-        }
-      );
-
-      element.addEventListener(
-        'keydown',
-        function(event) {
-
-          if (
-            event.key === 'Enter' ||
-            event.key === ' '
-          ) {
-
-            event.preventDefault();
-            navigateToDecade(decade);
-          }
-        }
-      );
-    });
-
-
-    // ========================================================
-    // TIMELINE TOUCH EVENTS
-    // ========================================================
-
-    timeline.addEventListener(
-      'touchstart',
-      function() {
-
-        isTouching = true;
-
-        clearSnapTimer();
-        clearSnapLock();
-
-        if (navigationTimer) {
-          clearTimeout(navigationTimer);
-          navigationTimer = null;
-        }
-
-        isNavigating = false;
-
-      },
-      { passive: true }
-    );
-
-    timeline.addEventListener(
-      'touchend',
-      function() {
-
-        isTouching = false;
-        scheduleSnap();
-
-      },
-      { passive: true }
-    );
-
-    timeline.addEventListener(
-      'touchcancel',
-      function() {
-
-        isTouching = false;
-        scheduleSnap();
-
-      },
-      { passive: true }
-    );
-
-    timeline.addEventListener(
-      'scroll',
-      function() {
-
-        if (
-          isTouching ||
-          isSnapping ||
-          isNavigating
-        ) {
-          return;
-        }
-
-        scheduleSnap();
-
-      },
-      { passive: true }
-    );
-
-
-    // ========================================================
-    // INITIALIZE ACTIVE DECADE
-    // ========================================================
-
-    requestAnimationFrame(function() {
-
-      requestAnimationFrame(function() {
-
-        const initialCard = getCurrentCard();
-
-        const initialDecade =
-          getDecadeFromCard(initialCard);
-
-        setActiveDecade(initialDecade, true);
-
-        log(
-          'Initial active decade:',
-          initialDecade
-        );
-      });
-    });
-
-
-    // ========================================================
-    // DEBUG
-    // ========================================================
-
-    log(
-      'Timeline width:',
-      timeline.clientWidth
-    );
-
-    log(
-      'Timeline scroll width:',
-      timeline.scrollWidth
-    );
-
-    log(
-      'Decades width:',
-      decadesScroll.clientWidth
-    );
-
-    log(
-      'Decades scroll width:',
-      decadesScroll.scrollWidth
-    );
-
-    log(
-      'Registered decade labels:',
-      decadeLabels.size
-    );
-
-
-    // ========================================================
-    // READY
-    // ========================================================
-
-    log(
-      'SITECORE TIMELINE + DECADE NAVIGATION READY'
-    );
-
-  } catch (error) {
-
-    console.error(
-      '[SCRIPT 2] ERROR:',
-      error
-    );
-  }
-
-})();
-
-</script>
-
-<!-- ===================================================== -->
-<!-- SCRIPT 3: LANGUAGE DROPDOWN VERTICAL SCROLLING        -->
-<!-- CEROS FLEX INLINE + SITECORE                          -->
-<!-- ===================================================== -->
-
-<script type="module">
-
-import { connect } from
-  'https://assets.ceros.site/js/flex-experience-sdk.js';
-
-(async function () {
-
-  // =====================================================
-  // CONFIGURATION
-  // =====================================================
-
-  const CONFIG = {
-
-    containerLocator: 'expand-languages',
-
-    contentLocator: 'languages-content',
-
-    maxHeight: 225,
-
-    debug: true
-
-  };
-
-  function log(...args) {
-
-    if (CONFIG.debug) {
-      console.log('[Language Scroll]', ...args);
-    }
-
-  }
-
-  // =====================================================
-  // GET CEROS VISUAL ELEMENT
-  // =====================================================
-
-  function getVisual(component) {
-
-    const root = component.getElement();
-
-    if (!root) return null;
-
-    return (
-      root.querySelector(':scope > .cml-visual') ||
-      root.querySelector('.cml-visual') ||
-      root
-    );
-
-  }
-
-  // =====================================================
-  // CONNECT TO SITECORE INLINE EXPERIENCE
-  // =====================================================
-
-  try {
-
-    const inlineContainer = document.querySelector(
-      '[data-flex-inline][data-flex-manifest-url]'
-    );
-
-    if (!inlineContainer) {
-
-      throw new Error(
-        'Ceros Flex Inline container not found in Sitecore.'
-      );
-
-    }
-
-    const experience = await connect(
-      inlineContainer,
-      { timeout: 15000 }
-    );
-
-    log('Sitecore Inline SDK connected');
-
-    // ===================================================
-    // FIND LANGUAGE COMPONENTS
-    // ===================================================
-
-    const containerComponent = experience
-      .findByLocator(CONFIG.containerLocator)
-      .first();
-
-    const contentComponent = experience
-      .findByLocator(CONFIG.contentLocator)
-      .first();
-
-    if (!containerComponent || !contentComponent) {
-
-      throw new Error(
-        'Language dropdown SDK locators not found.'
-      );
-
-    }
-
-    const containerRoot = containerComponent.getElement();
-
-    const container = getVisual(containerComponent);
-
-    const content = getVisual(contentComponent);
-
-    if (!containerRoot || !container || !content) {
-
-      throw new Error(
-        'Could not retrieve language dropdown elements.'
-      );
-
-    }
-
-    log('Container found:', container);
-    log('Content found:', content);
-
-    // ===================================================
-    // ENABLE NATIVE VERTICAL SCROLLING
-    // ===================================================
-
-    function enableScrolling() {
-
-      // Constrain the dropdown viewport
-      container.style.maxHeight =
-        CONFIG.maxHeight + 'px';
-
-      // Enable vertical scrolling
-      container.style.overflowY = 'auto';
-
-      // Disable horizontal scrolling
-      container.style.overflowX = 'hidden';
-
-      // Native touch scrolling
-      container.style.webkitOverflowScrolling = 'touch';
-
-      container.style.touchAction = 'pan-y';
-
-      // Prevent scroll chaining
-      container.style.overscrollBehaviorY = 'contain';
-
-      // Preserve natural content height
-      content.style.flexShrink = '0';
-
-      // Hide scrollbar while preserving scrolling
-      container.style.scrollbarWidth = 'none';
-
-      // =================================================
-      // SCROLLBAR STYLING
-      // =================================================
-
-      const styleId = 'language-scroll-style';
-
-      const styleRoot = containerRoot.getRootNode();
-
-      const styleHost =
-        styleRoot instanceof ShadowRoot
-          ? styleRoot
-          : document.head;
-
-      if (!styleHost.querySelector('#' + styleId)) {
-
-        const style = document.createElement('style');
-
-        style.id = styleId;
-
-        style.textContent = `
-          [cml-locator~="expand-languages"]
-          > .cml-visual::-webkit-scrollbar {
-            display: none;
-          }
-        `;
-
-        styleHost.appendChild(style);
-
-      }
-
-    }
-
-    // ===================================================
-    // UPDATE WHEN DROPDOWN OPENS
-    // ===================================================
-
-    function updateDropdown() {
-
-      enableScrolling();
-
-      const rect = container.getBoundingClientRect();
-
-      log(
-        'Dropdown dimensions:',
-        {
-          height: rect.height,
-
-          scrollHeight: container.scrollHeight,
-
-          clientHeight: container.clientHeight,
-
-          canScroll:
-            container.scrollHeight > container.clientHeight
-        }
-      );
-
-    }
-
-    // ===================================================
-    // OBSERVE CEROS VISIBILITY CHANGES
-    // ===================================================
-
-    const observer = new MutationObserver(function () {
-
-      requestAnimationFrame(updateDropdown);
-
-    });
-
-    observer.observe(containerRoot, {
-
-      attributes: true,
-
-      attributeFilter: [
-        'visibility',
-        'class',
-        'style'
-      ]
-
-    });
-
-    // ===================================================
-    // OBSERVE SIZE CHANGES
-    // ===================================================
-
-    const resizeObserver = new ResizeObserver(function () {
-
-      enableScrolling();
-
-    });
-
-    resizeObserver.observe(container);
-
-    // ===================================================
-    // INITIALIZE
-    // ===================================================
-
-    enableScrolling();
-
-    log('SITECORE LANGUAGE VERTICAL SCROLL READY');
-
-  } catch (error) {
-
-    console.error(
-      '[Language Scroll] SITECORE ERROR:',
-      error
-    );
-
-  }
-
-})();
-
-</script>
-
-<!-- ================================================== -->
-<!-- SCRIPT 4: GALLAGHER MULTILINGUAL TRANSLATIONS       -->
-<!-- SITECORE FLEX INLINE VERSION                       -->
-<!-- UPDATED: LANGUAGE EVENT + COLOMBIA DEFAULT         -->
-<!-- ================================================== -->
-
-<script type="module">
-
-import { connect } from
-  "https://assets.ceros.site/js/flex-experience-sdk.js";
-
-(async function () {
-
-  "use strict";
-
-  // ==================================================
-  // 1. CONFIGURATION
-  // ==================================================
-
-  const CONFIG = {
-
-    TRANSLATIONS_URL:
-      "https://raw.githubusercontent.com/pilarporteladesign-rgb/100-year-landing-page-translations/refs/heads/main/translations.json",
-
-    CONTAINER_SELECTOR:
-      "[data-flex-inline][data-flex-manifest-url]",
-
-    DEFAULT_LANGUAGE: "en",
-
-    CONNECTION_TIMEOUT: 15000,
-
-    LOADING_TIME: 1200,
-
-    BOLD_RENDER_DELAY: 150,
-
-    BOLD_RETRIES: 6,
-
-    BOLD_RETRY_DELAY: 100,
-
-    DEBUG: true
-
-  };
-
-
-  // ==================================================
-  // 2. LANGUAGE DEFINITIONS
-  // ==================================================
-
-  const LANGUAGES = {
-
-    en: {
-      label: "EN | English",
-      mobileLabel: "EN",
-      locator: "language-en"
-    },
-
-    "fr-ca": {
-      label: "FR | Français (CA)",
-      mobileLabel: "FR",
-      locator: "language-fr-ca"
-    },
-
-    "fr-be": {
-      label: "FR | Français (BE)",
-      mobileLabel: "FR",
-      locator: "language-fr-be"
-    },
-
-    nl: {
-      label: "NL | Nederlands",
-      mobileLabel: "NL",
-      locator: "language-nl"
-    },
-
-    es: {
-      label: "ES | Español",
-      mobileLabel: "ES",
-      locator: "language-es"
-    },
-
-    tr: {
-      label: "TR | Türkçe",
-      mobileLabel: "TR",
-      locator: "language-tr"
-    },
-
-    de: {
-      label: "DE | Deutsch",
-      mobileLabel: "DE",
-      locator: "language-de"
-    },
-
-    sv: {
-      label: "SE | Svenska",
-      mobileLabel: "SE",
-      locator: "language-se"
-    },
-
-    pt: {
-      label: "PT | Português",
-      mobileLabel: "PT",
-      locator: "language-pt"
-    },
-
-    zh: {
-      label: "ZH | 繁體中文",
-      mobileLabel: "ZH",
-      locator: "language-tw"
-    },
-
-    fi: {
-      label: "FI | Suomi",
-      mobileLabel: "FI",
-      locator: "language-fi"
-    }
-
-  };
-
-
-  // ==================================================
-  // 3. CONTENT LOCATORS
-  // ==================================================
-
-  const CONTENT_LOCATORS = [
-
-    "hero-heading-1",
-    "hero-heading-2",
-    "hero-heading-3",
-
-    "intro-heading",
-    "intro-body-1",
-    "intro-body-2",
-    "intro-body-3",
-
-    "timeline-heading",
-    "timeline-body",
-    "timeline-1927",
-    "timeline-1928",
-
-    "storybook-heading",
-    "storybook-body-1",
-    "storybook-body-2",
-    "storybook-button",
-
-    "pillars-title-1",
-    "pillars-body-1",
-
-    "pillars-title-2",
-    "pillars-body-2",
-
-    "pillars-title-3",
-    "pillars-body-3",
-
-    "closing-heading",
-    "closing-body",
-    "closing-body-2",
-    "closing-button"
-
-  ];
-
-
-  // ==================================================
-  // 4. INTERNAL STATE
-  // ==================================================
-
-  let experience = null;
-
-  let translations = {};
-
-  let originalEnglish = {};
-
-  let currentLanguage = CONFIG.DEFAULT_LANGUAGE;
-
-  let isChangingLanguage = false;
-
-  let formattingVersion = 0;
-
-  let bindingVersion = 0;
-
-  let eventCleanup = [];
-
-  let pageChangeQueue = Promise.resolve();
-
-
-  // ==================================================
-  // 5. UTILITIES
-  // ==================================================
-
-  const sleep = ms =>
-    new Promise(resolve => setTimeout(resolve, ms));
-
-
-  function log(...args) {
-
-    if (CONFIG.DEBUG) {
-
-      console.log(
-        "[Gallagher Sitecore Multilingual]",
-        ...args
-      );
-
-    }
-
-  }
-
-
-  function warn(...args) {
-
-    console.warn(
-      "[Gallagher Sitecore Multilingual]",
-      ...args
-    );
-
-  }
-
-
-  // ==================================================
-  // 6. FIND COMPONENTS
-  // ==================================================
-
-  function findComponents(locator) {
-
-    if (!experience) return [];
-
-    try {
-
-      return experience
-        .findByLocator(locator)
-        .toArray();
-
-    } catch (error) {
-
-      warn(
-        "Locator lookup failed:",
-        locator,
-        error
-      );
-
-      return [];
-
-    }
-
-  }
-
-
-  // ==================================================
-  // 7. TEXT HELPERS
-  // ==================================================
-
-  function setText(locator, value) {
-
-    if (
-      value === undefined ||
-      value === null
-    ) return;
-
-    findComponents(locator).forEach(component => {
-
-      try {
-
-        component.text?.setText(
-          String(value)
-        );
-
-      } catch (error) {
-
-        warn(
-          "Text update failed:",
-          locator,
-          error
-        );
-
-      }
-
-    });
-
-  }
-
-
-  // ==================================================
-  // 8. VISIBILITY
-  // ==================================================
-
-  function show(locator) {
-
-    findComponents(locator).forEach(component => {
-
-      component.visibility?.show();
-
-    });
-
-  }
-
-
-  function hide(locator) {
-
-    findComponents(locator).forEach(component => {
-
-      component.visibility?.hide();
-
-    });
-
-  }
-
-
-  // ==================================================
-  // 9. COMPONENT STATES
-  // ==================================================
-
-  function setState(locator, state) {
-
-    findComponents(locator).forEach(component => {
-
-      if (!component.states) return;
-
-      try {
-
-        const available =
-          component.states.list();
-
-        const current =
-          component.states.current();
-
-        if (state === "Default") {
-
-          if (current) {
-
-            component.states.deactivate(current);
-
-          }
-
-          return;
-
-        }
-
-        if (available.includes(state)) {
-
-          component.states.activate(state);
-
-        }
-
-      } catch (error) {
-
-        warn(
-          "State update failed:",
-          locator,
-          error
-        );
-
-      }
-
-    });
-
-  }
-
-
-  // ==================================================
-  // 10. GET CEROS TEXT ROOT
-  // ==================================================
-
-  function getTextRoot(component) {
-
-    const root = component.getElement();
-
-    if (!root) return null;
-
-    const textHost = root.querySelector(
-      ".text-container.text-host"
-    );
-
-    const searchRoot = textHost || root;
-
-    const content = searchRoot.querySelector(
-      ".cml-dom-content"
-    );
-
-    if (content) {
-
-      return content.querySelector(
-        "h1, h2, h3, h4, h5, h6, p"
-      ) || content;
-
-    }
-
-    return searchRoot.querySelector(
-      "h1, h2, h3, h4, h5, h6, p"
-    );
-
-  }
-
-
-  // ==================================================
-  // 11. GET TEXT NODES
-  // ==================================================
-
-  function getTextNodes(root) {
-
-    if (!root) return [];
-
-    const nodes = [];
-
-    const walker = document.createTreeWalker(
-      root,
-      NodeFilter.SHOW_TEXT
-    );
-
-    while (walker.nextNode()) {
-
-      if (walker.currentNode.nodeValue.length) {
-
-        nodes.push(walker.currentNode);
-
-      }
-
-    }
-
-    return nodes;
-
-  }
-
-
-  // ==================================================
-  // 12. CAPTURE ORIGINAL ENGLISH
-  // ==================================================
-
-  function captureEnglish() {
-
-    originalEnglish = {};
-
-    CONTENT_LOCATORS.forEach(locator => {
-
-      originalEnglish[locator] =
-        findComponents(locator).map(component => {
-
-          return {
-
-            text:
-              component.text?.getText() ?? "",
-
-            bold:
-              captureEnglishBold(component)
-
-          };
-
-        });
-
-    });
-
-    log("Original English captured");
-
-  }
-
-
-  // ==================================================
-  // 13. CAPTURE ENGLISH BOLD
-  // ==================================================
-
-  function captureEnglishBold(component) {
-
-    const root = getTextRoot(component);
-
-    if (!root) return [];
-
-    const phrases = [];
-
-    let currentPhrase = "";
-
-    function flush() {
-
-      const phrase = currentPhrase.trim();
-
-      if (phrase) {
-
-        phrases.push(phrase);
-
-      }
-
-      currentPhrase = "";
-
-    }
-
-    getTextNodes(root).forEach(node => {
-
-      const parent = node.parentElement;
-
-      const style =
-        window.getComputedStyle(parent);
-
-      const weight = style.fontWeight;
-
-      const isBold =
-        weight === "bold" ||
-        Number(weight) >= 600 ||
-        !!parent.closest("strong, b");
-
-      if (isBold) {
-
-        currentPhrase += node.nodeValue;
-
-      } else {
-
-        flush();
-
-      }
-
-    });
-
-    flush();
-
-    return [...new Set(phrases)];
-
-  }
-
-
-  // ==================================================
-  // 14. LOAD TRANSLATIONS
-  // ==================================================
-
-  async function loadTranslations() {
-
-    try {
-
-      const separator =
-        CONFIG.TRANSLATIONS_URL.includes("?")
-          ? "&"
-          : "?";
-
-      const url =
-        CONFIG.TRANSLATIONS_URL +
-        separator +
-        "ts=" +
-        Date.now();
-
-      const response = await fetch(url, {
-
-        cache: "no-store"
-
-      });
-
-      if (!response.ok) {
-
-        throw new Error(
-          "HTTP " + response.status
-        );
-
-      }
-
-      const data = await response.json();
-
-      if (
-        !data ||
-        typeof data !== "object" ||
-        Array.isArray(data)
-      ) {
-
-        throw new Error("Invalid JSON");
-
-      }
-
-      translations = data;
-
-      log(
-        "Translations loaded:",
-        Object.keys(translations)
-      );
-
-      return true;
-
-    } catch (error) {
-
-      warn(
-        "Translation loading failed:",
-        error
-      );
-
-      return false;
-
-    }
-
-  }
-
-
-  // ==================================================
-  // 15. NORMALIZE JSON ENTRY
-  // ==================================================
-
-  function normalizeEntry(entry) {
-
-    if (typeof entry === "string") {
-
-      return {
-        text: entry,
-        bold: []
-      };
-
-    }
-
-    if (
-      entry &&
-      typeof entry === "object" &&
-      typeof entry.text === "string"
-    ) {
-
-      return {
-
-        text: entry.text,
-
-        bold: Array.isArray(entry.bold)
-          ? entry.bold.filter(
-              value => typeof value === "string"
-            )
-          : []
-
-      };
-
-    }
-
-    return null;
-
-  }
-
-
-  // ==================================================
-  // 16. GET LANGUAGE DICTIONARY
-  // ==================================================
-
-  function getDictionary(language) {
-
-    if (language === "en") {
-
-      return originalEnglish;
-
-    }
-
-    const dictionary = translations[language];
-
-    if (
-      !dictionary ||
-      typeof dictionary !== "object" ||
-      Array.isArray(dictionary)
-    ) {
-
-      return null;
-
-    }
-
-    const missing = CONTENT_LOCATORS.filter(
-      locator =>
-        normalizeEntry(
-          dictionary[locator]
-        ) === null
-    );
-
-    if (missing.length) {
-
-      warn(
-        "Missing translation entries:",
-        language,
-        missing
-      );
-
-      return null;
-
-    }
-
-    return dictionary;
-
-  }
-
-
-  // ==================================================
-  // 17. APPLY TRANSLATIONS
-  // ==================================================
-
-  function applyTranslations(language) {
-
-    const dictionary = getDictionary(language);
-
-    if (!dictionary) return false;
-
-    CONTENT_LOCATORS.forEach(locator => {
-
-      // Keep original timeline event content.
-
-      if (
-        locator === "timeline-1927" ||
-        locator === "timeline-1928"
-      ) {
-
-        return;
-
-      }
-
-      if (language === "en") {
-
-        const originals =
-          originalEnglish[locator] || [];
-
-        findComponents(locator).forEach(
-          (component, index) => {
-
-            const original =
-              originals[index] || originals[0];
-
-            if (
-              original &&
-              component.text
-            ) {
-
-              component.text.setText(
-                original.text
-              );
-
-            }
-
-          }
-        );
-
-        return;
-
-      }
-
-      const entry = normalizeEntry(
-        dictionary[locator]
-      );
-
-      if (entry) {
-
-        setText(locator, entry.text);
-
-      }
-
-    });
-
-    return true;
-
-  }
-
-
-  // ==================================================
-  // 18. CLEAR CUSTOM BOLD
-  // ==================================================
-
-  function clearCustomBold(component) {
-
-    const root = getTextRoot(component);
-
-    if (!root) return;
-
-    root.querySelectorAll(
-      ".gallagher-sdk-bold"
-    ).forEach(element => {
-
-      const parent = element.parentNode;
-
-      if (!parent) return;
-
-      while (element.firstChild) {
-
-        parent.insertBefore(
-          element.firstChild,
-          element
-        );
-
-      }
-
-      parent.removeChild(element);
-
-      parent.normalize();
-
-    });
-
-  }
-
-
-  // ==================================================
-  // 19. BUILD TEXT POSITION MAP
-  // ==================================================
-
-  function buildTextMap(root) {
-
-    const nodes = getTextNodes(root);
-
-    let text = "";
-
-    const positions = [];
-
-    nodes.forEach(node => {
-
-      const value = node.nodeValue;
-
-      for (let i = 0; i < value.length; i++) {
-
-        text += value[i];
-
-        positions.push({
-          node,
-          offset: i
-        });
-
-      }
-
-    });
-
-    return {
-      text,
-      positions
+  <!-- ================================================== -->
+  <!-- SCRIPT 4: GALLAGHER MULTILINGUAL TRANSLATIONS -->
+  <!-- GITHUB PAGES TEST VERSION -->
+  <!-- ================================================== -->
+
+  <script type="module">
+
+  import { connect } from
+    "https://assets.ceros.site/js/flex-experience-sdk.js";
+
+  (async function () {
+
+    "use strict";
+
+    const CONFIG = {
+      TRANSLATIONS_URL:
+        "https://raw.githubusercontent.com/pilarporteladesign-rgb/100-year-landing-page-translations/refs/heads/main/translations.json",
+      CONTAINER_SELECTOR:
+        "[data-flex-inline][data-flex-manifest-url]",
+      DEFAULT_LANGUAGE: "en",
+      CONNECTION_TIMEOUT: 15000,
+      LOADING_TIME: 1200,
+      BOLD_RENDER_DELAY: 150,
+      BOLD_RETRIES: 6,
+      BOLD_RETRY_DELAY: 100,
+      DEBUG: true
     };
 
-  }
+    const LANGUAGES = {
+      en: {
+        label: "EN | English",
+        mobileLabel: "EN",
+        locator: "language-en"
+      },
+      "fr-ca": {
+        label: "FR | Français (CA)",
+        mobileLabel: "FR",
+        locator: "language-fr-ca"
+      },
+      "fr-be": {
+        label: "FR | Français (BE)",
+        mobileLabel: "FR",
+        locator: "language-fr-be"
+      },
+      nl: {
+        label: "NL | Nederlands",
+        mobileLabel: "NL",
+        locator: "language-nl"
+      },
+      es: {
+        label: "ES | Español",
+        mobileLabel: "ES",
+        locator: "language-es"
+      },
+      tr: {
+        label: "TR | Türkçe",
+        mobileLabel: "TR",
+        locator: "language-tr"
+      },
+      de: {
+        label: "DE | Deutsch",
+        mobileLabel: "DE",
+        locator: "language-de"
+      },
+      sv: {
+        label: "SE | Svenska",
+        mobileLabel: "SE",
+        locator: "language-se"
+      },
+      pt: {
+        label: "PT | Português",
+        mobileLabel: "PT",
+        locator: "language-pt"
+      },
+      zh: {
+        label: "ZH | 繁體中文",
+        mobileLabel: "ZH",
+        locator: "language-tw"
+      },
+      fi: {
+        label: "FI | Suomi",
+        mobileLabel: "FI",
+        locator: "language-fi"
+      }
+    };
 
+    const CONTENT_LOCATORS = [
+      "hero-heading-1",
+      "hero-heading-2",
+      "hero-heading-3",
+      "intro-heading",
+      "intro-body-1",
+      "intro-body-2",
+      "intro-body-3",
+      "timeline-heading",
+      "timeline-body",
+      "timeline-1927",
+      "timeline-1928",
+      "storybook-heading",
+      "storybook-body-1",
+      "storybook-body-2",
+      "storybook-button",
+      "pillars-title-1",
+      "pillars-body-1",
+      "pillars-title-2",
+      "pillars-body-2",
+      "pillars-title-3",
+      "pillars-body-3",
+      "closing-heading",
+      "closing-body",
+      "closing-body-2",
+      "closing-button"
+    ];
 
-  // ==================================================
-  // 20. FIND PHRASE RANGE
-  // ==================================================
+    let experience = null;
+    let translations = {};
+    let originalEnglish = {};
+    let currentLanguage = "en";
+    let isChangingLanguage = false;
+    let formattingVersion = 0;
+    let bindingVersion = 0;
+    let eventCleanup = [];
+    let pageChangeQueue = Promise.resolve();
 
-  function findPhraseRange(root, phrase) {
+    const sleep = ms =>
+      new Promise(resolve => setTimeout(resolve, ms));
 
-    const map = buildTextMap(root);
+    function log(...args) {
+      if (CONFIG.DEBUG) {
+        console.log("[Gallagher Multilingual]", ...args);
+      }
+    }
 
-    if (!map.text || !phrase) return null;
+    function warn(...args) {
+      console.warn("[Gallagher Multilingual]", ...args);
+    }
 
-    function normalizeWithMap(text) {
+    function findComponents(locator) {
+      if (!experience) return [];
 
-      let normalized = "";
+      try {
+        return experience.findByLocator(locator).toArray();
+      } catch (error) {
+        warn("Locator lookup failed:", locator, error);
+        return [];
+      }
+    }
 
-      const indexes = [];
+    function setText(locator, value) {
+      if (value === undefined || value === null) return;
 
-      let previousSpace = false;
+      findComponents(locator).forEach(component => {
+        try {
+          component.text?.setText(String(value));
+        } catch (error) {
+          warn("Text update failed:", locator, error);
+        }
+      });
+    }
 
-      for (let i = 0; i < text.length; i++) {
+    function show(locator) {
+      findComponents(locator).forEach(component => {
+        component.visibility?.show();
+      });
+    }
 
-        const char = text[i];
+    function hide(locator) {
+      findComponents(locator).forEach(component => {
+        component.visibility?.hide();
+      });
+    }
 
-        const isSpace = /\s/.test(char);
+    function setState(locator, state) {
+      findComponents(locator).forEach(component => {
+        if (!component.states) return;
 
-        if (isSpace) {
+        try {
+          const available = component.states.list();
+          const current = component.states.current();
 
-          if (!previousSpace) {
-
-            normalized += " ";
-            indexes.push(i);
-
+          if (state === "Default") {
+            if (current) {
+              component.states.deactivate(current);
+            }
+            return;
           }
 
-          previousSpace = true;
+          if (available.includes(state)) {
+            component.states.activate(state);
+          }
+        } catch (error) {
+          warn("State update failed:", locator, error);
+        }
+      });
+    }
 
-        } else {
+    function getTextRoot(component) {
+      const root = component.getElement();
+      if (!root) return null;
 
-          normalized += char;
-          indexes.push(i);
+      const textHost = root.querySelector(
+        ".text-container.text-host"
+      );
 
-          previousSpace = false;
+      const searchRoot = textHost || root;
 
+      const content = searchRoot.querySelector(
+        ".cml-dom-content"
+      );
+
+      if (content) {
+        return content.querySelector(
+          "h1, h2, h3, h4, h5, h6, p"
+        ) || content;
+      }
+
+      return searchRoot.querySelector(
+        "h1, h2, h3, h4, h5, h6, p"
+      );
+    }
+
+    function getTextNodes(root) {
+      if (!root) return [];
+
+      const nodes = [];
+
+      const walker = document.createTreeWalker(
+        root,
+        NodeFilter.SHOW_TEXT
+      );
+
+      while (walker.nextNode()) {
+        if (walker.currentNode.nodeValue.length) {
+          nodes.push(walker.currentNode);
+        }
+      }
+
+      return nodes;
+    }
+
+    function captureEnglishBold(component) {
+      const root = getTextRoot(component);
+      if (!root) return [];
+
+      const phrases = [];
+      let currentPhrase = "";
+
+      function flush() {
+        const phrase = currentPhrase.trim();
+
+        if (phrase) {
+          phrases.push(phrase);
         }
 
+        currentPhrase = "";
       }
 
-      return {
-        text: normalized,
-        indexes
-      };
+      getTextNodes(root).forEach(node => {
+        const parent = node.parentElement;
+        const style = window.getComputedStyle(parent);
+        const weight = style.fontWeight;
 
+        const isBold =
+          weight === "bold" ||
+          Number(weight) >= 600 ||
+          !!parent.closest("strong, b");
+
+        if (isBold) {
+          currentPhrase += node.nodeValue;
+        } else {
+          flush();
+        }
+      });
+
+      flush();
+
+      return [...new Set(phrases)];
     }
 
-    const normalized =
-      normalizeWithMap(map.text);
-
-    const target = phrase
-      .replace(/\s+/g, " ")
-      .trim();
-
-    const start =
-      normalized.text.indexOf(target);
-
-    if (start === -1) return null;
-
-    const end =
-      start + target.length - 1;
-
-    const first =
-      map.positions[
-        normalized.indexes[start]
-      ];
-
-    const last =
-      map.positions[
-        normalized.indexes[end]
-      ];
-
-    if (!first || !last) return null;
-
-    const range = document.createRange();
-
-    range.setStart(
-      first.node,
-      first.offset
-    );
-
-    range.setEnd(
-      last.node,
-      last.offset + 1
-    );
-
-    return range;
-
-  }
-
-
-  // ==================================================
-  // 21. APPLY BOLD RANGE
-  // ==================================================
-
-  function applyBoldRange(range) {
-
-    if (!range) return false;
-
-    try {
-
-      const span =
-        document.createElement("span");
-
-      span.className =
-        "gallagher-sdk-bold";
-
-      span.style.setProperty(
-        "font-weight",
-        "700",
-        "important"
-      );
-
-      span.style.fontSynthesis = "weight";
-
-      const fragment =
-        range.extractContents();
-
-      span.appendChild(fragment);
-
-      range.insertNode(span);
-
-      return true;
-
-    } catch (error) {
-
-      warn(
-        "Bold range failed:",
-        error
-      );
-
-      return false;
-
-    }
-
-  }
-
-
-  // ==================================================
-  // 22. APPLY BOLD TO COMPONENT
-  // ==================================================
-
-  function applyBoldToComponent(
-    component,
-    phrases
-  ) {
-
-    if (!phrases?.length) return true;
-
-    const root = getTextRoot(component);
-
-    if (!root) return false;
-
-    clearCustomBold(component);
-
-    let success = true;
-
-    phrases.forEach(phrase => {
-
-      const range = findPhraseRange(
-        root,
-        phrase
-      );
-
-      if (!range) {
-
-        success = false;
-        return;
-
-      }
-
-      if (!applyBoldRange(range)) {
-
-        success = false;
-
-      }
-
-    });
-
-    return success;
-
-  }
-
-
-  // ==================================================
-  // 23. APPLY LANGUAGE BOLD
-  // ==================================================
-
-  async function applyBoldFormatting(
-    language,
-    version
-  ) {
-
-    const dictionary = getDictionary(language);
-
-    if (!dictionary) return;
-
-    await sleep(
-      CONFIG.BOLD_RENDER_DELAY
-    );
-
-    for (
-      let attempt = 0;
-      attempt < CONFIG.BOLD_RETRIES;
-      attempt++
-    ) {
-
-      if (version !== formattingVersion) {
-
-        return;
-
-      }
-
-      let failures = 0;
+    function captureEnglish() {
+      originalEnglish = {};
 
       CONTENT_LOCATORS.forEach(locator => {
+        originalEnglish[locator] =
+          findComponents(locator).map(component => ({
+            text: component.text?.getText() ?? "",
+            bold: captureEnglishBold(component)
+          }));
+      });
 
-        findComponents(locator).forEach(
-          (component, index) => {
+      log("Original English captured");
+    }
 
+    async function loadTranslations() {
+      try {
+        const separator =
+          CONFIG.TRANSLATIONS_URL.includes("?") ? "&" : "?";
+
+        const response = await fetch(
+          CONFIG.TRANSLATIONS_URL +
+          separator +
+          "ts=" +
+          Date.now(),
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (
+          !data ||
+          typeof data !== "object" ||
+          Array.isArray(data)
+        ) {
+          throw new Error("Invalid JSON");
+        }
+
+        translations = data;
+
+        log("Translations loaded:", Object.keys(translations));
+
+        return true;
+      } catch (error) {
+        warn("Translation loading failed:", error);
+        return false;
+      }
+    }
+
+    function normalizeEntry(entry) {
+      if (typeof entry === "string") {
+        return {
+          text: entry,
+          bold: []
+        };
+      }
+
+      if (
+        entry &&
+        typeof entry === "object" &&
+        typeof entry.text === "string"
+      ) {
+        return {
+          text: entry.text,
+          bold: Array.isArray(entry.bold)
+            ? entry.bold.filter(value => typeof value === "string")
+            : []
+        };
+      }
+
+      return null;
+    }
+
+    function getDictionary(language) {
+      if (language === "en") {
+        return originalEnglish;
+      }
+
+      const dictionary = translations[language];
+
+      if (
+        !dictionary ||
+        typeof dictionary !== "object" ||
+        Array.isArray(dictionary)
+      ) {
+        return null;
+      }
+
+      const missing = CONTENT_LOCATORS.filter(
+        locator => normalizeEntry(dictionary[locator]) === null
+      );
+
+      if (missing.length) {
+        warn("Missing translation entries:", language, missing);
+        return null;
+      }
+
+      return dictionary;
+    }
+
+    function applyTranslations(language) {
+      const dictionary = getDictionary(language);
+      if (!dictionary) return false;
+
+      CONTENT_LOCATORS.forEach(locator => {
+        if (
+          locator === "timeline-1927" ||
+          locator === "timeline-1928"
+        ) {
+          return;
+        }
+
+        if (language === "en") {
+          const originals = originalEnglish[locator] || [];
+
+          findComponents(locator).forEach((component, index) => {
+            const original = originals[index] || originals[0];
+
+            if (original && component.text) {
+              component.text.setText(original.text);
+            }
+          });
+
+          return;
+        }
+
+        const entry = normalizeEntry(dictionary[locator]);
+
+        if (entry) {
+          setText(locator, entry.text);
+        }
+      });
+
+      return true;
+    }
+
+    function clearCustomBold(component) {
+      const root = getTextRoot(component);
+      if (!root) return;
+
+      root.querySelectorAll(".gallagher-sdk-bold").forEach(element => {
+        const parent = element.parentNode;
+        if (!parent) return;
+
+        while (element.firstChild) {
+          parent.insertBefore(element.firstChild, element);
+        }
+
+        parent.removeChild(element);
+        parent.normalize();
+      });
+    }
+
+    function buildTextMap(root) {
+      const nodes = getTextNodes(root);
+      let text = "";
+      const positions = [];
+
+      nodes.forEach(node => {
+        const value = node.nodeValue;
+
+        for (let i = 0; i < value.length; i++) {
+          text += value[i];
+          positions.push({ node, offset: i });
+        }
+      });
+
+      return { text, positions };
+    }
+
+    function findPhraseRange(root, phrase) {
+      const map = buildTextMap(root);
+      if (!map.text || !phrase) return null;
+
+      function normalizeWithMap(text) {
+        let normalized = "";
+        const indexes = [];
+        let previousSpace = false;
+
+        for (let i = 0; i < text.length; i++) {
+          const char = text[i];
+          const isSpace = /\s/.test(char);
+
+          if (isSpace) {
+            if (!previousSpace) {
+              normalized += " ";
+              indexes.push(i);
+            }
+            previousSpace = true;
+          } else {
+            normalized += char;
+            indexes.push(i);
+            previousSpace = false;
+          }
+        }
+
+        return { text: normalized, indexes };
+      }
+
+      const normalized = normalizeWithMap(map.text);
+
+      const target = phrase.replace(/\s+/g, " ").trim();
+
+      const start = normalized.text.indexOf(target);
+      if (start === -1) return null;
+
+      const end = start + target.length - 1;
+
+      const first = map.positions[normalized.indexes[start]];
+      const last = map.positions[normalized.indexes[end]];
+
+      if (!first || !last) return null;
+
+      const range = document.createRange();
+
+      range.setStart(first.node, first.offset);
+      range.setEnd(last.node, last.offset + 1);
+
+      return range;
+    }
+
+    function applyBoldRange(range) {
+      if (!range) return false;
+
+      try {
+        const span = document.createElement("span");
+
+        span.className = "gallagher-sdk-bold";
+
+        span.style.setProperty(
+          "font-weight",
+          "700",
+          "important"
+        );
+
+        span.style.fontSynthesis = "weight";
+
+        const fragment = range.extractContents();
+
+        span.appendChild(fragment);
+        range.insertNode(span);
+
+        return true;
+      } catch (error) {
+        warn("Bold range failed:", error);
+        return false;
+      }
+    }
+
+    function applyBoldToComponent(component, phrases) {
+      if (!phrases?.length) return true;
+
+      const root = getTextRoot(component);
+      if (!root) return false;
+
+      clearCustomBold(component);
+
+      let success = true;
+
+      phrases.forEach(phrase => {
+        const range = findPhraseRange(root, phrase);
+
+        if (!range || !applyBoldRange(range)) {
+          success = false;
+        }
+      });
+
+      return success;
+    }
+
+    async function applyBoldFormatting(language, version) {
+      const dictionary = getDictionary(language);
+      if (!dictionary) return;
+
+      await sleep(CONFIG.BOLD_RENDER_DELAY);
+
+      for (
+        let attempt = 0;
+        attempt < CONFIG.BOLD_RETRIES;
+        attempt++
+      ) {
+        if (version !== formattingVersion) return;
+
+        let failures = 0;
+
+        CONTENT_LOCATORS.forEach(locator => {
+          findComponents(locator).forEach((component, index) => {
             let phrases = [];
 
             if (language === "en") {
-
               const original =
                 originalEnglish[locator]?.[index] ||
                 originalEnglish[locator]?.[0];
 
               phrases = original?.bold || [];
-
             } else {
-
-              const entry = normalizeEntry(
-                dictionary[locator]
-              );
-
+              const entry = normalizeEntry(dictionary[locator]);
               phrases = entry?.bold || [];
-
             }
 
             if (!phrases.length) return;
 
-            if (!applyBoldToComponent(
-              component,
-              phrases
-            )) {
-
+            if (!applyBoldToComponent(component, phrases)) {
               failures++;
 
               warn(
@@ -2556,1134 +624,590 @@ import { connect } from
                 language,
                 locator
               );
-
             }
+          });
+        });
 
-          }
-        );
+        if (failures === 0) {
+          log("Bold formatting complete:", language);
+          return;
+        }
 
-      });
-
-      if (failures === 0) {
-
-        log(
-          "Bold formatting complete:",
-          language
-        );
-
-        return;
-
+        if (attempt < CONFIG.BOLD_RETRIES - 1) {
+          await sleep(CONFIG.BOLD_RETRY_DELAY);
+        }
       }
-
-      if (
-        attempt <
-        CONFIG.BOLD_RETRIES - 1
-      ) {
-
-        await sleep(
-          CONFIG.BOLD_RETRY_DELAY
-        );
-
-      }
-
     }
 
-  }
+    function updateLanguageSelector(language) {
+      const selected = LANGUAGES[language];
+      if (!selected) return;
 
+      setText("language-label", selected.label);
+      setText("language-label-mobile", selected.mobileLabel);
 
-  // ==================================================
-  // 24. UPDATE DESKTOP AND MOBILE LABELS
-  // ==================================================
-
-  function updateLanguageSelector(language) {
-
-    const selected = LANGUAGES[language];
-
-    if (!selected) return;
-
-    setText(
-      "language-label",
-      selected.label
-    );
-
-    setText(
-      "language-label-mobile",
-      selected.mobileLabel
-    );
-
-    Object.entries(LANGUAGES).forEach(
-      ([code, definition]) => {
-
+      Object.entries(LANGUAGES).forEach(([code, definition]) => {
         setState(
           definition.locator,
-          code === language
-            ? "Selected"
-            : "Default"
+          code === language ? "Selected" : "Default"
         );
-
-      }
-    );
-
-  }
-
-
-  // ==================================================
-  // 25. CHANGE LANGUAGE
-  // ==================================================
-
-  async function changeLanguage(language) {
-
-    if (!LANGUAGES[language]) return;
-
-    if (isChangingLanguage) return;
-
-    if (language === currentLanguage) return;
-
-    if (!getDictionary(language)) {
-
-      warn(
-        "Language unavailable:",
-        language
-      );
-
-      return;
-
+      });
     }
 
-    isChangingLanguage = true;
+    function notifyLanguageChange(language) {
+      window.dispatchEvent(
+        new CustomEvent("gallagher.language.change", {
+          detail: { language }
+        })
+      );
+    }
 
-    const startTime = performance.now();
+    async function changeLanguage(language) {
+      if (!LANGUAGES[language]) return;
+      if (isChangingLanguage) return;
+      if (language === currentLanguage) return;
 
-    const version = ++formattingVersion;
+      if (!getDictionary(language)) {
+        warn("Language unavailable:", language);
+        return;
+      }
 
-    show("loading-screen");
+      isChangingLanguage = true;
 
-    try {
+      const startTime = performance.now();
+      const version = ++formattingVersion;
 
-      await sleep(50);
+      show("loading-screen");
 
-      CONTENT_LOCATORS.forEach(locator => {
+      try {
+        await sleep(50);
 
-        findComponents(locator).forEach(
-          clearCustomBold
+        CONTENT_LOCATORS.forEach(locator => {
+          findComponents(locator).forEach(clearCustomBold);
+        });
+
+        const success = applyTranslations(language);
+        if (!success) return;
+
+        updateLanguageSelector(language);
+
+        currentLanguage = language;
+
+        notifyLanguageChange(language);
+
+        await applyBoldFormatting(language, version);
+
+        const elapsed = performance.now() - startTime;
+
+        await sleep(
+          Math.max(0, CONFIG.LOADING_TIME - elapsed)
         );
 
+        log("Language changed:", language);
+      } catch (error) {
+        warn("Language change failed:", error);
+      } finally {
+        hide("loading-screen");
+        isChangingLanguage = false;
+      }
+    }
+
+    function registerLanguageEvents() {
+      eventCleanup.forEach(off => {
+        try { off(); } catch {}
       });
 
-      const success =
-        applyTranslations(language);
+      eventCleanup = [];
 
-      if (!success) return;
-
-      updateLanguageSelector(language);
-
-      // ==================================================
-      // CHANGE A: NOTIFY SCRIPT 5
-      // ==================================================
-
-      currentLanguage = language;
-
-      window.dispatchEvent(
-        new CustomEvent(
-          "gallagher.language.change",
-          {
-            detail: { language }
-          }
-        )
-      );
-
-      // ==================================================
-      // END CHANGE A
-      // ==================================================
-
-      await applyBoldFormatting(
-        language,
-        version
-      );
-
-      const elapsed =
-        performance.now() - startTime;
-
-      await sleep(
-        Math.max(
-          0,
-          CONFIG.LOADING_TIME - elapsed
-        )
-      );
-
-      log(
-        "Language changed:",
-        language
-      );
-
-    } catch (error) {
-
-      warn(
-        "Language change failed:",
-        error
-      );
-
-    } finally {
-
-      hide("loading-screen");
-
-      isChangingLanguage = false;
-
-    }
-
-  }
-
-
-  // ==================================================
-  // 26. REGISTER LANGUAGE EVENTS
-  // ==================================================
-
-  function registerLanguageEvents() {
-
-    eventCleanup.forEach(off => {
-
-      try {
-        off();
-      } catch {}
-
-    });
-
-    eventCleanup = [];
-
-    Object.entries(LANGUAGES).forEach(
-      ([language, definition]) => {
-
-        findComponents(definition.locator)
-          .forEach(component => {
-
-            const off = component.on(
-              "component.click",
-              () => {
-
-                changeLanguage(language);
-
-              }
-            );
-
-            eventCleanup.push(off);
-
-          });
-
-      }
-    );
-
-    log("Language events registered");
-
-  }
-
-
-  // ==================================================
-  // 27. BIND CURRENT FLEX PAGE
-  // ==================================================
-
-  async function bindPage() {
-
-    const version = ++bindingVersion;
-
-    formattingVersion++;
-
-    isChangingLanguage = false;
-
-    captureEnglish();
-
-    registerLanguageEvents();
-
-    hide("loading-screen");
-
-    if (
-      currentLanguage !== "en" &&
-      getDictionary(currentLanguage)
-    ) {
-
-      applyTranslations(currentLanguage);
-
-      updateLanguageSelector(currentLanguage);
-
-      await applyBoldFormatting(
-        currentLanguage,
-        formattingVersion
-      );
-
-    } else {
-
-      currentLanguage = "en";
-
-      updateLanguageSelector("en");
-
-    }
-
-    if (version !== bindingVersion) return;
-
-    log("Flex page bound successfully");
-
-  }
-
-
-  // ==================================================
-  // 28. CONNECT TO SITECORE INLINE EXPERIENCE
-  // ==================================================
-
-  const container = document.querySelector(
-    CONFIG.CONTAINER_SELECTOR
-  );
-
-  if (!container) {
-
-    console.error(
-      "[Gallagher Sitecore Multilingual] " +
-      "Flex Inline container not found"
-    );
-
-    return;
-
-  }
-
-
-  async function connectExperience() {
-
-    try {
-
-      experience = await connect(
-        container,
-        {
-          timeout: CONFIG.CONNECTION_TIMEOUT
-        }
-      );
-
-      log("Flex Inline SDK connected");
-
-      await bindPage();
-
-      // ==================================================
-      // CHANGE B: COLOMBIA STARTS IN SPANISH
-      // ==================================================
-
-      // Set initial language based on Sitecore region.
-
-      if (
-        window.location.pathname
-          .toLowerCase()
-          .replace(/\/+$/, "") === "/co/100" &&
-        currentLanguage === "en"
-      ) {
-
-        await changeLanguage("es");
-
-      }
-
-      // ==================================================
-      // END CHANGE B
-      // ==================================================
-
-    } catch (error) {
-
-      console.error(
-        "[Gallagher Sitecore Multilingual] " +
-        "SDK connection failed:",
-        error
-      );
-
-    }
-
-  }
-
-
-  // ==================================================
-  // 29. INITIALIZE
-  // ==================================================
-
-  const loaded = await loadTranslations();
-
-  if (!loaded) {
-
-    warn(
-      "Translations unavailable. " +
-      "English will remain the default."
-    );
-
-  }
-
-  await connectExperience();
-
-
-  // ==================================================
-  // 30. RECONNECT ON FLEX PAGE CHANGE
-  // ==================================================
-
-  window.addEventListener(
-    "flex.page.change",
-    () => {
-
-      log("Flex page change detected");
-
-      pageChangeQueue = pageChangeQueue
-        .catch(() => {})
-        .then(() => connectExperience());
-
-    }
-  );
-
-
-  log("Sitecore multilingual script initialized");
-
-})();
-
-</script>
-
-<!-- ================================================== -->
-<!-- SCRIPT 5: GALLAGHER REGIONAL CONFIGURATION -->
-<!-- SITECORE FLEX INLINE VERSION -->
-<!-- ================================================== -->
-
-<script type="module">
-
-import { connect } from
-  "https://assets.ceros.site/js/flex-experience-sdk.js";
-
-(async function () {
-
-  "use strict";
-
-  // ==================================================
-  // 1. CONFIGURATION
-  // ==================================================
-
-  const CONFIG = {
-
-    REGIONS_URL:
-      "https://raw.githubusercontent.com/pilarporteladesign-rgb/100-year-landing-page-translations/refs/heads/main/100-years-regions.json",
-
-    CONTAINER_SELECTOR:
-      "[data-flex-inline][data-flex-manifest-url]",
-
-    CLOSING_LOCATOR:
-      "closing-homepage-button",
-
-    MAX_FOOTER_LINKS: 7,
-
-    CONNECTION_TIMEOUT: 15000,
-
-    DEBUG: true
-
-  };
-
-  // ==================================================
-  // 2. INTERNAL STATE
-  // ==================================================
-
-  let experience = null;
-
-  let regionsData = null;
-
-  let currentRegion = "default";
-
-  let currentLanguage = "en";
-
-  let eventCleanup = [];
-
-  let bindingVersion = 0;
-
-  let pageChangeQueue = Promise.resolve();
-
-  // ==================================================
-  // 3. UTILITIES
-  // ==================================================
-
-  function log(...args) {
-
-    if (CONFIG.DEBUG) {
-
-      console.log(
-        "[Gallagher Regional]",
-        ...args
-      );
-
-    }
-
-  }
-
-  function warn(...args) {
-
-    console.warn(
-      "[Gallagher Regional]",
-      ...args
-    );
-
-  }
-
-  // ==================================================
-  // 4. DETECT REGION FROM SITECORE URL
-  // ==================================================
-
-  function detectRegion() {
-
-    const path = window.location.pathname
-      .toLowerCase()
-      .replace(/\/+$/, "") + "/";
-
-    const regions = regionsData?.regions || {};
-
-    for (const [region, configuration] of
-      Object.entries(regions)) {
-
-      const regionPath = configuration.path
-        ?.toLowerCase()
-        .replace(/\/+$/, "") + "/";
-
-      if (regionPath === path) {
-
-        return region;
-
-      }
-
-    }
-
-    return regionsData?.defaultRegion || "default";
-
-  }
-
-  // ==================================================
-  // 5. LOAD REGIONAL JSON
-  // ==================================================
-
-  async function loadRegions() {
-
-    try {
-
-      const separator =
-        CONFIG.REGIONS_URL.includes("?")
-          ? "&"
-          : "?";
-
-      const response = await fetch(
-        CONFIG.REGIONS_URL +
-        separator +
-        "ts=" +
-        Date.now(),
-        { cache: "no-store" }
-      );
-
-      if (!response.ok) {
-
-        throw new Error(
-          "HTTP " + response.status
-        );
-
-      }
-
-      const data = await response.json();
-
-      if (!data?.regions) {
-
-        throw new Error(
-          "Invalid regional JSON"
-        );
-
-      }
-
-      regionsData = data;
-
-      currentRegion = detectRegion();
-
-      currentLanguage =
-        regionsData.regions[currentRegion]
-          ?.defaultLanguage || "en";
-
-      log(
-        "Regional configuration loaded:",
-        currentRegion
-      );
-
-      return true;
-
-    } catch (error) {
-
-      warn(
-        "Regional JSON loading failed:",
-        error
-      );
-
-      return false;
-
-    }
-
-  }
-
-  // ==================================================
-  // 6. FIND COMPONENTS
-  // ==================================================
-
-  function findComponents(locator) {
-
-    if (!experience) return [];
-
-    try {
-
-      return experience
-        .findByLocator(locator)
-        .toArray();
-
-    } catch (error) {
-
-      warn(
-        "Locator lookup failed:",
-        locator,
-        error
-      );
-
-      return [];
-
-    }
-
-  }
-
-  // ==================================================
-  // 7. TEXT HELPERS
-  // ==================================================
-
-  function setText(locator, value) {
-
-    if (
-      value === undefined ||
-      value === null
-    ) return;
-
-    findComponents(locator).forEach(
-      component => {
-
-        try {
-
-          component.text?.setText(
-            String(value)
-          );
-
-        } catch (error) {
-
-          warn(
-            "Text update failed:",
-            locator,
-            error
-          );
-
-        }
-
-      }
-    );
-
-  }
-
-  // ==================================================
-  // 8. VISIBILITY
-  // ==================================================
-
-  function show(locator) {
-
-    findComponents(locator).forEach(
-      component => {
-
-        component.visibility?.show();
-
-      }
-    );
-
-  }
-
-  function hide(locator) {
-
-    findComponents(locator).forEach(
-      component => {
-
-        component.visibility?.hide();
-
-      }
-    );
-
-  }
-
-  // ==================================================
-  // 9. GET CURRENT REGION CONFIGURATION
-  // ==================================================
-
-  function getRegionConfig() {
-
-    return regionsData?.regions[currentRegion]
-      || regionsData?.regions.default
-      || null;
-
-  }
-
-  // ==================================================
-  // 10. GET TRANSLATED FOOTER LABEL
-  // ==================================================
-
-  function getFooterLabel(link) {
-
-    if (!link?.labels) return "";
-
-    return (
-      link.labels[currentLanguage] ??
-      link.labels.en ??
-      ""
-    );
-
-  }
-
-  // ==================================================
-  // 11. UPDATE FOOTER TEXT
-  // ==================================================
-
-  function updateFooterTranslations() {
-
-    const region = getRegionConfig();
-
-    if (!region) return;
-
-    const footer = region.footer || [];
-
-    for (
-      let i = 1;
-      i <= CONFIG.MAX_FOOTER_LINKS;
-      i++
-    ) {
-
-      const link = footer[i - 1];
-
-      if (!link) continue;
-
-      setText(
-        `footer-text-${i}`,
-        getFooterLabel(link)
-      );
-
-    }
-
-    log(
-      "Footer translations updated:",
-      currentRegion,
-      currentLanguage
-    );
-
-  }
-
-  // ==================================================
-  // 12. UPDATE FOOTER VISIBILITY
-  // ==================================================
-
-  function updateFooterVisibility() {
-
-    const region = getRegionConfig();
-
-    if (!region) return;
-
-    const footer = region.footer || [];
-
-    const count = Math.min(
-      footer.length,
-      CONFIG.MAX_FOOTER_LINKS
-    );
-
-    for (
-      let i = 1;
-      i <= CONFIG.MAX_FOOTER_LINKS;
-      i++
-    ) {
-
-      const locator = `footer-link-${i}`;
-
-      if (i <= count) {
-
-        show(locator);
-
-      } else {
-
-        hide(locator);
-
-      }
-
-    }
-
-    // Dividers appear only between visible links.
-
-    for (
-      let i = 1;
-      i < CONFIG.MAX_FOOTER_LINKS;
-      i++
-    ) {
-
-      const locator =
-        `footer-divider-${i}`;
-
-      if (i < count) {
-
-        show(locator);
-
-      } else {
-
-        hide(locator);
-
-      }
-
-    }
-
-    log(
-      "Footer visibility updated:",
-      count,
-      "links"
-    );
-
-  }
-
-  // ==================================================
-  // 13. NAVIGATION
-  // ==================================================
-
-  function navigateTo(url) {
-
-    if (
-      !url ||
-      typeof url !== "string" ||
-      !url.trim()
-    ) {
-
-      warn(
-        "Navigation skipped: URL unavailable"
-      );
-
-      return;
-
-    }
-
-    try {
-
-      const destination = new URL(
-        url,
-        window.location.href
-      );
-
-      if (
-        destination.protocol !== "https:" &&
-        destination.protocol !== "http:"
-      ) {
-
-        warn(
-          "Navigation blocked:",
-          destination.href
-        );
-
-        return;
-
-      }
-
-      window.location.assign(
-        destination.href
-      );
-
-    } catch (error) {
-
-      warn(
-        "Invalid navigation URL:",
-        url,
-        error
-      );
-
-    }
-
-  }
-
-  // ==================================================
-  // 14. REMOVE PREVIOUS CLICK LISTENERS
-  // ==================================================
-
-  function cleanupEvents() {
-
-    eventCleanup.forEach(off => {
-
-      try {
-
-        off();
-
-      } catch {}
-
-    });
-
-    eventCleanup = [];
-
-  }
-
-  // ==================================================
-  // 15. REGISTER CLOSING BUTTON CLICK
-  // ==================================================
-
-  function registerClosingButton() {
-
-    const region = getRegionConfig();
-
-    if (!region) return;
-
-    findComponents(
-      CONFIG.CLOSING_LOCATOR
-    ).forEach(component => {
-
-      const off = component.on(
-        "component.click",
-        () => {
-
-          navigateTo(
-            region.closingUrl
-          );
-
-        }
-      );
-
-      eventCleanup.push(off);
-
-    });
-
-    log(
-      "Closing button configured:",
-      region.closingUrl
-    );
-
-  }
-
-  // ==================================================
-  // 16. REGISTER FOOTER TEXT CLICKS
-  // ==================================================
-
-  function registerFooterLinks() {
-
-    const region = getRegionConfig();
-
-    if (!region) return;
-
-    const footer = region.footer || [];
-
-    for (
-      let i = 1;
-      i <= CONFIG.MAX_FOOTER_LINKS;
-      i++
-    ) {
-
-      const link = footer[i - 1];
-
-      if (!link) continue;
-
-      const locator = `footer-text-${i}`;
-
-      // Empty URLs intentionally receive no
-      // navigation listener.
-      //
-      // This allows the Colombia Cookie Policy
-      // destination to remain unconfigured.
-
-      if (!link.url?.trim()) {
-
-        log(
-          "Footer navigation skipped:",
-          locator,
-          "No URL configured"
-        );
-
-        continue;
-
-      }
-
-      findComponents(locator).forEach(
-        component => {
-
+      Object.entries(LANGUAGES).forEach(([language, definition]) => {
+        findComponents(definition.locator).forEach(component => {
           const off = component.on(
             "component.click",
-            () => {
-
-              navigateTo(
-                link.url
-              );
-
-            }
+            () => changeLanguage(language)
           );
 
           eventCleanup.push(off);
+        });
+      });
 
-        }
-      );
-
+      log("Language events registered");
     }
 
-    log(
-      "Footer navigation configured:",
-      currentRegion
-    );
+    async function bindPage() {
+      const version = ++bindingVersion;
 
-  }
+      formattingVersion++;
+      isChangingLanguage = false;
 
-  // ==================================================
-  // 17. APPLY REGIONAL CONFIGURATION
-  // ==================================================
+      captureEnglish();
+      registerLanguageEvents();
 
-  function applyRegionalConfiguration() {
+      hide("loading-screen");
 
-    const region = getRegionConfig();
+      if (
+        currentLanguage !== "en" &&
+        getDictionary(currentLanguage)
+      ) {
+        applyTranslations(currentLanguage);
+        updateLanguageSelector(currentLanguage);
 
-    if (!region) {
-
-      warn(
-        "Regional configuration unavailable"
-      );
-
-      return;
-
-    }
-
-    cleanupEvents();
-
-    updateFooterVisibility();
-
-    updateFooterTranslations();
-
-    registerClosingButton();
-
-    registerFooterLinks();
-
-    log(
-      "Regional configuration applied:",
-      currentRegion
-    );
-
-  }
-
-  // ==================================================
-  // 18. LISTEN FOR SCRIPT 4 LANGUAGE CHANGES
-  // ==================================================
-
-  window.addEventListener(
-    "gallagher.language.change",
-    event => {
-
-      const language =
-        event.detail?.language;
-
-      if (!language) return;
-
-      currentLanguage = language;
-
-      updateFooterTranslations();
-
-      log(
-        "Language received from Script 4:",
-        language
-      );
-
-    }
-  );
-
-  // ==================================================
-  // 19. CONNECT TO CEROS FLEX
-  // ==================================================
-
-  const container = document.querySelector(
-    CONFIG.CONTAINER_SELECTOR
-  );
-
-  if (!container) {
-
-    console.error(
-      "[Gallagher Regional] " +
-      "Flex Inline container not found"
-    );
-
-    return;
-
-  }
-
-  async function connectExperience() {
-
-    const version = ++bindingVersion;
-
-    try {
-
-      const connected = await connect(
-        container,
-        {
-          timeout:
-            CONFIG.CONNECTION_TIMEOUT
-        }
-      );
-
-      if (version !== bindingVersion) {
-
-        return;
-
+        await applyBoldFormatting(
+          currentLanguage,
+          formattingVersion
+        );
+      } else {
+        currentLanguage = "en";
+        updateLanguageSelector("en");
       }
 
-      experience = connected;
+      if (version !== bindingVersion) return;
 
-      log(
-        "Flex Inline SDK connected"
-      );
+      notifyLanguageChange(currentLanguage);
 
-      applyRegionalConfiguration();
-
-    } catch (error) {
-
-      console.error(
-        "[Gallagher Regional] " +
-        "SDK connection failed:",
-        error
-      );
-
+      log("Flex page bound successfully");
     }
 
-  }
-
-  // ==================================================
-  // 20. INITIALIZE
-  // ==================================================
-
-  const loaded = await loadRegions();
-
-  if (!loaded) {
-
-    warn(
-      "Regional configuration unavailable"
+    const container = document.querySelector(
+      CONFIG.CONTAINER_SELECTOR
     );
 
-    return;
-
-  }
-
-  await connectExperience();
-
-  // ==================================================
-  // 21. RECONNECT ON FLEX PAGE CHANGE
-  // ==================================================
-
-  window.addEventListener(
-    "flex.page.change",
-    () => {
-
-      log(
-        "Flex page change detected"
+    if (!container) {
+      console.error(
+        "[Gallagher Multilingual] Flex Inline container not found"
       );
+      return;
+    }
 
+    async function connectExperience() {
+      try {
+        experience = await connect(container, {
+          timeout: CONFIG.CONNECTION_TIMEOUT
+        });
+
+        log("Flex Inline SDK connected");
+
+        await bindPage();
+
+        // Supports both Sitecore and GitHub Pages paths.
+        const path = window.location.pathname
+          .toLowerCase()
+          .replace(/\/+$/, "");
+
+        if (
+          path.endsWith("/co/100") &&
+          currentLanguage === "en"
+        ) {
+          await changeLanguage("es");
+        }
+
+      } catch (error) {
+        console.error(
+          "[Gallagher Multilingual] SDK connection failed:",
+          error
+        );
+      }
+    }
+
+    await loadTranslations();
+    await connectExperience();
+
+    window.addEventListener("flex.page.change", () => {
       pageChangeQueue = pageChangeQueue
         .catch(() => {})
         .then(() => connectExperience());
+    });
 
+    log("Multilingual script initialized");
+
+  })();
+
+  </script>
+
+
+  <!-- ================================================== -->
+  <!-- SCRIPT 5: GALLAGHER REGIONAL CONFIGURATION -->
+  <!-- GITHUB PAGES TEST VERSION -->
+  <!-- ================================================== -->
+
+  <script type="module">
+
+  import { connect } from
+    "https://assets.ceros.site/js/flex-experience-sdk.js";
+
+  (async function () {
+
+    "use strict";
+
+    const CONFIG = {
+      REGIONS_URL:
+        "https://raw.githubusercontent.com/pilarporteladesign-rgb/100-year-landing-page-translations/refs/heads/main/100-years-regions.json",
+      CONTAINER_SELECTOR:
+        "[data-flex-inline][data-flex-manifest-url]",
+      CLOSING_LOCATOR: "closing-homepage-button",
+      MAX_FOOTER_LINKS: 7,
+      CONNECTION_TIMEOUT: 15000,
+      DEBUG: true
+    };
+
+    let experience = null;
+    let regionsData = null;
+    let currentRegion = "default";
+    let currentLanguage = "en";
+    let eventCleanup = [];
+    let bindingVersion = 0;
+    let pageChangeQueue = Promise.resolve();
+
+    function log(...args) {
+      if (CONFIG.DEBUG) {
+        console.log("[Gallagher Regional]", ...args);
+      }
     }
-  );
 
-  log(
-    "Sitecore regional script initialized"
-  );
+    function warn(...args) {
+      console.warn("[Gallagher Regional]", ...args);
+    }
 
-})();
+    function normalizePath(path) {
+      return path.toLowerCase().replace(/\/+$/, "") + "/";
+    }
 
-</script>
+    function detectRegion() {
+      const path = normalizePath(window.location.pathname);
+      const regions = regionsData?.regions || {};
+
+      // Match the most specific path first.
+      const entries = Object.entries(regions).sort(
+        (a, b) => b[1].path.length - a[1].path.length
+      );
+
+      for (const [region, configuration] of entries) {
+        const regionPath = normalizePath(configuration.path);
+
+        if (
+          path === regionPath ||
+          path.endsWith(regionPath)
+        ) {
+          return region;
+        }
+      }
+
+      return regionsData?.defaultRegion || "default";
+    }
+
+    async function loadRegions() {
+      try {
+        const separator =
+          CONFIG.REGIONS_URL.includes("?") ? "&" : "?";
+
+        const response = await fetch(
+          CONFIG.REGIONS_URL +
+          separator +
+          "ts=" +
+          Date.now(),
+          { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!data?.regions) {
+          throw new Error("Invalid regional JSON");
+        }
+
+        regionsData = data;
+        currentRegion = detectRegion();
+
+        currentLanguage =
+          regionsData.regions[currentRegion]?.defaultLanguage || "en";
+
+        log("Region detected:", currentRegion);
+        log("Initial language:", currentLanguage);
+
+        return true;
+      } catch (error) {
+        warn("Regional JSON loading failed:", error);
+        return false;
+      }
+    }
+
+    function findComponents(locator) {
+      if (!experience) return [];
+
+      try {
+        return experience.findByLocator(locator).toArray();
+      } catch (error) {
+        warn("Locator lookup failed:", locator, error);
+        return [];
+      }
+    }
+
+    function setText(locator, value) {
+      if (value === undefined || value === null) return;
+
+      findComponents(locator).forEach(component => {
+        try {
+          component.text?.setText(String(value));
+        } catch (error) {
+          warn("Text update failed:", locator, error);
+        }
+      });
+    }
+
+    function show(locator) {
+      findComponents(locator).forEach(component => {
+        component.visibility?.show();
+      });
+    }
+
+    function hide(locator) {
+      findComponents(locator).forEach(component => {
+        component.visibility?.hide();
+      });
+    }
+
+    function getRegionConfig() {
+      return (
+        regionsData?.regions[currentRegion] ||
+        regionsData?.regions.default ||
+        null
+      );
+    }
+
+    function getFooterLabel(link) {
+      if (!link?.labels) return "";
+
+      return (
+        link.labels[currentLanguage] ??
+        link.labels.en ??
+        ""
+      );
+    }
+
+    function updateFooterTranslations() {
+      const region = getRegionConfig();
+      if (!region) return;
+
+      const footer = region.footer || [];
+
+      for (let i = 1; i <= CONFIG.MAX_FOOTER_LINKS; i++) {
+        const link = footer[i - 1];
+        if (!link) continue;
+
+        setText(
+          `footer-text-${i}`,
+          getFooterLabel(link)
+        );
+      }
+
+      log(
+        "Footer translations updated:",
+        currentRegion,
+        currentLanguage
+      );
+    }
+
+    function updateFooterVisibility() {
+      const region = getRegionConfig();
+      if (!region) return;
+
+      const count = Math.min(
+        (region.footer || []).length,
+        CONFIG.MAX_FOOTER_LINKS
+      );
+
+      for (let i = 1; i <= CONFIG.MAX_FOOTER_LINKS; i++) {
+        if (i <= count) {
+          show(`footer-link-${i}`);
+        } else {
+          hide(`footer-link-${i}`);
+        }
+      }
+
+      for (let i = 1; i < CONFIG.MAX_FOOTER_LINKS; i++) {
+        if (i < count) {
+          show(`footer-divider-${i}`);
+        } else {
+          hide(`footer-divider-${i}`);
+        }
+      }
+
+      log("Visible footer links:", count);
+      log("Visible dividers:", Math.max(0, count - 1));
+    }
+
+    function navigateTo(url) {
+      if (
+        !url ||
+        typeof url !== "string" ||
+        !url.trim()
+      ) {
+        warn("Navigation skipped: URL unavailable");
+        return;
+      }
+
+      try {
+        const destination = new URL(
+          url,
+          window.location.href
+        );
+
+        if (
+          destination.protocol !== "https:" &&
+          destination.protocol !== "http:"
+        ) {
+          warn("Navigation blocked:", destination.href);
+          return;
+        }
+
+        window.location.assign(destination.href);
+      } catch (error) {
+        warn("Invalid navigation URL:", url, error);
+      }
+    }
+
+    function cleanupEvents() {
+      eventCleanup.forEach(off => {
+        try { off(); } catch {}
+      });
+
+      eventCleanup = [];
+    }
+
+    function registerClosingButton() {
+      const region = getRegionConfig();
+      if (!region) return;
+
+      findComponents(CONFIG.CLOSING_LOCATOR).forEach(component => {
+        const off = component.on(
+          "component.click",
+          () => navigateTo(region.closingUrl)
+        );
+
+        eventCleanup.push(off);
+      });
+
+      log("Closing button URL:", region.closingUrl);
+    }
+
+    function registerFooterLinks() {
+      const region = getRegionConfig();
+      if (!region) return;
+
+      const footer = region.footer || [];
+
+      for (let i = 1; i <= CONFIG.MAX_FOOTER_LINKS; i++) {
+        const link = footer[i - 1];
+        if (!link) continue;
+
+        // Click events are attached to text only.
+        const locator = `footer-text-${i}`;
+
+        // Empty URLs receive no navigation listener.
+        if (!link.url?.trim()) {
+          log("No URL configured:", locator);
+          continue;
+        }
+
+        findComponents(locator).forEach(component => {
+          const off = component.on(
+            "component.click",
+            () => navigateTo(link.url)
+          );
+
+          eventCleanup.push(off);
+        });
+      }
+
+      log("Footer navigation registered:", currentRegion);
+    }
+
+    function applyRegionalConfiguration() {
+      const region = getRegionConfig();
+
+      if (!region) {
+        warn("Regional configuration unavailable");
+        return;
+      }
+
+      cleanupEvents();
+
+      updateFooterVisibility();
+      updateFooterTranslations();
+
+      registerClosingButton();
+      registerFooterLinks();
+
+      log("Regional configuration applied:", currentRegion);
+    }
+
+    window.addEventListener(
+      "gallagher.language.change",
+      event => {
+        const language = event.detail?.language;
+        if (!language) return;
+
+        currentLanguage = language;
+
+        updateFooterTranslations();
+
+        log("Language received from Script 4:", language);
+      }
+    );
+
+    const container = document.querySelector(
+      CONFIG.CONTAINER_SELECTOR
+    );
+
+    if (!container) {
+      console.error(
+        "[Gallagher Regional] Flex Inline container not found"
+      );
+      return;
+    }
+
+    async function connectExperience() {
+      const version = ++bindingVersion;
+
+      try {
+        const connected = await connect(container, {
+          timeout: CONFIG.CONNECTION_TIMEOUT
+        });
+
+        if (version !== bindingVersion) return;
+
+        experience = connected;
+
+        log("Flex Inline SDK connected");
+
+        applyRegionalConfiguration();
+      } catch (error) {
+        console.error(
+          "[Gallagher Regional] SDK connection failed:",
+          error
+        );
+      }
+    }
+
+    const loaded = await loadRegions();
+
+    if (!loaded) return;
+
+    await connectExperience();
+
+    window.addEventListener("flex.page.change", () => {
+      pageChangeQueue = pageChangeQueue
+        .catch(() => {})
+        .then(() => connectExperience());
+    });
+
+    log("Regional script initialized");
+
+  })();
+
+  </script>
 
 </body>
 </html>
