@@ -4,11 +4,11 @@
     "default": {
       "path": "/100/",
       "defaultLanguage": "en",
-      "closingUrl": "https://www.ajg.com/",
+      "closinghref": "https://www.ajg.com/",
       "footer": [
         {
           "id": "contact",
-          "url": "https://www.ajg.com/contact-us/",
+          "href": "https://www.ajg.com/contact-us/",
           "labels": {
             "en": "Contact Us",
             "es": "Contáctenos",
@@ -25,7 +25,7 @@
         },
         {
           "id": "terms",
-          "url": "https://www.ajg.com/terms-of-use/",
+          "href": "https://www.ajg.com/terms-of-use/",
           "labels": {
             "en": "Terms of Use",
             "es": "Términos de uso",
@@ -42,7 +42,7 @@
         },
         {
           "id": "privacy",
-          "url": "https://www.ajg.com/global-privacy-notice/",
+          "href": "https://www.ajg.com/global-privacy-notice/",
           "labels": {
             "en": "Global Privacy Notice",
             "es": "Aviso global de privacidad",
@@ -59,7 +59,7 @@
         },
         {
           "id": "cookies",
-          "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
+          "href": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
           "labels": {
             "en": "Cookie Policy",
             "es": "Política de cookies",
@@ -76,7 +76,7 @@
         },
         {
           "id": "do-not-sell",
-          "url": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
+          "href": "https://policy.cookiereports.com/7ec1a71b-en-gb.html",
           "labels": {
             "en": "Do Not Sell or Share My Personal Information - US Residents",
             "es": "No vender ni compartir mi información personal - Residentes de EE. UU.",
@@ -96,11 +96,11 @@
     "co": {
       "path": "/co/100/",
       "defaultLanguage": "es",
-      "closingUrl": "https://www.ajg.com/co/",
+      "closinghref": "https://www.ajg.com/co/",
       "footer": [
         {
           "id": "cookies",
-          "url": "",
+          "href": "",
           "labels": {
             "en": "Cookie Policy",
             "es": "Política de Cookies",
@@ -117,7 +117,7 @@
         },
         {
           "id": "terms",
-          "url": "https://www.ajg.com/terms-of-use/",
+          "href": "https://www.ajg.com/terms-of-use/",
           "labels": {
             "en": "Terms of Use (in English)",
             "es": "Términos de uso (en inglés)",
@@ -134,7 +134,7 @@
         },
         {
           "id": "privacy",
-          "url": "https://www.ajg.com/co/politica-privacidad-global/",
+          "href": "https://www.ajg.com/co/politica-privacidad-global/",
           "labels": {
             "en": "Privacy Notice",
             "es": "Aviso de Privacidad",
@@ -151,7 +151,7 @@
         },
         {
           "id": "regulatory",
-          "url": "https://www.ajg.com/co/informacion-regulatoria/",
+          "href": "https://www.ajg.com/co/informacion-regulatoria/",
           "labels": {
             "en": "Regulatory Information",
             "es": "Información reglamentaria",
@@ -168,7 +168,7 @@
         },
         {
           "id": "consumer-advocate",
-          "url": "https://www.ajg.com/co/-/media/files/gallagher/co/defensor-del-consumidor-financiero.pdf",
+          "href": "https://www.ajg.com/co/-/media/files/gallagher/co/defensor-del-consumidor-financiero.pdf",
           "labels": {
             "en": "Financial Consumer Advocate",
             "es": "Defensor del Consumidor Financiero",
