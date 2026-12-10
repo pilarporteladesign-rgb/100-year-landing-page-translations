@@ -310,5 +310,70 @@ import { connect } from "https://assets.ceros.site/js/flex-experience-sdk.js";
   }catch(e){warn('Initialization failed',e);clearTimeout(revealTimer);reveal();}
 })();
 </script>
+
+<!-- ========================================================= -->
+<!-- SCRIPT 1: FULL VIEWPORT HEIGHT SECTIONS (RESTORED) -->
+<!-- ========================================================= -->
+<script type="module">
+import { connect } from "https://assets.ceros.site/js/flex-experience-sdk.js";
+const FULL_HEIGHT_SECTIONS = [
+  { locator: "hero-section", minHeight: 400, preserveContentHeight: false },
+  { locator: "timeline-section", minHeight: 824, preserveContentHeight: true }
+];
+const MIN_VALID_VIEWPORT_HEIGHT = 200;
+const container = document.querySelector("[data-flex-inline][data-flex-manifest-url]");
+if (!container) {
+  console.warn("[SCRIPT 1] Ceros Inline container not found.");
+} else {
+  let sections = [];
+  let resizeFrame = null;
+  async function bindSections() {
+    try {
+      const experience = await connect(container);
+      sections = FULL_HEIGHT_SECTIONS.map(config => {
+        const component = experience.findByLocator(config.locator).first();
+        if (!component) {
+          console.warn("[SCRIPT 1] Section not found:", config.locator);
+          return null;
+        }
+        const element = component.getElement();
+        if (!element) return null;
+        const originalHeight = Number(element.getAttribute("height")) || 0;
+        console.log("[SCRIPT 1] Connected:", config.locator);
+        return { ...config, element, originalHeight, lastHeight: null };
+      }).filter(Boolean);
+      scheduleUpdate();
+    } catch (error) {
+      console.error("[SCRIPT 1] Connection failed:", error);
+    }
+  }
+  function updateSectionHeights() {
+    const viewportHeight = Math.round(window.innerHeight);
+    if (viewportHeight < MIN_VALID_VIEWPORT_HEIGHT) return;
+    sections.forEach(section => {
+      const minimumHeight = section.preserveContentHeight
+        ? Math.max(section.minHeight, section.originalHeight)
+        : section.minHeight;
+      const targetHeight = Math.max(viewportHeight, minimumHeight);
+      if (targetHeight === section.lastHeight) return;
+      section.element.setAttribute("height", String(targetHeight));
+      section.lastHeight = targetHeight;
+      console.log("[SCRIPT 1]", section.locator, "Viewport:", viewportHeight, "Applied:", targetHeight);
+    });
+  }
+  function scheduleUpdate() {
+    if (resizeFrame !== null) cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = null;
+      updateSectionHeights();
+    });
+  }
+  bindSections();
+  window.addEventListener("resize", scheduleUpdate);
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", scheduleUpdate);
+  window.addEventListener("flex.page.change", bindSections);
+}
+</script>
+
 </body>
 </html>
