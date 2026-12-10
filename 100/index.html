@@ -1,2613 +1,314 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>Gallagher 100 Years | Default Test</title>
-
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gallagher 100 Years | Default Test</title>
+<style>
+  html,body{margin:0;padding:0}
+  [data-flex-inline]{min-height:100vh}
+  html.gallagher-initializing [data-flex-inline]{visibility:hidden}
+</style>
+<script>document.documentElement.classList.add('gallagher-initializing');</script>
 </head>
-
 <body>
-
-  <!-- ================================================== -->
-  <!-- CEROS FLEX INLINE EXPERIENCE -->
-  <!-- ================================================== -->
-
-<div data-flex-inline style="height: 100vh" data-flex-manifest-url="https://arthur-j-gallagher.ceros.site/100-years/manifest.v1.json" data-ceros-analytics="enabled"></div>
+<!-- Gallagher 100 Years: GitHub test, unified translation and regional configuration -->
+<div data-flex-inline style="height:100vh" data-flex-manifest-url="https://arthur-j-gallagher.ceros.site/100-years/manifest.v1.json" data-ceros-analytics="enabled"></div>
 <script src="https://assets.ceros.site/js/flex-client.js"></script>
-
-<!-- ========================================================= -->
-<!-- SCRIPT 1: FULL VIEWPORT HEIGHT SECTIONS                   -->
-<!-- ========================================================= -->
-
 <script type="module">
-
-import { connect } from 'https://assets.ceros.site/js/flex-experience-sdk.js';
-
-// ==========================================
-// CONFIGURATION
-// ==========================================
-
-const FULL_HEIGHT_SECTIONS = [
-  {
-    locator: 'hero-section',
-    minHeight: 400,
-    preserveContentHeight: false
-  },
-  {
-    locator: 'timeline-section',
-    minHeight: 824,
-    preserveContentHeight: true
-  }
-];
-
-const MIN_VALID_VIEWPORT_HEIGHT = 200;
-
-// ==========================================
-// FIND CEROS INLINE CONTAINER
-// ==========================================
-
-const container = document.querySelector(
-  '[data-flex-inline][data-flex-manifest-url]'
-);
-
-if (!container) {
-
-  console.warn(
-    '[SCRIPT 1] Ceros Inline container not found.'
-  );
-
-} else {
-
-  let sections = [];
-  let resizeFrame = null;
-
-  // ==========================================
-  // CONNECT AND BIND SECTIONS
-  // ==========================================
-
-  async function bindSections() {
-
-    try {
-
-      const experience = await connect(container);
-
-      sections = FULL_HEIGHT_SECTIONS.map(config => {
-
-        const component = experience
-          .findByLocator(config.locator)
-          .only();
-
-        const element = component.getElement();
-
-        if (!element) {
-
-          console.warn(
-            '[SCRIPT 1] Section not found:',
-            config.locator
-          );
-
-          return null;
-        }
-
-        const originalHeight =
-          Number(element.getAttribute('height')) || 0;
-
-        console.log(
-          '[SCRIPT 1] Connected:',
-          config.locator
-        );
-
-        return {
-          ...config,
-          element,
-          originalHeight,
-          lastHeight: null
-        };
-
-      }).filter(Boolean);
-
-      scheduleUpdate();
-
-    } catch (error) {
-
-      console.error(
-        '[SCRIPT 1] Connection failed:',
-        error
-      );
-
-    }
-
-  }
-
-  // ==========================================
-  // UPDATE SECTION HEIGHTS
-  // ==========================================
-
-  function updateSectionHeights() {
-
-    const viewportHeight = Math.round(
-      window.innerHeight
-    );
-
-    if (viewportHeight < MIN_VALID_VIEWPORT_HEIGHT) {
-      return;
-    }
-
-    sections.forEach(section => {
-
-      const minimumHeight = section.preserveContentHeight
-        ? Math.max(
-            section.minHeight,
-            section.originalHeight
-          )
-        : section.minHeight;
-
-      const targetHeight = Math.max(
-        viewportHeight,
-        minimumHeight
-      );
-
-      if (targetHeight === section.lastHeight) {
-        return;
-      }
-
-      section.element.setAttribute(
-        'height',
-        String(targetHeight)
-      );
-
-      section.lastHeight = targetHeight;
-
-      console.log(
-        '[SCRIPT 1]',
-        section.locator,
-        'Viewport:',
-        viewportHeight,
-        'Applied:',
-        targetHeight
-      );
-
-    });
-
-  }
-
-  // ==========================================
-  // RESIZE HANDLING
-  // ==========================================
-
-  function scheduleUpdate() {
-
-    if (resizeFrame !== null) {
-      cancelAnimationFrame(resizeFrame);
-    }
-
-    resizeFrame = requestAnimationFrame(() => {
-
-      resizeFrame = null;
-
-      updateSectionHeights();
-
-    });
-
-  }
-
-  // ==========================================
-  // INITIALIZE
-  // ==========================================
-
-  bindSections();
-
-  // Browser resizing
-  window.addEventListener(
-    'resize',
-    scheduleUpdate
-  );
-
-  // Mobile viewport changes
-  if (window.visualViewport) {
-
-    window.visualViewport.addEventListener(
-      'resize',
-      scheduleUpdate
-    );
-
-  }
-
-  // Reconnect after Ceros page navigation
-  window.addEventListener(
-    'flex.page.change',
-    bindSections
-  );
-
-}
-
-</script>
-
-<!-- ============================================================ -->
-<!-- SCRIPT 2: TIMELINE + DECADE NAVIGATION -->
-<!-- ============================================================ -->
-
-<script type="module">
-
 import { connect } from "https://assets.ceros.site/js/flex-experience-sdk.js";
-
-(async function () {
-
-  // ==========================================================
-  // CONFIGURATION
-  // ==========================================================
-
+(async () => {
+  "use strict";
   const CONFIG = {
-
-    // Timeline
-    viewportLocator: 'swipe-area',
-    stripLocator: 'slides-strip',
-
-    // Decade navigation
-    decadesScrollLocator: 'decades-scroll',
-    decadesLabelsLocator: 'decades-labels',
-    decadesDotLocator: 'decades-dot',
-    decadeLabelLocator: 'decade-label',
-
-    // Timeline
-    totalSlides: 50,
-    cardWidth: 280,
-    cardGap: 48,
-
-    // Preserve existing snapping
-    snapDelay: 60,
-    snapLockDuration: 250,
-
-    // Decade navigation
-    navigationDuration: 700,
-    dotAnimationDuration: 250,
-
-    // Ignore clicks after horizontal dragging
-    tapMovementThreshold: 10,
-
-    debug: true
+    translations: "https://raw.githubusercontent.com/pilarporteladesign-rgb/100-year-landing-page-translations/refs/heads/main/translations.json",
+    regions: "https://raw.githubusercontent.com/pilarporteladesign-rgb/100-year-landing-page-translations/refs/heads/main/100-years-regions.json",
+    timeout: 15000, switchLoadingMs: 1200, initialRevealTimeoutMs: 5000,
+    maxFooterSlots: 20, debug: true
   };
-
-  const SLIDE_STEP =
-    CONFIG.cardWidth + CONFIG.cardGap;
-
-
-  // ==========================================================
-  // DECADE MAPPING
-  // Zero-based card positions
-  // ==========================================================
-
-  const DECADES = [
-    { decade: '1920s', firstCard: 0 },
-    { decade: '1930s', firstCard: 2 },
-    { decade: '1940s', firstCard: 4 },
-    { decade: '1950s', firstCard: 6 },
-    { decade: '1960s', firstCard: 8 },
-    { decade: '1970s', firstCard: 12 },
-    { decade: '1980s', firstCard: 17 },
-    { decade: '1990s', firstCard: 22 },
-    { decade: '2000s', firstCard: 27 },
-    { decade: '2010s', firstCard: 32 },
-    { decade: '2020s', firstCard: 41 }
-  ];
-
-  const DECADE_NAMES =
-    DECADES.map(item => item.decade);
-
-
-  // ==========================================================
-  // HELPERS
-  // ==========================================================
-
-  function log(...args) {
-    if (CONFIG.debug) {
-      console.log('[SCRIPT 2]', ...args);
+  const LANG = {
+    en: ["EN | English", "EN", "language-en"], es: ["ES | Español", "ES", "language-es"],
+    "fr-ca": ["FR | Français (CA)", "FR", "language-fr-ca"],
+    "fr-be": ["FR | Français (BE)", "FR", "language-fr-be"],
+    nl: ["NL | Nederlands", "NL", "language-nl"], fi: ["FI | Suomi", "FI", "language-fi"],
+    de: ["DE | Deutsch", "DE", "language-de"], pt: ["PT | Português", "PT", "language-pt"],
+    sv: ["SE | Svenska", "SE", "language-sv"], zh: ["ZH | 繁體中文", "ZH", "language-tw"],
+    tr: ["TR | Türkçe", "TR", "language-tr"]
+  };
+  const BASE = ["hero-heading-1","hero-heading-2","hero-heading-3","intro-heading","intro-body-1","intro-body-2","intro-body-3","timeline-heading","timeline-body","timeline-1927","timeline-1928","storybook-heading","storybook-body-1","storybook-body-2","storybook-button","pillars-title-1","pillars-body-1","pillars-title-2","pillars-body-2","pillars-title-3","pillars-body-3","closing-heading","closing-body","closing-body-2","closing-button"];
+  const isTimelineKey = key => /^description-\d{4}(?:-\d+)?$/.test(key) || /^decade-\d{4}$/.test(key) || key === "title-decade-1970s";
+  const container = document.querySelector('[data-flex-inline][data-flex-manifest-url]');
+  const log = (...args) => CONFIG.debug && console.log('[Gallagher 100 Test]', ...args);
+  const warn = (...args) => console.warn('[Gallagher 100 Test]', ...args);
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  if (!container) { warn('Flex Inline container missing'); return; }
+  let experience, dictionary, regions, regionId, language = 'en', keys = [], originals = new Map();
+  let initialized = false, changing = false, version = 0, listeners = [], pageQueue = Promise.resolve();
+  let initialRevealed = false;
+  const reveal = () => { if (initialRevealed) return; initialRevealed = true; document.documentElement.classList.remove('gallagher-initializing'); };
+  const revealTimer = setTimeout(() => { warn('Initial reveal timeout; check network and Ceros SDK'); reveal(); }, CONFIG.initialRevealTimeoutMs);
+  const pathname = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const matches = locator => { try { return experience?.findByLocator(locator).toArray() || []; } catch (e) { warn('Locator failed', locator, e); return []; } };
+  const setText = (locator, value) => { if (value == null) return; for (const c of matches(locator)) { try { c.text?.setText(String(value)); } catch(e) { warn('Text failed', locator, e); } } };
+  const show = (locator, yes) => { for (const c of matches(locator)) { try { yes ? c.visibility?.show() : c.visibility?.hide(); } catch(e) { warn('Visibility failed', locator, e); } } };
+  const normalizeCode = code => String(code || '').toLowerCase().replace(/_/g, '-');
+  function fallbackCodes(code) {
+    const normalized = normalizeCode(code);
+    const base = normalized.split('-')[0];
+    return [...new Set([normalized, base, 'en'])];
+  }
+  function regionalLabel(link, code) {
+    const labels = link?.labels || {};
+    for (const candidate of fallbackCodes(code)) if (typeof labels[candidate] === 'string') return labels[candidate];
+    const alternative = Object.keys(labels).find(k => normalizeCode(k).split('-')[0] === normalizeCode(code).split('-')[0]);
+    if (alternative) return labels[alternative];
+    warn('Missing footer label', regionId, code, link?.url);
+    return '';
+  }
+  function dictionaryValue(code, key) {
+    if (code === 'en') return null;
+    for (const candidate of fallbackCodes(code).filter(c => c !== 'en')) {
+      const entry = dictionary?.[candidate]?.[key];
+      if (entry !== undefined && entry !== null && entry !== '') return entry;
+    }
+    return null;
+  }
+  function textRoot(component) {
+    const el = component.getElement(); if (!el) return null;
+    const host = el.querySelector('.text-container.text-host') || el;
+    const content = host.querySelector('.cml-dom-content') || host;
+    return content.querySelector('h1,h2,h3,h4,h5,h6,p') || content;
+  }
+  function textNodes(root) {
+    if (!root) return [];
+    const out = [], walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) if (walker.currentNode.nodeValue.length) out.push(walker.currentNode);
+    return out;
+  }
+  function captureBold(c) {
+    const root = textRoot(c); if (!root) return [];
+    let phrase = ''; const found = [];
+    const flush = () => { if (phrase.trim()) found.push(phrase.trim()); phrase = ''; };
+    for (const node of textNodes(root)) {
+      const parent = node.parentElement, weight = getComputedStyle(parent).fontWeight;
+      if (weight === 'bold' || Number(weight) >= 600 || parent.closest('strong,b')) phrase += node.nodeValue;
+      else flush();
+    }
+    flush(); return [...new Set(found)];
+  }
+  function parseEntry(entry) {
+    if (entry && typeof entry === 'object' && typeof entry.text === 'string') {
+      const result = parseEntry(entry.text);
+      if (!result) return null;
+      for (const phrase of Array.isArray(entry.bold) ? entry.bold : []) {
+        if (typeof phrase !== 'string' || !phrase) continue;
+        let at = result.text.indexOf(phrase);
+        while (at >= 0) { result.marks.push({start:at,end:at+phrase.length,bold:true,italic:false}); at = result.text.indexOf(phrase,at+phrase.length); }
+      }
+      return result;
+    }
+    if (typeof entry !== 'string') return null;
+    if (!/<\/?(?:strong|em|br)\b|&(?:amp|nbsp|lt|gt|quot|#\d+);/i.test(entry)) return {text:entry,marks:[]};
+    const parsed = new DOMParser().parseFromString('<div>'+entry+'</div>', 'text/html');
+    let text = ''; const marks = [];
+    function walk(node, bold=false, italic=false) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const start = text.length; text += node.nodeValue;
+        if (text.length > start && (bold || italic)) marks.push({start,end:text.length,bold,italic});
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      const tag = node.tagName.toLowerCase();
+      if (tag === 'br') { text += '\n'; return; }
+      if (!['div','strong','em'].includes(tag)) return;
+      for (const child of node.childNodes) walk(child, bold || tag === 'strong', italic || tag === 'em');
+    }
+    walk(parsed.body.firstElementChild);
+    return {text,marks};
+  }
+  function originalEntry(key,index) {
+    const list = originals.get(key) || [], item = list[index] || list[0];
+    if (!item) return null;
+    const marks = [];
+    for (const phrase of item.bold) {
+      let start = item.text.indexOf(phrase);
+      while (start >= 0) { marks.push({start,end:start+phrase.length,bold:true,italic:false}); start=item.text.indexOf(phrase,start+phrase.length); }
+    }
+    return {text:item.text,marks};
+  }
+  function entryFor(code,key,index) {
+    return code === 'en' ? originalEntry(key,index) : parseEntry(dictionaryValue(code,key)) || originalEntry(key,index);
+  }
+  function clearMarks(component) {
+    const root = textRoot(component); if (!root) return;
+    root.querySelectorAll('.gallagher-sdk-format').forEach(span => {
+      const parent=span.parentNode; if (!parent) return;
+      while(span.firstChild) parent.insertBefore(span.firstChild,span);
+      span.remove(); parent.normalize();
+    });
+  }
+  function rangeFor(root,start,end) {
+    const positions=[];
+    for (const node of textNodes(root)) for(let i=0;i<node.nodeValue.length;i++) positions.push([node,i]);
+    if (!positions[start] || !positions[end-1]) return null;
+    const range=document.createRange(); range.setStart(...positions[start]);
+    range.setEnd(positions[end-1][0],positions[end-1][1]+1); return range;
+  }
+  function formatComponent(component, entry) {
+    if (!entry?.marks?.length) return true;
+    const root=textRoot(component); if (!root) return false;
+    clearMarks(component);
+    const actual=textNodes(root).map(n=>n.nodeValue).join('');
+    if (actual !== entry.text) return false;
+    const flags=Array.from({length:actual.length},()=>({b:false,i:false}));
+    for (const m of entry.marks) for(let j=Math.max(0,m.start);j<Math.min(actual.length,m.end);j++) {flags[j].b ||= !!m.bold;flags[j].i ||= !!m.italic;}
+    const runs=[];
+    for(let i=0;i<flags.length;) {let j=i+1;while(j<flags.length&&flags[j].b===flags[i].b&&flags[j].i===flags[i].i)j++;if(flags[i].b||flags[i].i)runs.push({start:i,end:j,...flags[i]});i=j;}
+    for(const m of runs.reverse()) {
+      const range=rangeFor(root,m.start,m.end); if(!range)return false;
+      const span=document.createElement('span');span.className='gallagher-sdk-format';
+      if(m.b)span.style.setProperty('font-weight','700','important');
+      if(m.i)span.style.setProperty('font-style','italic','important');
+      try {span.appendChild(range.extractContents());range.insertNode(span);}catch(e){warn('Formatting error',e);return false;}
+    }
+    return true;
+  }
+  async function applyFormatting(code,token) {
+    await wait(150);
+    for(let attempt=0;attempt<5;attempt++) {
+      if(token!==version)return;
+      let failures=0;
+      for(const key of keys) matches(key).forEach((c,index)=>{const entry=entryFor(code,key,index);if(entry?.marks.length&&!formatComponent(c,entry))failures++;});
+      if(!failures)return;
+      if(attempt===4)warn('Formatting incomplete',code,failures);
+      else await wait(100);
     }
   }
-
-  function clamp(value, min, max) {
-    return Math.max(min, Math.min(value, max));
+  function captureOriginals() {
+    // Capture only once: never overwrite English with translated text on Flex rebind.
+    for(const key of keys) if(!originals.has(key)) {
+      const found=matches(key).map(c=>({text:c.text?.getText()??'',bold:captureBold(c)}));
+      if(found.length) originals.set(key,found);
+    }
   }
-
-  function getVisual(component) {
-
-    const root = component.getElement();
-
-    if (!root) return null;
-
-    return (
-      root.querySelector(':scope > .cml-visual') ||
-      root.querySelector('.cml-visual') ||
-      root
-    );
+  function translate(code) {
+    let missing=0;
+    for(const key of keys) {
+      const found=matches(key); if(!found.length)continue;
+      if(code!=='en' && !dictionaryValue(code,key)) missing++;
+      found.forEach((c,index)=>{const entry=entryFor(code,key,index);if(entry&&c.text)try{c.text.setText(entry.text);}catch(e){warn('Translate failed',key,e);}});
+    }
+    if(missing)warn('Missing translations; English fallback used',code,missing);
   }
-
-  function getMaxScroll(element) {
-    return Math.max(
-      0,
-      element.scrollWidth - element.clientWidth
-    );
+  function updateSelector(code) {
+    const def=LANG[code]; if(!def)return;
+    setText('language-label',def[0]);setText('language-label-mobile',def[1]);
+    for(const [id,item] of Object.entries(LANG)) {
+      // Support either Swedish locator spelling without changing the Ceros experience.
+      const locators=id==='sv'?['language-sv','language-se']:[item[2]];
+      for(const locator of locators) for(const c of matches(locator)) {
+        try {if(!c.states)continue;const current=c.states.current();if(id===code){if(c.states.list().includes('Selected'))c.states.activate('Selected');}else if(current)c.states.deactivate(current);}catch(e){warn('Selector state failed',locator,e);}
+      }
+    }
   }
-
-  function getAvailableStates(component) {
-
+  function detectRegion() {
+    for(const [id,conf] of Object.entries(regions?.regions || {})) {
+      const path=String(conf.path||'').toLowerCase().replace(/\/+$/,'') || '/';
+      if(pathname===path)return id;
+    }
+    if(pathname==='/co/100' && regions?.regions?.co)return 'co';
+    return regions?.defaultRegion || 'default';
+  }
+  const regionConfig=()=>regions?.regions?.[regionId] || regions?.regions?.default || null;
+  function footer() {
+    const links=regionConfig()?.footer || [];
+    const count=Math.min(links.length,CONFIG.maxFooterSlots);
+    if(links.length>CONFIG.maxFooterSlots)warn('Footer configuration exceeds configured capacity',links.length);
+    for(let i=1;i<=CONFIG.maxFooterSlots;i++) {
+      const item=links[i-1], slot=matches('footer-link-'+i);
+      if(item&&!slot.length)warn('Ceros footer slot missing',i);
+      show('footer-link-'+i,!!item);
+      if(item) setText('footer-text-'+i,regionalLabel(item,language));
+      if(i<CONFIG.maxFooterSlots)show('footer-divider-'+i,i<count);
+    }
+  }
+  function navigate(raw) {
+    if(typeof raw!=='string'||!raw.trim())return;
+    try {const url=new URL(raw,location.href);if(['https:','http:'].includes(url.protocol))location.assign(url.href);else warn('Blocked link protocol',url.protocol);}catch(e){warn('Invalid URL',raw,e);}
+  }
+  function cleanup() {for(const off of listeners)try{off?.();}catch{}listeners=[];}
+  function on(locator,fn) {for(const c of matches(locator))try{const off=c.on('component.click',fn);if(typeof off==='function')listeners.push(off);}catch(e){warn('Click binding failed',locator,e);}}
+  function bindEvents() {
+    cleanup();
+    for(const [code,def] of Object.entries(LANG)) {
+      const locators=code==='sv'?['language-sv','language-se']:[def[2]];
+      for(const locator of locators)on(locator,()=>void switchLanguage(code));
+    }
+    const config=regionConfig();if(!config)return;
+    on('closing-homepage-button',()=>navigate(config.closingUrl));
+    (config.footer||[]).slice(0,CONFIG.maxFooterSlots).forEach((link,i)=>{
+      if(typeof link.url==='string'&&link.url.trim())on('footer-text-'+(i+1),()=>navigate(link.url));
+    });
+    // Social links: bind only if regional JSON has a simple {locator, url} entry.
+    const socials=Array.isArray(config.social)?config.social:Array.isArray(config.socialLinks)?config.socialLinks:[];
+    for(const item of socials)if(item?.locator&&item?.url)on(item.locator,()=>navigate(item.url));
+  }
+  function publishLanguage(code) {
+    language=code;window.gallagherCurrentLanguage=code;
+    window.dispatchEvent(new CustomEvent('gallagher.language.change',{detail:{language:code}}));
+  }
+  async function switchLanguage(code) {
+    if(!LANG[code]||changing||code===language||(code!=='en'&&!dictionary?.[code]))return;
+    changing=true;const token=++version,start=performance.now();show('loading-screen',true);
     try {
-      return component.states?.list() || [];
-    } catch (error) {
-      return [];
-    }
+      await wait(50);
+      for(const key of keys)for(const c of matches(key))clearMarks(c);
+      translate(code);updateSelector(code);publishLanguage(code);footer();
+      await applyFormatting(code,token);
+      await wait(Math.max(0,CONFIG.switchLoadingMs-(performance.now()-start)));
+      log('Language switched',code);
+    }catch(e){warn('Language switch failed',e);}finally{show('loading-screen',false);changing=false;}
   }
-
-
-  // ==========================================================
-  // SITECORE FLEX INLINE CONNECTION
-  // ==========================================================
-
+  function installPrettyWrap() {
+    try {
+      const component=experience.findByTag('cml-text').first();
+      const root=component?.getElement()?.getRootNode();
+      if(!root||root===document||root.querySelector('#gallagher-pretty-wrap'))return;
+      const style=document.createElement('style');style.id='gallagher-pretty-wrap';
+      style.textContent='p { text-wrap: pretty; }';root.appendChild(style);
+    }catch(e){warn('Pretty wrap unavailable',e);}
+  }
+  async function bind() {
+    const token=++version;changing=false;
+    captureOriginals();installPrettyWrap();
+    // The first paint is hidden by CSS, not the Ceros loading-screen animation.
+    const target=initialized?language:(regionConfig()?.defaultLanguage|| (pathname==='/co/100'?'es':'en'));
+    const selected=LANG[target] && (target==='en'||dictionary?.[target]) ? target : 'en';
+    for(const key of keys)for(const c of matches(key))clearMarks(c);
+    translate(selected);updateSelector(selected);publishLanguage(selected);footer();bindEvents();
+    show('loading-screen',false);
+    await applyFormatting(selected,token);
+    initialized=true;clearTimeout(revealTimer);reveal();
+    log('Bound',regionId,selected,keys.length,'translation locators');
+  }
+  async function load(url) {
+    const response=await fetch(url+(url.includes('?')?'&':'?')+'ts='+Date.now(),{cache:'no-store'});
+    if(!response.ok)throw Error('HTTP '+response.status+' '+url);
+    return response.json();
+  }
   try {
-
-    // Find the existing Ceros Flex Inline container.
-    // Do not create another embed.
-
-    const container = document.querySelector(
-      '[data-flex-inline][data-flex-manifest-url]'
-    );
-
-    if (!container) {
-      throw new Error(
-        'Ceros Flex Inline container not found in Sitecore.'
-      );
-    }
-
-    log('Sitecore Inline container found');
-
-    // Connect specifically to the embedded experience.
-
-    const experience = await connect(
-      container,
-      { timeout: 15000 }
-    );
-
-    log('Flex Inline SDK connected');
-
-
-    // ========================================================
-    // FIND MAIN COMPONENTS
-    // ========================================================
-
-    const timelineComponent = experience
-      .findByLocator(CONFIG.viewportLocator)
-      .first();
-
-    const stripComponent = experience
-      .findByLocator(CONFIG.stripLocator)
-      .first();
-
-    const decadesComponent = experience
-      .findByLocator(CONFIG.decadesScrollLocator)
-      .first();
-
-    const labelsComponent = experience
-      .findByLocator(CONFIG.decadesLabelsLocator)
-      .first();
-
-    const dotComponent = experience
-      .findByLocator(CONFIG.decadesDotLocator)
-      .first();
-
-    if (
-      !timelineComponent ||
-      !stripComponent ||
-      !decadesComponent ||
-      !labelsComponent ||
-      !dotComponent
-    ) {
-      throw new Error(
-        'One or more required SDK locators are missing.'
-      );
-    }
-
-    const timeline = getVisual(timelineComponent);
-    const strip = getVisual(stripComponent);
-    const decadesScroll = getVisual(decadesComponent);
-    const labelsRoot = labelsComponent.getElement();
-    const dotVisual = getVisual(dotComponent);
-
-    if (
-      !timeline ||
-      !strip ||
-      !decadesScroll ||
-      !labelsRoot ||
-      !dotVisual
-    ) {
-      throw new Error(
-        'Could not retrieve required Ceros elements.'
-      );
-    }
-
-    log('Timeline and decade components found');
-
-
-    // ========================================================
-    // PRESERVE TIMELINE SCROLLING
-    // ========================================================
-
-    timeline.style.overflowX = 'auto';
-    timeline.style.overflowY = 'hidden';
-
-    timeline.style.scrollSnapType = 'none';
-    timeline.style.scrollBehavior = 'auto';
-
-    timeline.style.webkitOverflowScrolling = 'touch';
-    timeline.style.overscrollBehaviorX = 'contain';
-
-    timeline.style.touchAction = 'auto';
-    timeline.style.scrollbarWidth = 'none';
-
-    strip.style.transition = 'none';
-
-
-    // ========================================================
-    // DECADE NAVIGATION SCROLLING
-    // ========================================================
-
-    decadesScroll.style.overflowX = 'auto';
-    decadesScroll.style.overflowY = 'hidden';
-
-    decadesScroll.style.scrollSnapType = 'none';
-    decadesScroll.style.scrollBehavior = 'auto';
-
-    decadesScroll.style.webkitOverflowScrolling = 'touch';
-    decadesScroll.style.overscrollBehaviorX = 'contain';
-
-    decadesScroll.style.touchAction = 'auto';
-    decadesScroll.style.scrollbarWidth = 'none';
-
-
-    // ========================================================
-    // REDUCED MOTION
-    // ========================================================
-
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    );
-
-    function scrollBehavior() {
-      return reducedMotion.matches ? 'instant' : 'smooth';
-    }
-
-
-    // ========================================================
-    // DOT ANIMATION
-    // ========================================================
-
-    dotVisual.style.transition =
-      reducedMotion.matches
-        ? 'none'
-        : 'translate ' +
-          CONFIG.dotAnimationDuration +
-          'ms ease-out';
-
-
-    // ========================================================
-    // REGISTER CORRECT DECADE LABEL COMPONENTS
-    // ========================================================
-
-    const decadeLabels = new Map();
-
-    const labelSet = experience.findByLocator(
-      CONFIG.decadeLabelLocator
-    );
-
-    log(
-      'Total SDK label matches:',
-      labelSet.count
-    );
-
-    for (const component of labelSet) {
-
-      const decade = String(
-        component.getData('decade') || ''
-      ).trim();
-
-      if (!DECADE_NAMES.includes(decade)) {
-        continue;
-      }
-
-      const states = getAvailableStates(component);
-      const element = component.getElement();
-
-      if (!element) {
-        continue;
-      }
-
-      // Only accept components with the Active state.
-      if (!states.includes('Active')) {
-
-        log(
-          'Skipping component without Active state:',
-          decade,
-          component.componentType
-        );
-
-        continue;
-      }
-
-      // Prefer the component inside our labels group.
-      if (!labelsRoot.contains(element)) {
-        continue;
-      }
-
-      // Prefer a visible, state-owning group.
-      const existing = decadeLabels.get(decade);
-
-      const rect = element.getBoundingClientRect();
-
-      const isVisible =
-        rect.width > 0 &&
-        rect.height > 0;
-
-      if (existing && !isVisible) {
-        continue;
-      }
-
-      if (existing) {
-
-        const existingRect =
-          existing.element.getBoundingClientRect();
-
-        if (
-          existingRect.width > 0 &&
-          existingRect.height > 0
-        ) {
-          continue;
-        }
-      }
-
-      decadeLabels.set(decade, {
-        component,
-        element,
-        visual: getVisual(component)
-      });
-
-      log(
-        'Registered state-owning label:',
-        decade,
-        component.componentType,
-        states
-      );
-    }
-
-    log(
-      'Final registered labels:',
-      Array.from(decadeLabels.keys())
-    );
-
-    if (decadeLabels.size !== 11) {
-
-      console.warn(
-        '[SCRIPT 2] Expected 11 active-state labels. Found:',
-        decadeLabels.size
-      );
-    }
-
-
-    // ========================================================
-    // STATE VARIABLES
-    // ========================================================
-
-    let activeDecade = null;
-
-    let snapTimer = null;
-    let snapLockTimer = null;
-    let navigationTimer = null;
-
-    let isTouching = false;
-    let isSnapping = false;
-    let isNavigating = false;
-
-
-    // ========================================================
-    // CURRENT CARD
-    // ========================================================
-
-    function getCurrentCard() {
-
-      return clamp(
-        Math.round(timeline.scrollLeft / SLIDE_STEP),
-        0,
-        CONFIG.totalSlides - 1
-      );
-    }
-
-
-    // ========================================================
-    // DECADE FROM CARD
-    // ========================================================
-
-    function getDecadeFromCard(cardIndex) {
-
-      let decade = DECADES[0].decade;
-
-      for (const item of DECADES) {
-
-        if (cardIndex >= item.firstCard) {
-          decade = item.decade;
-        } else {
-          break;
-        }
-      }
-
-      return decade;
-    }
-
-
-    // ========================================================
-    // CENTER DECADE LABEL
-    // ========================================================
-
-    function centerDecade(decade) {
-
-      const label = decadeLabels.get(decade);
-
-      if (!label) {
-        return;
-      }
-
-      const labelElement =
-        label.visual || label.element;
-
-      const labelRect =
-        labelElement.getBoundingClientRect();
-
-      const viewportRect =
-        decadesScroll.getBoundingClientRect();
-
-      const maxScroll =
-        getMaxScroll(decadesScroll);
-
-      const labelCenter =
-        labelRect.left +
-        labelRect.width / 2;
-
-      const viewportCenter =
-        viewportRect.left +
-        viewportRect.width / 2;
-
-      let target =
-        decadesScroll.scrollLeft +
-        labelCenter -
-        viewportCenter;
-
-      if (decade === '1920s') {
-        target = 0;
-      }
-
-      if (decade === '2020s') {
-        target = maxScroll;
-      }
-
-      target = clamp(
-        target,
-        0,
-        maxScroll
-      );
-
-      log(
-        'Centering:',
-        decade,
-        'Current scroll:',
-        decadesScroll.scrollLeft,
-        'Target:',
-        target,
-        'Max:',
-        maxScroll
-      );
-
-      decadesScroll.scrollTo({
-        left: target,
-        behavior: scrollBehavior()
-      });
-    }
-
-
-    // ========================================================
-    // UPDATE ACTIVE LABELS
-    // ========================================================
-
-    function updateLabelStates(decade) {
-
-      decadeLabels.forEach(function(label, name) {
-
-        try {
-
-          if (name === decade) {
-
-            label.component.states.activate('Active');
-
-            label.element.setAttribute(
-              'aria-current',
-              'true'
-            );
-
-            log('Activated label:', name);
-
-          } else {
-
-            label.component.states.deactivate('Active');
-
-            label.element.removeAttribute(
-              'aria-current'
-            );
-          }
-
-        } catch (error) {
-
-          console.error(
-            '[SCRIPT 2] Label state error:',
-            name,
-            error
-          );
-        }
-      });
-    }
-
-
-    // ========================================================
-    // UPDATE DOT
-    // ========================================================
-
-    function updateDot(decade) {
-
-      try {
-
-        dotComponent.states.activate(decade);
-
-        log('Dot activated:', decade);
-
-      } catch (error) {
-
-        console.error(
-          '[SCRIPT 2] Dot state error:',
-          error
-        );
-      }
-    }
-
-
-    // ========================================================
-    // SET ACTIVE DECADE
-    // ========================================================
-
-    function setActiveDecade(decade, force = false) {
-
-      if (
-        !force &&
-        activeDecade === decade
-      ) {
-        return;
-      }
-
-      log(
-        'Active decade:',
-        activeDecade,
-        'to',
-        decade
-      );
-
-      updateLabelStates(decade);
-      updateDot(decade);
-
-      activeDecade = decade;
-
-      requestAnimationFrame(function() {
-        centerDecade(decade);
-      });
-    }
-
-
-    // ========================================================
-    // SYNC DECADE WITH TIMELINE
-    // ========================================================
-
-    function syncDecade() {
-
-      const cardIndex = getCurrentCard();
-
-      const decade =
-        getDecadeFromCard(cardIndex);
-
-      log(
-        'Card:',
-        cardIndex + 1,
-        'Decade:',
-        decade
-      );
-
-      setActiveDecade(decade);
-    }
-
-
-    // ========================================================
-    // TIMER HELPERS
-    // ========================================================
-
-    function clearSnapTimer() {
-
-      if (snapTimer) {
-        clearTimeout(snapTimer);
-        snapTimer = null;
-      }
-    }
-
-    function clearSnapLock() {
-
-      if (snapLockTimer) {
-        clearTimeout(snapLockTimer);
-        snapLockTimer = null;
-      }
-
-      isSnapping = false;
-    }
-
-
-    // ========================================================
-    // SNAP TIMELINE
-    // ========================================================
-
-    function snapToNearestCard() {
-
-      if (
-        isTouching ||
-        isSnapping ||
-        isNavigating
-      ) {
-        return;
-      }
-
-      const cardIndex = getCurrentCard();
-
-      const target = clamp(
-        cardIndex * SLIDE_STEP,
-        0,
-        getMaxScroll(timeline)
-      );
-
-      if (
-        Math.abs(timeline.scrollLeft - target) < 2
-      ) {
-
-        syncDecade();
-        return;
-      }
-
-      isSnapping = true;
-
-      timeline.scrollTo({
-        left: target,
-        behavior: scrollBehavior()
-      });
-
-      if (snapLockTimer) {
-        clearTimeout(snapLockTimer);
-      }
-
-      snapLockTimer = window.setTimeout(function() {
-
-        isSnapping = false;
-        syncDecade();
-
-      }, CONFIG.snapLockDuration);
-    }
-
-    function scheduleSnap() {
-
-      if (
-        isTouching ||
-        isSnapping ||
-        isNavigating
-      ) {
-        return;
-      }
-
-      clearSnapTimer();
-
-      snapTimer = window.setTimeout(function() {
-
-        snapTimer = null;
-        snapToNearestCard();
-
-      }, CONFIG.snapDelay);
-    }
-
-
-    // ========================================================
-    // NAVIGATE TO DECADE
-    // ========================================================
-
-    function navigateToDecade(decade) {
-
-      const entry = DECADES.find(function(item) {
-        return item.decade === decade;
-      });
-
-      if (!entry) {
-        return;
-      }
-
-      clearSnapTimer();
-      clearSnapLock();
-
-      if (navigationTimer) {
-        clearTimeout(navigationTimer);
-      }
-
-      isNavigating = true;
-
-      const target = clamp(
-        entry.firstCard * SLIDE_STEP,
-        0,
-        getMaxScroll(timeline)
-      );
-
-      log(
-        'Navigate:',
-        decade,
-        'Card:',
-        entry.firstCard + 1,
-        'Target:',
-        target
-      );
-
-      setActiveDecade(decade, true);
-
-      timeline.scrollTo({
-        left: target,
-        behavior: scrollBehavior()
-      });
-
-      navigationTimer = window.setTimeout(function() {
-
-        isNavigating = false;
-        syncDecade();
-
-      }, CONFIG.navigationDuration);
-    }
-
-
-    // ========================================================
-    // DECADE LABEL CLICK HANDLERS
-    // ========================================================
-
-    decadeLabels.forEach(function(label, decade) {
-
-      const element = label.element;
-
-      element.style.cursor = 'pointer';
-
-      element.setAttribute(
-        'role',
-        'button'
-      );
-
-      element.setAttribute(
-        'tabindex',
-        '0'
-      );
-
-      element.setAttribute(
-        'aria-label',
-        'Show ' + decade + ' events'
-      );
-
-      element.addEventListener(
-        'click',
-        function() {
-
-          log('Decade clicked:', decade);
-          navigateToDecade(decade);
-        }
-      );
-
-      element.addEventListener(
-        'keydown',
-        function(event) {
-
-          if (
-            event.key === 'Enter' ||
-            event.key === ' '
-          ) {
-
-            event.preventDefault();
-            navigateToDecade(decade);
-          }
-        }
-      );
+    [dictionary,regions]=await Promise.all([load(CONFIG.translations),load(CONFIG.regions)]);
+    if(!dictionary||typeof dictionary!=='object'||!regions?.regions)throw Error('Invalid translation or region JSON');
+    regionId=detectRegion();
+    const timelineKeys=new Set();
+    for(const value of Object.values(dictionary))if(value&&typeof value==='object')for(const key of Object.keys(value))if(isTimelineKey(key))timelineKeys.add(key);
+    keys=[...new Set([...BASE,...timelineKeys])];
+    if(!timelineKeys.size)warn('No timeline dictionary keys found; upload merged Script 4 translations.json');
+    experience=await connect(container,{timeout:CONFIG.timeout});await bind();
+    window.addEventListener('flex.page.change',()=>{
+      pageQueue=pageQueue.catch(()=>{}).then(async()=>{experience=await connect(container,{timeout:CONFIG.timeout});await bind();}).catch(e=>warn('Flex rebind failed',e));
     });
-
-
-    // ========================================================
-    // TIMELINE TOUCH EVENTS
-    // ========================================================
-
-    timeline.addEventListener(
-      'touchstart',
-      function() {
-
-        isTouching = true;
-
-        clearSnapTimer();
-        clearSnapLock();
-
-        if (navigationTimer) {
-          clearTimeout(navigationTimer);
-          navigationTimer = null;
-        }
-
-        isNavigating = false;
-
-      },
-      { passive: true }
-    );
-
-    timeline.addEventListener(
-      'touchend',
-      function() {
-
-        isTouching = false;
-        scheduleSnap();
-
-      },
-      { passive: true }
-    );
-
-    timeline.addEventListener(
-      'touchcancel',
-      function() {
-
-        isTouching = false;
-        scheduleSnap();
-
-      },
-      { passive: true }
-    );
-
-    timeline.addEventListener(
-      'scroll',
-      function() {
-
-        if (
-          isTouching ||
-          isSnapping ||
-          isNavigating
-        ) {
-          return;
-        }
-
-        scheduleSnap();
-
-      },
-      { passive: true }
-    );
-
-
-    // ========================================================
-    // INITIALIZE ACTIVE DECADE
-    // ========================================================
-
-    requestAnimationFrame(function() {
-
-      requestAnimationFrame(function() {
-
-        const initialCard = getCurrentCard();
-
-        const initialDecade =
-          getDecadeFromCard(initialCard);
-
-        setActiveDecade(initialDecade, true);
-
-        log(
-          'Initial active decade:',
-          initialDecade
-        );
-      });
-    });
-
-
-    // ========================================================
-    // DEBUG
-    // ========================================================
-
-    log(
-      'Timeline width:',
-      timeline.clientWidth
-    );
-
-    log(
-      'Timeline scroll width:',
-      timeline.scrollWidth
-    );
-
-    log(
-      'Decades width:',
-      decadesScroll.clientWidth
-    );
-
-    log(
-      'Decades scroll width:',
-      decadesScroll.scrollWidth
-    );
-
-    log(
-      'Registered decade labels:',
-      decadeLabels.size
-    );
-
-
-    // ========================================================
-    // READY
-    // ========================================================
-
-    log(
-      'SITECORE TIMELINE + DECADE NAVIGATION READY'
-    );
-
-  } catch (error) {
-
-    console.error(
-      '[SCRIPT 2] ERROR:',
-      error
-    );
-  }
-
+  }catch(e){warn('Initialization failed',e);clearTimeout(revealTimer);reveal();}
 })();
-
 </script>
-
-<!-- ===================================================== -->
-<!-- SCRIPT 3: LANGUAGE DROPDOWN VERTICAL SCROLLING        -->
-<!-- CEROS FLEX INLINE + SITECORE                          -->
-<!-- ===================================================== -->
-
-<script type="module">
-
-import { connect } from
-  'https://assets.ceros.site/js/flex-experience-sdk.js';
-
-(async function () {
-
-  // =====================================================
-  // CONFIGURATION
-  // =====================================================
-
-  const CONFIG = {
-
-    containerLocator: 'expand-languages',
-
-    contentLocator: 'languages-content',
-
-    maxHeight: 225,
-
-    debug: true
-
-  };
-
-  function log(...args) {
-
-    if (CONFIG.debug) {
-      console.log('[Language Scroll]', ...args);
-    }
-
-  }
-
-  // =====================================================
-  // GET CEROS VISUAL ELEMENT
-  // =====================================================
-
-  function getVisual(component) {
-
-    const root = component.getElement();
-
-    if (!root) return null;
-
-    return (
-      root.querySelector(':scope > .cml-visual') ||
-      root.querySelector('.cml-visual') ||
-      root
-    );
-
-  }
-
-  // =====================================================
-  // CONNECT TO SITECORE INLINE EXPERIENCE
-  // =====================================================
-
-  try {
-
-    const inlineContainer = document.querySelector(
-      '[data-flex-inline][data-flex-manifest-url]'
-    );
-
-    if (!inlineContainer) {
-
-      throw new Error(
-        'Ceros Flex Inline container not found in Sitecore.'
-      );
-
-    }
-
-    const experience = await connect(
-      inlineContainer,
-      { timeout: 15000 }
-    );
-
-    log('Sitecore Inline SDK connected');
-
-    // ===================================================
-    // FIND LANGUAGE COMPONENTS
-    // ===================================================
-
-    const containerComponent = experience
-      .findByLocator(CONFIG.containerLocator)
-      .first();
-
-    const contentComponent = experience
-      .findByLocator(CONFIG.contentLocator)
-      .first();
-
-    if (!containerComponent || !contentComponent) {
-
-      throw new Error(
-        'Language dropdown SDK locators not found.'
-      );
-
-    }
-
-    const containerRoot = containerComponent.getElement();
-
-    const container = getVisual(containerComponent);
-
-    const content = getVisual(contentComponent);
-
-    if (!containerRoot || !container || !content) {
-
-      throw new Error(
-        'Could not retrieve language dropdown elements.'
-      );
-
-    }
-
-    log('Container found:', container);
-    log('Content found:', content);
-
-    // ===================================================
-    // ENABLE NATIVE VERTICAL SCROLLING
-    // ===================================================
-
-    function enableScrolling() {
-
-      // Constrain the dropdown viewport
-      container.style.maxHeight =
-        CONFIG.maxHeight + 'px';
-
-      // Enable vertical scrolling
-      container.style.overflowY = 'auto';
-
-      // Disable horizontal scrolling
-      container.style.overflowX = 'hidden';
-
-      // Native touch scrolling
-      container.style.webkitOverflowScrolling = 'touch';
-
-      container.style.touchAction = 'pan-y';
-
-      // Prevent scroll chaining
-      container.style.overscrollBehaviorY = 'contain';
-
-      // Preserve natural content height
-      content.style.flexShrink = '0';
-
-      // Hide scrollbar while preserving scrolling
-      container.style.scrollbarWidth = 'none';
-
-      // =================================================
-      // SCROLLBAR STYLING
-      // =================================================
-
-      const styleId = 'language-scroll-style';
-
-      const styleRoot = containerRoot.getRootNode();
-
-      const styleHost =
-        styleRoot instanceof ShadowRoot
-          ? styleRoot
-          : document.head;
-
-      if (!styleHost.querySelector('#' + styleId)) {
-
-        const style = document.createElement('style');
-
-        style.id = styleId;
-
-        style.textContent = `
-          [cml-locator~="expand-languages"]
-          > .cml-visual::-webkit-scrollbar {
-            display: none;
-          }
-        `;
-
-        styleHost.appendChild(style);
-
-      }
-
-    }
-
-    // ===================================================
-    // UPDATE WHEN DROPDOWN OPENS
-    // ===================================================
-
-    function updateDropdown() {
-
-      enableScrolling();
-
-      const rect = container.getBoundingClientRect();
-
-      log(
-        'Dropdown dimensions:',
-        {
-          height: rect.height,
-
-          scrollHeight: container.scrollHeight,
-
-          clientHeight: container.clientHeight,
-
-          canScroll:
-            container.scrollHeight > container.clientHeight
-        }
-      );
-
-    }
-
-    // ===================================================
-    // OBSERVE CEROS VISIBILITY CHANGES
-    // ===================================================
-
-    const observer = new MutationObserver(function () {
-
-      requestAnimationFrame(updateDropdown);
-
-    });
-
-    observer.observe(containerRoot, {
-
-      attributes: true,
-
-      attributeFilter: [
-        'visibility',
-        'class',
-        'style'
-      ]
-
-    });
-
-    // ===================================================
-    // OBSERVE SIZE CHANGES
-    // ===================================================
-
-    const resizeObserver = new ResizeObserver(function () {
-
-      enableScrolling();
-
-    });
-
-    resizeObserver.observe(container);
-
-    // ===================================================
-    // INITIALIZE
-    // ===================================================
-
-    enableScrolling();
-
-    log('SITECORE LANGUAGE VERTICAL SCROLL READY');
-
-  } catch (error) {
-
-    console.error(
-      '[Language Scroll] SITECORE ERROR:',
-      error
-    );
-
-  }
-
-})();
-
-</script>
-
-  <!-- ================================================== -->
-  <!-- SCRIPT 4: GALLAGHER MULTILINGUAL TRANSLATIONS -->
-  <!-- GITHUB PAGES TEST VERSION -->
-  <!-- ================================================== -->
-
-  <script type="module">
-
-  import { connect } from
-    "https://assets.ceros.site/js/flex-experience-sdk.js";
-
-  (async function () {
-
-    "use strict";
-
-    const CONFIG = {
-      TRANSLATIONS_URL:
-        "https://raw.githubusercontent.com/pilarporteladesign-rgb/100-year-landing-page-translations/refs/heads/main/translations.json",
-      CONTAINER_SELECTOR:
-        "[data-flex-inline][data-flex-manifest-url]",
-      DEFAULT_LANGUAGE: "en",
-      CONNECTION_TIMEOUT: 15000,
-      LOADING_TIME: 1200,
-      BOLD_RENDER_DELAY: 150,
-      BOLD_RETRIES: 6,
-      BOLD_RETRY_DELAY: 100,
-      DEBUG: true
-    };
-
-    const LANGUAGES = {
-      en: {
-        label: "EN | English",
-        mobileLabel: "EN",
-        locator: "language-en"
-      },
-      "fr-ca": {
-        label: "FR | Français (CA)",
-        mobileLabel: "FR",
-        locator: "language-fr-ca"
-      },
-      "fr-be": {
-        label: "FR | Français (BE)",
-        mobileLabel: "FR",
-        locator: "language-fr-be"
-      },
-      nl: {
-        label: "NL | Nederlands",
-        mobileLabel: "NL",
-        locator: "language-nl"
-      },
-      es: {
-        label: "ES | Español",
-        mobileLabel: "ES",
-        locator: "language-es"
-      },
-      tr: {
-        label: "TR | Türkçe",
-        mobileLabel: "TR",
-        locator: "language-tr"
-      },
-      de: {
-        label: "DE | Deutsch",
-        mobileLabel: "DE",
-        locator: "language-de"
-      },
-      sv: {
-        label: "SE | Svenska",
-        mobileLabel: "SE",
-        locator: "language-se"
-      },
-      pt: {
-        label: "PT | Português",
-        mobileLabel: "PT",
-        locator: "language-pt"
-      },
-      zh: {
-        label: "ZH | 繁體中文",
-        mobileLabel: "ZH",
-        locator: "language-tw"
-      },
-      fi: {
-        label: "FI | Suomi",
-        mobileLabel: "FI",
-        locator: "language-fi"
-      }
-    };
-
-    const CONTENT_LOCATORS = [
-      "hero-heading-1",
-      "hero-heading-2",
-      "hero-heading-3",
-      "intro-heading",
-      "intro-body-1",
-      "intro-body-2",
-      "intro-body-3",
-      "timeline-heading",
-      "timeline-body",
-      "timeline-1927",
-      "timeline-1928",
-      "storybook-heading",
-      "storybook-body-1",
-      "storybook-body-2",
-      "storybook-button",
-      "pillars-title-1",
-      "pillars-body-1",
-      "pillars-title-2",
-      "pillars-body-2",
-      "pillars-title-3",
-      "pillars-body-3",
-      "closing-heading",
-      "closing-body",
-      "closing-body-2",
-      "closing-button"
-    ];
-
-    let experience = null;
-    let translations = {};
-    let originalEnglish = {};
-    let currentLanguage = "en";
-    let isChangingLanguage = false;
-    let formattingVersion = 0;
-    let bindingVersion = 0;
-    let eventCleanup = [];
-    let pageChangeQueue = Promise.resolve();
-
-    const sleep = ms =>
-      new Promise(resolve => setTimeout(resolve, ms));
-
-    function log(...args) {
-      if (CONFIG.DEBUG) {
-        console.log("[Gallagher Multilingual]", ...args);
-      }
-    }
-
-    function warn(...args) {
-      console.warn("[Gallagher Multilingual]", ...args);
-    }
-
-    function findComponents(locator) {
-      if (!experience) return [];
-
-      try {
-        return experience.findByLocator(locator).toArray();
-      } catch (error) {
-        warn("Locator lookup failed:", locator, error);
-        return [];
-      }
-    }
-
-    function setText(locator, value) {
-      if (value === undefined || value === null) return;
-
-      findComponents(locator).forEach(component => {
-        try {
-          component.text?.setText(String(value));
-        } catch (error) {
-          warn("Text update failed:", locator, error);
-        }
-      });
-    }
-
-    function show(locator) {
-      findComponents(locator).forEach(component => {
-        component.visibility?.show();
-      });
-    }
-
-    function hide(locator) {
-      findComponents(locator).forEach(component => {
-        component.visibility?.hide();
-      });
-    }
-
-    function setState(locator, state) {
-      findComponents(locator).forEach(component => {
-        if (!component.states) return;
-
-        try {
-          const available = component.states.list();
-          const current = component.states.current();
-
-          if (state === "Default") {
-            if (current) {
-              component.states.deactivate(current);
-            }
-            return;
-          }
-
-          if (available.includes(state)) {
-            component.states.activate(state);
-          }
-        } catch (error) {
-          warn("State update failed:", locator, error);
-        }
-      });
-    }
-
-    function getTextRoot(component) {
-      const root = component.getElement();
-      if (!root) return null;
-
-      const textHost = root.querySelector(
-        ".text-container.text-host"
-      );
-
-      const searchRoot = textHost || root;
-
-      const content = searchRoot.querySelector(
-        ".cml-dom-content"
-      );
-
-      if (content) {
-        return content.querySelector(
-          "h1, h2, h3, h4, h5, h6, p"
-        ) || content;
-      }
-
-      return searchRoot.querySelector(
-        "h1, h2, h3, h4, h5, h6, p"
-      );
-    }
-
-    function getTextNodes(root) {
-      if (!root) return [];
-
-      const nodes = [];
-
-      const walker = document.createTreeWalker(
-        root,
-        NodeFilter.SHOW_TEXT
-      );
-
-      while (walker.nextNode()) {
-        if (walker.currentNode.nodeValue.length) {
-          nodes.push(walker.currentNode);
-        }
-      }
-
-      return nodes;
-    }
-
-    function captureEnglishBold(component) {
-      const root = getTextRoot(component);
-      if (!root) return [];
-
-      const phrases = [];
-      let currentPhrase = "";
-
-      function flush() {
-        const phrase = currentPhrase.trim();
-
-        if (phrase) {
-          phrases.push(phrase);
-        }
-
-        currentPhrase = "";
-      }
-
-      getTextNodes(root).forEach(node => {
-        const parent = node.parentElement;
-        const style = window.getComputedStyle(parent);
-        const weight = style.fontWeight;
-
-        const isBold =
-          weight === "bold" ||
-          Number(weight) >= 600 ||
-          !!parent.closest("strong, b");
-
-        if (isBold) {
-          currentPhrase += node.nodeValue;
-        } else {
-          flush();
-        }
-      });
-
-      flush();
-
-      return [...new Set(phrases)];
-    }
-
-    function captureEnglish() {
-      originalEnglish = {};
-
-      CONTENT_LOCATORS.forEach(locator => {
-        originalEnglish[locator] =
-          findComponents(locator).map(component => ({
-            text: component.text?.getText() ?? "",
-            bold: captureEnglishBold(component)
-          }));
-      });
-
-      log("Original English captured");
-    }
-
-    async function loadTranslations() {
-      try {
-        const separator =
-          CONFIG.TRANSLATIONS_URL.includes("?") ? "&" : "?";
-
-        const response = await fetch(
-          CONFIG.TRANSLATIONS_URL +
-          separator +
-          "ts=" +
-          Date.now(),
-          { cache: "no-store" }
-        );
-
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status);
-        }
-
-        const data = await response.json();
-
-        if (
-          !data ||
-          typeof data !== "object" ||
-          Array.isArray(data)
-        ) {
-          throw new Error("Invalid JSON");
-        }
-
-        translations = data;
-
-        log("Translations loaded:", Object.keys(translations));
-
-        return true;
-      } catch (error) {
-        warn("Translation loading failed:", error);
-        return false;
-      }
-    }
-
-    function normalizeEntry(entry) {
-      if (typeof entry === "string") {
-        return {
-          text: entry,
-          bold: []
-        };
-      }
-
-      if (
-        entry &&
-        typeof entry === "object" &&
-        typeof entry.text === "string"
-      ) {
-        return {
-          text: entry.text,
-          bold: Array.isArray(entry.bold)
-            ? entry.bold.filter(value => typeof value === "string")
-            : []
-        };
-      }
-
-      return null;
-    }
-
-    function getDictionary(language) {
-      if (language === "en") {
-        return originalEnglish;
-      }
-
-      const dictionary = translations[language];
-
-      if (
-        !dictionary ||
-        typeof dictionary !== "object" ||
-        Array.isArray(dictionary)
-      ) {
-        return null;
-      }
-
-      const missing = CONTENT_LOCATORS.filter(
-        locator => normalizeEntry(dictionary[locator]) === null
-      );
-
-      if (missing.length) {
-        warn("Missing translation entries:", language, missing);
-        return null;
-      }
-
-      return dictionary;
-    }
-
-    function applyTranslations(language) {
-      const dictionary = getDictionary(language);
-      if (!dictionary) return false;
-
-      CONTENT_LOCATORS.forEach(locator => {
-        if (
-          locator === "timeline-1927" ||
-          locator === "timeline-1928"
-        ) {
-          return;
-        }
-
-        if (language === "en") {
-          const originals = originalEnglish[locator] || [];
-
-          findComponents(locator).forEach((component, index) => {
-            const original = originals[index] || originals[0];
-
-            if (original && component.text) {
-              component.text.setText(original.text);
-            }
-          });
-
-          return;
-        }
-
-        const entry = normalizeEntry(dictionary[locator]);
-
-        if (entry) {
-          setText(locator, entry.text);
-        }
-      });
-
-      return true;
-    }
-
-    function clearCustomBold(component) {
-      const root = getTextRoot(component);
-      if (!root) return;
-
-      root.querySelectorAll(".gallagher-sdk-bold").forEach(element => {
-        const parent = element.parentNode;
-        if (!parent) return;
-
-        while (element.firstChild) {
-          parent.insertBefore(element.firstChild, element);
-        }
-
-        parent.removeChild(element);
-        parent.normalize();
-      });
-    }
-
-    function buildTextMap(root) {
-      const nodes = getTextNodes(root);
-      let text = "";
-      const positions = [];
-
-      nodes.forEach(node => {
-        const value = node.nodeValue;
-
-        for (let i = 0; i < value.length; i++) {
-          text += value[i];
-          positions.push({ node, offset: i });
-        }
-      });
-
-      return { text, positions };
-    }
-
-    function findPhraseRange(root, phrase) {
-      const map = buildTextMap(root);
-      if (!map.text || !phrase) return null;
-
-      function normalizeWithMap(text) {
-        let normalized = "";
-        const indexes = [];
-        let previousSpace = false;
-
-        for (let i = 0; i < text.length; i++) {
-          const char = text[i];
-          const isSpace = /\s/.test(char);
-
-          if (isSpace) {
-            if (!previousSpace) {
-              normalized += " ";
-              indexes.push(i);
-            }
-            previousSpace = true;
-          } else {
-            normalized += char;
-            indexes.push(i);
-            previousSpace = false;
-          }
-        }
-
-        return { text: normalized, indexes };
-      }
-
-      const normalized = normalizeWithMap(map.text);
-
-      const target = phrase.replace(/\s+/g, " ").trim();
-
-      const start = normalized.text.indexOf(target);
-      if (start === -1) return null;
-
-      const end = start + target.length - 1;
-
-      const first = map.positions[normalized.indexes[start]];
-      const last = map.positions[normalized.indexes[end]];
-
-      if (!first || !last) return null;
-
-      const range = document.createRange();
-
-      range.setStart(first.node, first.offset);
-      range.setEnd(last.node, last.offset + 1);
-
-      return range;
-    }
-
-    function applyBoldRange(range) {
-      if (!range) return false;
-
-      try {
-        const span = document.createElement("span");
-
-        span.className = "gallagher-sdk-bold";
-
-        span.style.setProperty(
-          "font-weight",
-          "700",
-          "important"
-        );
-
-        span.style.fontSynthesis = "weight";
-
-        const fragment = range.extractContents();
-
-        span.appendChild(fragment);
-        range.insertNode(span);
-
-        return true;
-      } catch (error) {
-        warn("Bold range failed:", error);
-        return false;
-      }
-    }
-
-    function applyBoldToComponent(component, phrases) {
-      if (!phrases?.length) return true;
-
-      const root = getTextRoot(component);
-      if (!root) return false;
-
-      clearCustomBold(component);
-
-      let success = true;
-
-      phrases.forEach(phrase => {
-        const range = findPhraseRange(root, phrase);
-
-        if (!range || !applyBoldRange(range)) {
-          success = false;
-        }
-      });
-
-      return success;
-    }
-
-    async function applyBoldFormatting(language, version) {
-      const dictionary = getDictionary(language);
-      if (!dictionary) return;
-
-      await sleep(CONFIG.BOLD_RENDER_DELAY);
-
-      for (
-        let attempt = 0;
-        attempt < CONFIG.BOLD_RETRIES;
-        attempt++
-      ) {
-        if (version !== formattingVersion) return;
-
-        let failures = 0;
-
-        CONTENT_LOCATORS.forEach(locator => {
-          findComponents(locator).forEach((component, index) => {
-            let phrases = [];
-
-            if (language === "en") {
-              const original =
-                originalEnglish[locator]?.[index] ||
-                originalEnglish[locator]?.[0];
-
-              phrases = original?.bold || [];
-            } else {
-              const entry = normalizeEntry(dictionary[locator]);
-              phrases = entry?.bold || [];
-            }
-
-            if (!phrases.length) return;
-
-            if (!applyBoldToComponent(component, phrases)) {
-              failures++;
-
-              warn(
-                "Bold phrase not found:",
-                language,
-                locator
-              );
-            }
-          });
-        });
-
-        if (failures === 0) {
-          log("Bold formatting complete:", language);
-          return;
-        }
-
-        if (attempt < CONFIG.BOLD_RETRIES - 1) {
-          await sleep(CONFIG.BOLD_RETRY_DELAY);
-        }
-      }
-    }
-
-    function updateLanguageSelector(language) {
-      const selected = LANGUAGES[language];
-      if (!selected) return;
-
-      setText("language-label", selected.label);
-      setText("language-label-mobile", selected.mobileLabel);
-
-      Object.entries(LANGUAGES).forEach(([code, definition]) => {
-        setState(
-          definition.locator,
-          code === language ? "Selected" : "Default"
-        );
-      });
-    }
-
-    function notifyLanguageChange(language) {
-      window.dispatchEvent(
-        new CustomEvent("gallagher.language.change", {
-          detail: { language }
-        })
-      );
-    }
-
-    async function changeLanguage(language) {
-      if (!LANGUAGES[language]) return;
-      if (isChangingLanguage) return;
-      if (language === currentLanguage) return;
-
-      if (!getDictionary(language)) {
-        warn("Language unavailable:", language);
-        return;
-      }
-
-      isChangingLanguage = true;
-
-      const startTime = performance.now();
-      const version = ++formattingVersion;
-
-      show("loading-screen");
-
-      try {
-        await sleep(50);
-
-        CONTENT_LOCATORS.forEach(locator => {
-          findComponents(locator).forEach(clearCustomBold);
-        });
-
-        const success = applyTranslations(language);
-        if (!success) return;
-
-        updateLanguageSelector(language);
-
-        currentLanguage = language;
-
-        notifyLanguageChange(language);
-
-        await applyBoldFormatting(language, version);
-
-        const elapsed = performance.now() - startTime;
-
-        await sleep(
-          Math.max(0, CONFIG.LOADING_TIME - elapsed)
-        );
-
-        log("Language changed:", language);
-      } catch (error) {
-        warn("Language change failed:", error);
-      } finally {
-        hide("loading-screen");
-        isChangingLanguage = false;
-      }
-    }
-
-    function registerLanguageEvents() {
-      eventCleanup.forEach(off => {
-        try { off(); } catch {}
-      });
-
-      eventCleanup = [];
-
-      Object.entries(LANGUAGES).forEach(([language, definition]) => {
-        findComponents(definition.locator).forEach(component => {
-          const off = component.on(
-            "component.click",
-            () => changeLanguage(language)
-          );
-
-          eventCleanup.push(off);
-        });
-      });
-
-      log("Language events registered");
-    }
-
-    async function bindPage() {
-      const version = ++bindingVersion;
-
-      formattingVersion++;
-      isChangingLanguage = false;
-
-      captureEnglish();
-      registerLanguageEvents();
-
-      hide("loading-screen");
-
-      if (
-        currentLanguage !== "en" &&
-        getDictionary(currentLanguage)
-      ) {
-        applyTranslations(currentLanguage);
-        updateLanguageSelector(currentLanguage);
-
-        await applyBoldFormatting(
-          currentLanguage,
-          formattingVersion
-        );
-      } else {
-        currentLanguage = "en";
-        updateLanguageSelector("en");
-      }
-
-      if (version !== bindingVersion) return;
-
-      notifyLanguageChange(currentLanguage);
-
-      log("Flex page bound successfully");
-    }
-
-    const container = document.querySelector(
-      CONFIG.CONTAINER_SELECTOR
-    );
-
-    if (!container) {
-      console.error(
-        "[Gallagher Multilingual] Flex Inline container not found"
-      );
-      return;
-    }
-
-    async function connectExperience() {
-      try {
-        experience = await connect(container, {
-          timeout: CONFIG.CONNECTION_TIMEOUT
-        });
-
-        log("Flex Inline SDK connected");
-
-        await bindPage();
-
-        // Supports both Sitecore and GitHub Pages paths.
-        const path = window.location.pathname
-          .toLowerCase()
-          .replace(/\/+$/, "");
-
-        if (
-          path.endsWith("/co/100") &&
-          currentLanguage === "en"
-        ) {
-          await changeLanguage("es");
-        }
-
-      } catch (error) {
-        console.error(
-          "[Gallagher Multilingual] SDK connection failed:",
-          error
-        );
-      }
-    }
-
-    await loadTranslations();
-    await connectExperience();
-
-    window.addEventListener("flex.page.change", () => {
-      pageChangeQueue = pageChangeQueue
-        .catch(() => {})
-        .then(() => connectExperience());
-    });
-
-    log("Multilingual script initialized");
-
-  })();
-
-  </script>
-
-
-  <!-- ================================================== -->
-  <!-- SCRIPT 5: GALLAGHER REGIONAL CONFIGURATION -->
-  <!-- GITHUB PAGES TEST VERSION -->
-  <!-- ================================================== -->
-
-  <script type="module">
-
-  import { connect } from
-    "https://assets.ceros.site/js/flex-experience-sdk.js";
-
-  (async function () {
-
-    "use strict";
-
-    const CONFIG = {
-      REGIONS_URL:
-        "https://raw.githubusercontent.com/pilarporteladesign-rgb/100-year-landing-page-translations/refs/heads/main/100-years-regions.json",
-      CONTAINER_SELECTOR:
-        "[data-flex-inline][data-flex-manifest-url]",
-      CLOSING_LOCATOR: "closing-homepage-button",
-      MAX_FOOTER_LINKS: 7,
-      CONNECTION_TIMEOUT: 15000,
-      DEBUG: true
-    };
-
-    let experience = null;
-    let regionsData = null;
-    let currentRegion = "default";
-    let currentLanguage = "en";
-    let eventCleanup = [];
-    let bindingVersion = 0;
-    let pageChangeQueue = Promise.resolve();
-
-    function log(...args) {
-      if (CONFIG.DEBUG) {
-        console.log("[Gallagher Regional]", ...args);
-      }
-    }
-
-    function warn(...args) {
-      console.warn("[Gallagher Regional]", ...args);
-    }
-
-    function normalizePath(path) {
-      return path.toLowerCase().replace(/\/+$/, "") + "/";
-    }
-
-    function detectRegion() {
-      const path = normalizePath(window.location.pathname);
-      const regions = regionsData?.regions || {};
-
-      // Match the most specific path first.
-      const entries = Object.entries(regions).sort(
-        (a, b) => b[1].path.length - a[1].path.length
-      );
-
-      for (const [region, configuration] of entries) {
-        const regionPath = normalizePath(configuration.path);
-
-        if (
-          path === regionPath ||
-          path.endsWith(regionPath)
-        ) {
-          return region;
-        }
-      }
-
-      return regionsData?.defaultRegion || "default";
-    }
-
-    async function loadRegions() {
-      try {
-        const separator =
-          CONFIG.REGIONS_URL.includes("?") ? "&" : "?";
-
-        const response = await fetch(
-          CONFIG.REGIONS_URL +
-          separator +
-          "ts=" +
-          Date.now(),
-          { cache: "no-store" }
-        );
-
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status);
-        }
-
-        const data = await response.json();
-
-        if (!data?.regions) {
-          throw new Error("Invalid regional JSON");
-        }
-
-        regionsData = data;
-        currentRegion = detectRegion();
-
-        currentLanguage =
-          regionsData.regions[currentRegion]?.defaultLanguage || "en";
-
-        log("Region detected:", currentRegion);
-        log("Initial language:", currentLanguage);
-
-        return true;
-      } catch (error) {
-        warn("Regional JSON loading failed:", error);
-        return false;
-      }
-    }
-
-    function findComponents(locator) {
-      if (!experience) return [];
-
-      try {
-        return experience.findByLocator(locator).toArray();
-      } catch (error) {
-        warn("Locator lookup failed:", locator, error);
-        return [];
-      }
-    }
-
-    function setText(locator, value) {
-      if (value === undefined || value === null) return;
-
-      findComponents(locator).forEach(component => {
-        try {
-          component.text?.setText(String(value));
-        } catch (error) {
-          warn("Text update failed:", locator, error);
-        }
-      });
-    }
-
-    function show(locator) {
-      findComponents(locator).forEach(component => {
-        component.visibility?.show();
-      });
-    }
-
-    function hide(locator) {
-      findComponents(locator).forEach(component => {
-        component.visibility?.hide();
-      });
-    }
-
-    function getRegionConfig() {
-      return (
-        regionsData?.regions[currentRegion] ||
-        regionsData?.regions.default ||
-        null
-      );
-    }
-
-    function getFooterLabel(link) {
-      if (!link?.labels) return "";
-
-      return (
-        link.labels[currentLanguage] ??
-        link.labels.en ??
-        ""
-      );
-    }
-
-    function updateFooterTranslations() {
-      const region = getRegionConfig();
-      if (!region) return;
-
-      const footer = region.footer || [];
-
-      for (let i = 1; i <= CONFIG.MAX_FOOTER_LINKS; i++) {
-        const link = footer[i - 1];
-        if (!link) continue;
-
-        setText(
-          `footer-text-${i}`,
-          getFooterLabel(link)
-        );
-      }
-
-      log(
-        "Footer translations updated:",
-        currentRegion,
-        currentLanguage
-      );
-    }
-
-    function updateFooterVisibility() {
-      const region = getRegionConfig();
-      if (!region) return;
-
-      const count = Math.min(
-        (region.footer || []).length,
-        CONFIG.MAX_FOOTER_LINKS
-      );
-
-      for (let i = 1; i <= CONFIG.MAX_FOOTER_LINKS; i++) {
-        if (i <= count) {
-          show(`footer-link-${i}`);
-        } else {
-          hide(`footer-link-${i}`);
-        }
-      }
-
-      for (let i = 1; i < CONFIG.MAX_FOOTER_LINKS; i++) {
-        if (i < count) {
-          show(`footer-divider-${i}`);
-        } else {
-          hide(`footer-divider-${i}`);
-        }
-      }
-
-      log("Visible footer links:", count);
-      log("Visible dividers:", Math.max(0, count - 1));
-    }
-
-    function navigateTo(url) {
-      if (
-        !url ||
-        typeof url !== "string" ||
-        !url.trim()
-      ) {
-        warn("Navigation skipped: URL unavailable");
-        return;
-      }
-
-      try {
-        const destination = new URL(
-          url,
-          window.location.href
-        );
-
-        if (
-          destination.protocol !== "https:" &&
-          destination.protocol !== "http:"
-        ) {
-          warn("Navigation blocked:", destination.href);
-          return;
-        }
-
-        window.location.assign(destination.href);
-      } catch (error) {
-        warn("Invalid navigation URL:", url, error);
-      }
-    }
-
-    function cleanupEvents() {
-      eventCleanup.forEach(off => {
-        try { off(); } catch {}
-      });
-
-      eventCleanup = [];
-    }
-
-    function registerClosingButton() {
-      const region = getRegionConfig();
-      if (!region) return;
-
-      findComponents(CONFIG.CLOSING_LOCATOR).forEach(component => {
-        const off = component.on(
-          "component.click",
-          () => navigateTo(region.closingUrl)
-        );
-
-        eventCleanup.push(off);
-      });
-
-      log("Closing button URL:", region.closingUrl);
-    }
-
-    function registerFooterLinks() {
-      const region = getRegionConfig();
-      if (!region) return;
-
-      const footer = region.footer || [];
-
-      for (let i = 1; i <= CONFIG.MAX_FOOTER_LINKS; i++) {
-        const link = footer[i - 1];
-        if (!link) continue;
-
-        // Click events are attached to text only.
-        const locator = `footer-text-${i}`;
-
-        // Empty URLs receive no navigation listener.
-        if (!link.url?.trim()) {
-          log("No URL configured:", locator);
-          continue;
-        }
-
-        findComponents(locator).forEach(component => {
-          const off = component.on(
-            "component.click",
-            () => navigateTo(link.url)
-          );
-
-          eventCleanup.push(off);
-        });
-      }
-
-      log("Footer navigation registered:", currentRegion);
-    }
-
-    function applyRegionalConfiguration() {
-      const region = getRegionConfig();
-
-      if (!region) {
-        warn("Regional configuration unavailable");
-        return;
-      }
-
-      cleanupEvents();
-
-      updateFooterVisibility();
-      updateFooterTranslations();
-
-      registerClosingButton();
-      registerFooterLinks();
-
-      log("Regional configuration applied:", currentRegion);
-    }
-
-    window.addEventListener(
-      "gallagher.language.change",
-      event => {
-        const language = event.detail?.language;
-        if (!language) return;
-
-        currentLanguage = language;
-
-        updateFooterTranslations();
-
-        log("Language received from Script 4:", language);
-      }
-    );
-
-    const container = document.querySelector(
-      CONFIG.CONTAINER_SELECTOR
-    );
-
-    if (!container) {
-      console.error(
-        "[Gallagher Regional] Flex Inline container not found"
-      );
-      return;
-    }
-
-    async function connectExperience() {
-      const version = ++bindingVersion;
-
-      try {
-        const connected = await connect(container, {
-          timeout: CONFIG.CONNECTION_TIMEOUT
-        });
-
-        if (version !== bindingVersion) return;
-
-        experience = connected;
-
-        log("Flex Inline SDK connected");
-
-        applyRegionalConfiguration();
-      } catch (error) {
-        console.error(
-          "[Gallagher Regional] SDK connection failed:",
-          error
-        );
-      }
-    }
-
-    const loaded = await loadRegions();
-
-    if (!loaded) return;
-
-    await connectExperience();
-
-    window.addEventListener("flex.page.change", () => {
-      pageChangeQueue = pageChangeQueue
-        .catch(() => {})
-        .then(() => connectExperience());
-    });
-
-    log("Regional script initialized");
-
-  })();
-
-  </script>
-
 </body>
 </html>
